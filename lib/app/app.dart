@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:ceyiz_listem/features/home/home_page.dart';
+import 'package:ceyiz_listem/features/home/presentation/screens/home_page.dart';
 
 class CeyizApp extends StatelessWidget {
   const CeyizApp({super.key});

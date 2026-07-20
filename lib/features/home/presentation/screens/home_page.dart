@@ -7,11 +7,11 @@ class HomePage extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: const Text("Çeyiz Listem"),
+        title: const Text('Çeyiz Listem'),
       ),
       body: const Center(
         child: Text(
-          "Ana Sayfa",
+          'Ana Sayfa',
           style: TextStyle(
             fontSize: 30,
             fontWeight: FontWeight.bold,
