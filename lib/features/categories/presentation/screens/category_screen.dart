@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import 'package:ceyiz_listem/features/categories/presentation/providers/category_state_notifier.dart';
+import 'package:ceyiz_listem/features/categories/presentation/widgets/category_tile.dart';
 
 class CategoryScreen extends ConsumerWidget {
   const CategoryScreen({super.key});
@@ -19,12 +20,10 @@ class CategoryScreen extends ConsumerWidget {
               child: Text('Henüz kategori eklenmedi.'),
             )
           : ListView.builder(
+              padding: const EdgeInsets.all(16),
               itemCount: categories.length,
               itemBuilder: (context, index) {
-                final category = categories[index];
-                return ListTile(
-                  title: Text(category.name),
-                );
+                return CategoryTile(category: categories[index]);
               },
             ),
     );
