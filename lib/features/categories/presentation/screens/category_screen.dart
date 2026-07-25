@@ -26,6 +26,10 @@ class CategoryScreen extends ConsumerWidget {
                 return CategoryTile(category: categories[index]);
               },
             ),
+      floatingActionButton: FloatingActionButton(
+        onPressed: () {},
+        child: const Icon(Icons.add),
+      ),
     );
   }
 }
