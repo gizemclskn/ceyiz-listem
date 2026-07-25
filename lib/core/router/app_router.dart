@@ -1,5 +1,6 @@
 import 'package:go_router/go_router.dart';
 
+import 'package:ceyiz_listem/features/categories/presentation/screens/category_screen.dart';
 import 'package:ceyiz_listem/features/home/presentation/screens/home_page.dart';
 
 class AppRouter {
@@ -11,6 +12,10 @@ class AppRouter {
       GoRoute(
         path: '/',
         builder: (context, state) => const HomePage(),
+      ),
+      GoRoute(
+        path: '/categories',
+        builder: (context, state) => const CategoryScreen(),
       ),
     ],
   );
