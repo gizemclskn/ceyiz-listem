@@ -14,15 +14,19 @@ class CategoryScreen extends ConsumerWidget {
       appBar: AppBar(
         title: const Text('Kategoriler'),
       ),
-      body: ListView.builder(
-        itemCount: categories.length,
-        itemBuilder: (context, index) {
-          final category = categories[index];
-          return ListTile(
-            title: Text(category.name),
-          );
-        },
-      ),
+      body: categories.isEmpty
+          ? const Center(
+              child: Text('Henüz kategori eklenmedi.'),
+            )
+          : ListView.builder(
+              itemCount: categories.length,
+              itemBuilder: (context, index) {
+                final category = categories[index];
+                return ListTile(
+                  title: Text(category.name),
+                );
+              },
+            ),
     );
   }
 }
