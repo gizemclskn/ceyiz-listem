@@ -12,11 +12,7 @@ Future<void> bootstrap() async {
   await HiveInitializer.init();
 
   const categorySeedService = CategorySeedService(CategoryRepository());
-  await categorySeedService.seedIfEmpty();
+  await categorySeedService.seedIfNeeded();
 
-  runApp(
-    const ProviderScope(
-      child: CeyizApp(),
-    ),
-  );
+  runApp(const ProviderScope(child: CeyizApp()));
 }

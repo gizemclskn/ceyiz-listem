@@ -22,5 +22,6 @@ class HiveInitializer {
     Hive.registerAdapter(CategoryModelAdapter());
 
     await Hive.openBox<CategoryModel>(HiveBoxConstants.categoriesBox);
+    await Hive.openBox(HiveBoxConstants.appSettingsBox);
   }
 }

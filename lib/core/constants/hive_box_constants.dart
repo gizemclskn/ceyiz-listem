@@ -14,4 +14,7 @@ class HiveBoxConstants {
 
   /// Bütçe/harcama kayıtları için kullanılan Hive box adı.
   static const String budgetBox = 'budget';
+
+  /// Uygulama ayarları / kalıcı bayraklar için kullanılan Hive box adı.
+  static const String appSettingsBox = 'app_settings';
 }

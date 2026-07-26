@@ -1,23 +1,31 @@
 import 'package:flutter/material.dart';
+import 'package:hive/hive.dart';
 
+import 'package:ceyiz_listem/core/constants/hive_box_constants.dart';
 import 'package:ceyiz_listem/features/categories/constants/category_icon_options.dart';
 import 'package:ceyiz_listem/features/categories/data/models/category_model.dart';
 import 'package:ceyiz_listem/features/categories/data/repository/category_repository.dart';
 
 /// Uygulama ilk açıldığında varsayılan kategorileri ekleyen servis.
 ///
-/// Kategoriler yalnızca box boşsa eklenir; sonraki açılışlarda
-/// tekrar oluşturulmaz.
+/// Kategoriler yalnızca daha önce hiç seed edilmemişse eklenir; bu
+/// durum "categoriesSeeded" bayrağıyla kalıcı olarak izlenir, box'ın
+/// boş olup olmaması bu kararı etkilemez. Böylece kullanıcı tüm
+/// kategorilerini silse bile varsayılanlar geri gelmez.
 class CategorySeedService {
   const CategorySeedService(this._repository);
 
   final CategoryRepository _repository;
 
-  /// Box boşsa varsayılan kategorileri ekler.
-  Future<void> seedIfEmpty() async {
-    final existingCategories = _repository.getAll();
+  static const String _seededFlagKey = 'categoriesSeeded';
 
-    if (existingCategories.isNotEmpty) {
+  /// Daha önce hiç seed edilmemişse varsayılan kategorileri ekler.
+  Future<void> seedIfNeeded() async {
+    final settingsBox = Hive.box(HiveBoxConstants.appSettingsBox);
+    final alreadySeeded =
+        settingsBox.get(_seededFlagKey, defaultValue: false) as bool;
+
+    if (alreadySeeded) {
       return;
     }
 
@@ -52,5 +60,7 @@ class CategorySeedService {
         ),
       );
     }
+
+    await settingsBox.put(_seededFlagKey, true);
   }
 }
