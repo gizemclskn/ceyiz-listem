@@ -2,12 +2,13 @@ import 'package:flutter/material.dart';
 
 import 'package:ceyiz_listem/core/theme/app_colors.dart';
 import 'package:ceyiz_listem/core/theme/app_theme.dart';
+import 'package:ceyiz_listem/features/categories/constants/category_color_options.dart';
 import 'package:ceyiz_listem/features/categories/constants/category_icon_options.dart';
 
 /// Yeni kategori ekleme formunu gösteren alt sayfa (bottom sheet).
 ///
-/// Bu widget form validasyonu ve ikon seçimini yapar; henüz gerçek
-/// bir kayıt işlemi gerçekleştirmez.
+/// Bu widget form validasyonu, ikon seçimi ve renk seçimini yapar;
+/// henüz gerçek bir kayıt işlemi gerçekleştirmez.
 class AddCategoryDialog extends StatefulWidget {
   const AddCategoryDialog({super.key});
 
@@ -22,6 +23,7 @@ class _AddCategoryDialogState extends State<AddCategoryDialog> {
   static const int _maxNameLength = 30;
 
   CategoryIconOption _selectedIcon = categoryIconOptions.first;
+  Color _selectedColor = categoryColorOptions.first;
 
   @override
   void dispose() {
@@ -153,18 +155,34 @@ class _AddCategoryDialogState extends State<AddCategoryDialog> {
               style: Theme.of(context).textTheme.bodySmall,
             ),
             const SizedBox(height: 8),
-            Row(
-              children: List.generate(4, (index) {
-                return Container(
-                  width: 32,
-                  height: 32,
-                  margin: const EdgeInsets.only(right: 10),
-                  decoration: const BoxDecoration(
-                    color: AppColors.terracotta,
-                    shape: BoxShape.circle,
+            Wrap(
+              spacing: 10,
+              runSpacing: 10,
+              children: categoryColorOptions.map((color) {
+                final isSelected = color == _selectedColor;
+                return GestureDetector(
+                  onTap: () {
+                    setState(() {
+                      _selectedColor = color;
+                    });
+                  },
+                  child: Container(
+                    width: 32,
+                    height: 32,
+                    decoration: BoxDecoration(
+                      color: color,
+                      shape: BoxShape.circle,
+                      border: Border.all(
+                        color: isSelected ? AppColors.ink : Colors.transparent,
+                        width: 2,
+                      ),
+                    ),
+                    child: isSelected
+                        ? const Icon(Icons.check, size: 16, color: Colors.white)
+                        : null,
                   ),
                 );
-              }),
+              }).toList(),
             ),
             const SizedBox(height: 24),
             Row(
