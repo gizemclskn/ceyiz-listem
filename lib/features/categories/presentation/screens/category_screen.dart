@@ -24,7 +24,18 @@ class CategoryScreen extends ConsumerWidget {
               padding: const EdgeInsets.all(16),
               itemCount: categories.length,
               itemBuilder: (context, index) {
-                return CategoryTile(category: categories[index]);
+                final category = categories[index];
+                return CategoryTile(
+                  category: category,
+                  onTap: () {
+                    showModalBottomSheet(
+                      context: context,
+                      isScrollControlled: true,
+                      backgroundColor: Colors.transparent,
+                      builder: (context) => AddCategoryDialog(category: category),
+                    );
+                  },
+                );
               },
             ),
       floatingActionButton: FloatingActionButton(

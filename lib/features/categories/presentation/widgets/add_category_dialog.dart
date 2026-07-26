@@ -8,25 +8,52 @@ import 'package:ceyiz_listem/features/categories/constants/category_icon_options
 import 'package:ceyiz_listem/features/categories/data/models/category_model.dart';
 import 'package:ceyiz_listem/features/categories/presentation/providers/category_state_notifier.dart';
 
-/// Yeni kategori ekleme formunu gösteren alt sayfa (bottom sheet).
+/// Kategori ekleme/düzenleme formunu gösteren alt sayfa (bottom sheet).
 ///
-/// Bu widget form validasyonu, ikon/renk seçimi yapar ve doğrulama
-/// geçtiğinde yeni kategoriyi kalıcı olarak kaydeder.
+/// [category] verilirse düzenleme modunda açılır ve mevcut değerlerle
+/// önceden doldurulur; verilmezse yeni kategori ekleme modunda açılır.
 class AddCategoryDialog extends ConsumerStatefulWidget {
-  const AddCategoryDialog({super.key});
+  const AddCategoryDialog({super.key, this.category});
+
+  final CategoryModel? category;
 
   @override
   ConsumerState<AddCategoryDialog> createState() => _AddCategoryDialogState();
 }
 
 class _AddCategoryDialogState extends ConsumerState<AddCategoryDialog> {
-  final TextEditingController _nameController = TextEditingController();
+  late final TextEditingController _nameController;
   String? _errorText;
 
   static const int _maxNameLength = 30;
 
-  CategoryIconOption _selectedIcon = categoryIconOptions.first;
-  Color _selectedColor = categoryColorOptions.first;
+  late CategoryIconOption _selectedIcon;
+  late Color _selectedColor;
+
+  bool get _isEditMode => widget.category != null;
+
+  @override
+  void initState() {
+    super.initState();
+
+    final category = widget.category;
+
+    _nameController = TextEditingController(text: category?.name ?? '');
+
+    _selectedIcon = category == null
+        ? categoryIconOptions.first
+        : categoryIconOptions.firstWhere(
+            (option) => option.icon.codePoint == category.iconCodePoint,
+            orElse: () => categoryIconOptions.first,
+          );
+
+    _selectedColor = category == null
+        ? categoryColorOptions.first
+        : categoryColorOptions.firstWhere(
+            (color) => color.toARGB32() == category.colorValue,
+            orElse: () => categoryColorOptions.first,
+          );
+  }
 
   @override
   void dispose() {
@@ -55,24 +82,37 @@ class _AddCategoryDialogState extends ConsumerState<AddCategoryDialog> {
       _errorText = null;
     });
 
-    final existingCategories = ref.read(categoryStateNotifierProvider);
-    final nextSortOrder = existingCategories.isEmpty
-        ? 0
-        : existingCategories
-                .map((category) => category.sortOrder)
-                .reduce((a, b) => a > b ? a : b) +
-            1;
+    final notifier = ref.read(categoryStateNotifierProvider.notifier);
 
-    final newCategory = CategoryModel(
-      id: DateTime.now().microsecondsSinceEpoch.toString(),
-      name: trimmedName,
-      iconCodePoint: _selectedIcon.icon.codePoint,
-      colorValue: _selectedColor.toARGB32(),
-      sortOrder: nextSortOrder,
-      createdAt: DateTime.now(),
-    );
+    if (_isEditMode) {
+      final updatedCategory = CategoryModel(
+        id: widget.category!.id,
+        name: trimmedName,
+        iconCodePoint: _selectedIcon.icon.codePoint,
+        colorValue: _selectedColor.toARGB32(),
+        sortOrder: widget.category!.sortOrder,
+        createdAt: widget.category!.createdAt,
+      );
+      notifier.update(updatedCategory);
+    } else {
+      final existingCategories = ref.read(categoryStateNotifierProvider);
+      final nextSortOrder = existingCategories.isEmpty
+          ? 0
+          : existingCategories
+                  .map((category) => category.sortOrder)
+                  .reduce((a, b) => a > b ? a : b) +
+              1;
 
-    ref.read(categoryStateNotifierProvider.notifier).add(newCategory);
+      final newCategory = CategoryModel(
+        id: DateTime.now().microsecondsSinceEpoch.toString(),
+        name: trimmedName,
+        iconCodePoint: _selectedIcon.icon.codePoint,
+        colorValue: _selectedColor.toARGB32(),
+        sortOrder: nextSortOrder,
+        createdAt: DateTime.now(),
+      );
+      notifier.add(newCategory);
+    }
 
     Navigator.of(context).pop();
   }
@@ -105,7 +145,7 @@ class _AddCategoryDialogState extends ConsumerState<AddCategoryDialog> {
               ),
             ),
             Text(
-              'Yeni kategori',
+              _isEditMode ? 'Kategoriyi düzenle' : 'Yeni kategori',
               style: Theme.of(context).textTheme.titleLarge,
             ),
             const SizedBox(height: 18),
