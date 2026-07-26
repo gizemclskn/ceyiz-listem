@@ -12,10 +12,12 @@ import 'package:ceyiz_listem/features/categories/data/models/category_model.dart
 class CategoryRepository {
   const CategoryRepository();
 
-  /// Tüm kategorileri döndürür.
+  /// Tüm kategorileri, sortOrder'a göre artan sırada döndürür.
   List<CategoryModel> getAll() {
     final box = Hive.box<CategoryModel>(HiveBoxConstants.categoriesBox);
-    return box.values.toList();
+    final categories = box.values.toList();
+    categories.sort((a, b) => a.sortOrder.compareTo(b.sortOrder));
+    return categories;
   }
 
   /// Yeni bir kategori ekler.
