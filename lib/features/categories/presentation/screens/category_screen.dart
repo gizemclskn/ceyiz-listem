@@ -1,12 +1,50 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import 'package:ceyiz_listem/core/theme/app_colors.dart';
 import 'package:ceyiz_listem/features/categories/presentation/providers/category_state_notifier.dart';
 import 'package:ceyiz_listem/features/categories/presentation/widgets/add_category_dialog.dart';
 import 'package:ceyiz_listem/features/categories/presentation/widgets/category_tile.dart';
 
+// Not: Bu ekrandaki silme işlemi şu an Product feature'ı ile
+// ilişkili değildir. Sprint 3'te Product-Category ilişkisi
+// kurulduğunda, silme davranışı (engelleme / kategorisiz bırakma)
+// ayrı bir ADR ile netleştirilecektir.
 class CategoryScreen extends ConsumerWidget {
   const CategoryScreen({super.key});
+
+  Future<void> _confirmDelete(
+    BuildContext context,
+    WidgetRef ref,
+    String categoryId,
+    String categoryName,
+  ) async {
+    final confirmed = await showDialog<bool>(
+      context: context,
+      builder: (context) => AlertDialog(
+        backgroundColor: AppColors.cream,
+        title: const Text('Kategoriyi sil'),
+        content: Text('"$categoryName" kategorisini silmek istediğine emin misin?'),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.of(context).pop(false),
+            child: const Text('İptal'),
+          ),
+         TextButton(
+            onPressed: () => Navigator.of(context).pop(true),
+            child: const Text(
+              'Sil',
+              style: TextStyle(color: AppColors.dangerText),
+            ),
+          ),
+        ],
+      ),
+    );
+
+    if (confirmed == true) {
+      ref.read(categoryStateNotifierProvider.notifier).delete(categoryId);
+    }
+  }
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -35,6 +73,12 @@ class CategoryScreen extends ConsumerWidget {
                       builder: (context) => AddCategoryDialog(category: category),
                     );
                   },
+                  onDelete: () => _confirmDelete(
+                    context,
+                    ref,
+                    category.id,
+                    category.name,
+                  ),
                 );
               },
             ),
