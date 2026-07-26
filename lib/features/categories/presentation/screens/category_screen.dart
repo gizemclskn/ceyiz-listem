@@ -24,13 +24,15 @@ class CategoryScreen extends ConsumerWidget {
       builder: (context) => AlertDialog(
         backgroundColor: AppColors.cream,
         title: const Text('Kategoriyi sil'),
-        content: Text('"$categoryName" kategorisini silmek istediğine emin misin?'),
+        content: Text(
+          '"$categoryName" kategorisini silmek istediğine emin misin?',
+        ),
         actions: [
           TextButton(
             onPressed: () => Navigator.of(context).pop(false),
             child: const Text('İptal'),
           ),
-         TextButton(
+          TextButton(
             onPressed: () => Navigator.of(context).pop(true),
             child: const Text(
               'Sil',
@@ -46,52 +48,70 @@ class CategoryScreen extends ConsumerWidget {
     }
   }
 
+  void _openAddDialog(BuildContext context) {
+    showModalBottomSheet(
+      context: context,
+      isScrollControlled: true,
+      backgroundColor: Colors.transparent,
+      builder: (context) => const AddCategoryDialog(),
+    );
+  }
+
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final categories = ref.watch(categoryStateNotifierProvider);
 
     return Scaffold(
-      appBar: AppBar(
-        title: const Text('Kategoriler'),
-      ),
-      body: categories.isEmpty
-          ? const Center(
-              child: Text('Henüz kategori eklenmedi.'),
-            )
-          : ListView.builder(
-              padding: const EdgeInsets.all(16),
-              itemCount: categories.length,
-              itemBuilder: (context, index) {
-                final category = categories[index];
-                return CategoryTile(
-                  category: category,
-                  onTap: () {
-                    showModalBottomSheet(
-                      context: context,
-                      isScrollControlled: true,
-                      backgroundColor: Colors.transparent,
-                      builder: (context) => AddCategoryDialog(category: category),
-                    );
-                  },
-                  onDelete: () => _confirmDelete(
-                    context,
-                    ref,
-                    category.id,
-                    category.name,
-                  ),
-                );
-              },
+      appBar: AppBar(title: const Text('Kategoriler')),
+      body: Padding(
+        padding: const EdgeInsets.all(16),
+        child: Column(
+          children: [
+            Expanded(
+              child: categories.isEmpty
+                  ? const Center(child: Text('Henüz kategori eklenmedi.'))
+                  : ListView.builder(
+                      itemCount: categories.length,
+                      itemBuilder: (context, index) {
+                        final category = categories[index];
+                        return CategoryTile(
+                          category: category,
+                          onTap: () {
+                            showModalBottomSheet(
+                              context: context,
+                              isScrollControlled: true,
+                              backgroundColor: Colors.transparent,
+                              builder: (context) =>
+                                  AddCategoryDialog(category: category),
+                            );
+                          },
+                          onDelete: () => _confirmDelete(
+                            context,
+                            ref,
+                            category.id,
+                            category.name,
+                          ),
+                        );
+                      },
+                    ),
             ),
-      floatingActionButton: FloatingActionButton(
-        onPressed: () {
-          showModalBottomSheet(
-            context: context,
-            isScrollControlled: true,
-            backgroundColor: Colors.transparent,
-            builder: (context) => const AddCategoryDialog(),
-          );
-        },
-        child: const Icon(Icons.add),
+            const SizedBox(height: 12),
+            const Row(
+              children: [
+                Expanded(child: Divider(color: AppColors.borderStrong)),
+              ],
+            ),
+            const SizedBox(height: 12),
+            OutlinedButton(
+              onPressed: () => _openAddDialog(context),
+              style: OutlinedButton.styleFrom(
+                side: const BorderSide(color: AppColors.terracotta, width: 1),
+                padding: const EdgeInsets.symmetric(vertical: 13),
+              ),
+              child: const Text('+ Kendi koleksiyonunu oluştur'),
+            ),
+          ],
+        ),
       ),
     );
   }
