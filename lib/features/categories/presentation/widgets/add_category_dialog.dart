@@ -1,22 +1,25 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import 'package:ceyiz_listem/core/theme/app_colors.dart';
 import 'package:ceyiz_listem/core/theme/app_theme.dart';
 import 'package:ceyiz_listem/features/categories/constants/category_color_options.dart';
 import 'package:ceyiz_listem/features/categories/constants/category_icon_options.dart';
+import 'package:ceyiz_listem/features/categories/data/models/category_model.dart';
+import 'package:ceyiz_listem/features/categories/presentation/providers/category_state_notifier.dart';
 
 /// Yeni kategori ekleme formunu gösteren alt sayfa (bottom sheet).
 ///
-/// Bu widget form validasyonu, ikon seçimi ve renk seçimini yapar;
-/// henüz gerçek bir kayıt işlemi gerçekleştirmez.
-class AddCategoryDialog extends StatefulWidget {
+/// Bu widget form validasyonu, ikon/renk seçimi yapar ve doğrulama
+/// geçtiğinde yeni kategoriyi kalıcı olarak kaydeder.
+class AddCategoryDialog extends ConsumerStatefulWidget {
   const AddCategoryDialog({super.key});
 
   @override
-  State<AddCategoryDialog> createState() => _AddCategoryDialogState();
+  ConsumerState<AddCategoryDialog> createState() => _AddCategoryDialogState();
 }
 
-class _AddCategoryDialogState extends State<AddCategoryDialog> {
+class _AddCategoryDialogState extends ConsumerState<AddCategoryDialog> {
   final TextEditingController _nameController = TextEditingController();
   String? _errorText;
 
@@ -52,7 +55,26 @@ class _AddCategoryDialogState extends State<AddCategoryDialog> {
       _errorText = null;
     });
 
-    // Gerçek kayıt işlemi Task 26'da eklenecek.
+    final existingCategories = ref.read(categoryStateNotifierProvider);
+    final nextSortOrder = existingCategories.isEmpty
+        ? 0
+        : existingCategories
+                .map((category) => category.sortOrder)
+                .reduce((a, b) => a > b ? a : b) +
+            1;
+
+    final newCategory = CategoryModel(
+      id: DateTime.now().microsecondsSinceEpoch.toString(),
+      name: trimmedName,
+      iconCodePoint: _selectedIcon.icon.codePoint,
+      colorValue: _selectedColor.toARGB32(),
+      sortOrder: nextSortOrder,
+      createdAt: DateTime.now(),
+    );
+
+    ref.read(categoryStateNotifierProvider.notifier).add(newCategory);
+
+    Navigator.of(context).pop();
   }
 
   @override
