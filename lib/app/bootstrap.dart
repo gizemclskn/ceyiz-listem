@@ -3,11 +3,16 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import 'package:ceyiz_listem/app/app.dart';
 import 'package:ceyiz_listem/core/storage/hive_initializer.dart';
+import 'package:ceyiz_listem/features/categories/data/repository/category_repository.dart';
+import 'package:ceyiz_listem/features/categories/data/repository/category_seed_service.dart';
 
 Future<void> bootstrap() async {
   WidgetsFlutterBinding.ensureInitialized();
 
   await HiveInitializer.init();
+
+  const categorySeedService = CategorySeedService(CategoryRepository());
+  await categorySeedService.seedIfEmpty();
 
   runApp(
     const ProviderScope(
