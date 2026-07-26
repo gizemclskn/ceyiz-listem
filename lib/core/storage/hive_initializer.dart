@@ -2,6 +2,7 @@ import 'package:hive_flutter/hive_flutter.dart';
 
 import 'package:ceyiz_listem/core/constants/hive_box_constants.dart';
 import 'package:ceyiz_listem/features/categories/data/models/category_model.dart';
+import 'package:ceyiz_listem/features/products/data/models/product_model.dart';
 
 /// Hive'ın uygulama başlangıcında tek bir yerden başlatılmasından
 /// sorumlu yardımcı sınıf.
@@ -20,8 +21,10 @@ class HiveInitializer {
     await Hive.initFlutter();
 
     Hive.registerAdapter(CategoryModelAdapter());
+    Hive.registerAdapter(ProductModelAdapter());
 
     await Hive.openBox<CategoryModel>(HiveBoxConstants.categoriesBox);
+    await Hive.openBox<ProductModel>(HiveBoxConstants.productsBox);
     await Hive.openBox(HiveBoxConstants.appSettingsBox);
   }
 }
