@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import 'package:ceyiz_listem/features/categories/presentation/providers/category_state_notifier.dart';
+import 'package:ceyiz_listem/features/categories/presentation/widgets/add_category_dialog.dart';
 import 'package:ceyiz_listem/features/categories/presentation/widgets/category_tile.dart';
 
 class CategoryScreen extends ConsumerWidget {
@@ -27,7 +28,14 @@ class CategoryScreen extends ConsumerWidget {
               },
             ),
       floatingActionButton: FloatingActionButton(
-        onPressed: () {},
+        onPressed: () {
+          showModalBottomSheet(
+            context: context,
+            isScrollControlled: true,
+            backgroundColor: Colors.transparent,
+            builder: (context) => const AddCategoryDialog(),
+          );
+        },
         child: const Icon(Icons.add),
       ),
     );

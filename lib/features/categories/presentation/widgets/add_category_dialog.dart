@@ -5,10 +5,50 @@ import 'package:ceyiz_listem/core/theme/app_theme.dart';
 
 /// Yeni kategori ekleme formunu gösteren alt sayfa (bottom sheet).
 ///
-/// Bu widget henüz herhangi bir kayıt işlemi yapmaz; yalnızca
-/// form arayüzünü barındırır.
-class AddCategoryDialog extends StatelessWidget {
+/// Bu widget form validasyonu yapar ancak henüz gerçek bir kayıt
+/// işlemi gerçekleştirmez.
+class AddCategoryDialog extends StatefulWidget {
   const AddCategoryDialog({super.key});
+
+  @override
+  State<AddCategoryDialog> createState() => _AddCategoryDialogState();
+}
+
+class _AddCategoryDialogState extends State<AddCategoryDialog> {
+  final TextEditingController _nameController = TextEditingController();
+  String? _errorText;
+
+  static const int _maxNameLength = 30;
+
+  @override
+  void dispose() {
+    _nameController.dispose();
+    super.dispose();
+  }
+
+  void _handleSave() {
+    final trimmedName = _nameController.text.trim();
+
+    if (trimmedName.isEmpty) {
+      setState(() {
+        _errorText = 'Kategori adı boş olamaz.';
+      });
+      return;
+    }
+
+    if (trimmedName.length > _maxNameLength) {
+      setState(() {
+        _errorText = 'Kategori adı en fazla $_maxNameLength karakter olabilir.';
+      });
+      return;
+    }
+
+    setState(() {
+      _errorText = null;
+    });
+
+    // Gerçek kayıt işlemi Task 26'da eklenecek.
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -46,12 +86,14 @@ class AddCategoryDialog extends StatelessWidget {
             style: Theme.of(context).textTheme.bodySmall,
           ),
           const SizedBox(height: 6),
-          const TextField(
+      TextField(
+            controller: _nameController,
             decoration: InputDecoration(
               hintText: 'Örn. Misafir odası',
               filled: true,
               fillColor: AppColors.card,
-              border: OutlineInputBorder(
+              errorText: _errorText,
+              border: const OutlineInputBorder(
                 borderRadius: AppTheme.signatureRadius,
                 borderSide: BorderSide(color: AppColors.border, width: 0.5),
               ),
@@ -112,7 +154,7 @@ class AddCategoryDialog extends StatelessWidget {
               const SizedBox(width: 12),
               Expanded(
                 child: ElevatedButton(
-                  onPressed: () {},
+                  onPressed: _handleSave,
                   child: const Text('Kaydet'),
                 ),
               ),
