@@ -1,15 +1,18 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import 'package:ceyiz_listem/core/theme/app_colors.dart';
 import 'package:ceyiz_listem/core/theme/app_theme.dart';
 import 'package:ceyiz_listem/features/categories/data/models/category_model.dart';
+import 'package:ceyiz_listem/features/products/presentation/providers/product_state_notifier.dart';
 
 /// Kategori listesinde her bir kategoriyi temsil eden reusable kart.
 ///
 /// Karta dokunulduğunda [onTap] (ürün listesine gitme), kalem
 /// ikonuna dokunulduğunda [onEdit] (düzenleme), çöp kutusu ikonuna
-/// dokunulduğunda [onDelete] (silme) tetiklenir.
-class CategoryTile extends StatelessWidget {
+/// dokunulduğunda [onDelete] (silme) tetiklenir. Kategoriye ait
+/// ürün sayısı ve satın alma yüzdesi otomatik hesaplanır.
+class CategoryTile extends ConsumerWidget {
   const CategoryTile({
     super.key,
     required this.category,
@@ -24,8 +27,20 @@ class CategoryTile extends StatelessWidget {
   final VoidCallback? onDelete;
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
     final categoryColor = Color(category.colorValue);
+
+    final allProducts = ref.watch(productStateNotifierProvider);
+    final categoryProducts = allProducts
+        .where((product) => product.categoryId == category.id)
+        .toList();
+    final totalCount = categoryProducts.length;
+    final purchasedCount = categoryProducts
+        .where((product) => product.isPurchased)
+        .length;
+    final progressPercent = totalCount == 0
+        ? 0
+        : ((purchasedCount / totalCount) * 100).round();
 
     return GestureDetector(
       onTap: onTap,
@@ -63,11 +78,31 @@ class CategoryTile extends StatelessWidget {
             ),
             const SizedBox(width: 12),
             Expanded(
-              child: Text(
-                category.name,
-                style: Theme.of(context).textTheme.bodyLarge,
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    category.name,
+                    style: Theme.of(context).textTheme.bodyLarge,
+                  ),
+                  if (totalCount > 0)
+                    Text(
+                      '$purchasedCount/$totalCount ürün',
+                      style: Theme.of(context).textTheme.bodySmall,
+                    ),
+                ],
               ),
             ),
+            if (totalCount > 0) ...[
+              Text(
+                '%$progressPercent',
+                style: Theme.of(context).textTheme.titleMedium?.copyWith(
+                  color: AppColors.terracottaDark,
+                  fontWeight: FontWeight.w600,
+                ),
+              ),
+              const SizedBox(width: 8),
+            ],
             if (onEdit != null)
               IconButton(
                 onPressed: onEdit,
