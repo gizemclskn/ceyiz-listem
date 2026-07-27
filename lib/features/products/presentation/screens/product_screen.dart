@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import 'package:ceyiz_listem/core/theme/app_colors.dart';
 import 'package:ceyiz_listem/features/categories/presentation/providers/category_state_notifier.dart';
+import 'package:ceyiz_listem/features/products/data/models/product_model.dart';
 import 'package:ceyiz_listem/features/products/presentation/providers/product_state_notifier.dart';
 import 'package:ceyiz_listem/features/products/presentation/widgets/add_product_dialog.dart';
 import 'package:ceyiz_listem/features/products/presentation/widgets/product_tile.dart';
@@ -11,6 +12,21 @@ class ProductScreen extends ConsumerWidget {
   const ProductScreen({super.key, required this.categoryId});
 
   final String categoryId;
+
+  void _toggleStatus(WidgetRef ref, ProductModel product) {
+    final updated = ProductModel(
+      id: product.id,
+      name: product.name,
+      categoryId: product.categoryId,
+      iconCodePoint: product.iconCodePoint,
+      price: product.price,
+      note: product.note,
+      isPurchased: !product.isPurchased,
+      sortOrder: product.sortOrder,
+      createdAt: product.createdAt,
+    );
+    ref.read(productStateNotifierProvider.notifier).update(updated);
+  }
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -37,7 +53,22 @@ class ProductScreen extends ConsumerWidget {
                   : ListView.builder(
                       itemCount: products.length,
                       itemBuilder: (context, index) {
-                        return ProductTile(product: products[index]);
+                        final product = products[index];
+                        return ProductTile(
+                          product: product,
+                          onTap: () {
+                            showModalBottomSheet(
+                              context: context,
+                              isScrollControlled: true,
+                              backgroundColor: Colors.transparent,
+                              builder: (context) => AddProductDialog(
+                                categoryId: categoryId,
+                                product: product,
+                              ),
+                            );
+                          },
+                          onToggleStatus: () => _toggleStatus(ref, product),
+                        );
                       },
                     ),
             ),

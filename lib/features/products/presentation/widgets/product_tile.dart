@@ -7,17 +7,20 @@ import 'package:ceyiz_listem/features/products/data/models/product_model.dart';
 
 /// Ürün listesinde her bir ürünü temsil eden reusable kart.
 ///
-/// Icon, isim, fiyat ve satın alma durumu rozeti içerir.
+/// Icon, isim, fiyat ve satın alma durumu rozeti içerir. Durum
+/// rozetine dokunulduğunda [onToggleStatus] tetiklenir.
 class ProductTile extends StatelessWidget {
   const ProductTile({
     super.key,
     required this.product,
     this.onTap,
+    this.onToggleStatus,
     this.onDelete,
   });
 
   final ProductModel product;
   final VoidCallback? onTap;
+  final VoidCallback? onToggleStatus;
   final VoidCallback? onDelete;
 
   static final _currencyFormat = NumberFormat.currency(
@@ -79,21 +82,24 @@ class ProductTile extends StatelessWidget {
                 ],
               ),
             ),
-            Container(
-              padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
-              decoration: BoxDecoration(
-                color: product.isPurchased
-                    ? AppColors.successBg
-                    : AppColors.warnBg,
-                borderRadius: BorderRadius.circular(8),
-              ),
-              child: Text(
-                product.isPurchased ? 'Alındı' : 'Bekliyor',
-                style: TextStyle(
-                  fontSize: 11,
+            GestureDetector(
+              onTap: onToggleStatus,
+              child: Container(
+                padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+                decoration: BoxDecoration(
                   color: product.isPurchased
-                      ? AppColors.successText
-                      : AppColors.warnText,
+                      ? AppColors.successBg
+                      : AppColors.warnBg,
+                  borderRadius: BorderRadius.circular(8),
+                ),
+                child: Text(
+                  product.isPurchased ? 'Alındı' : 'Bekliyor',
+                  style: TextStyle(
+                    fontSize: 11,
+                    color: product.isPurchased
+                        ? AppColors.successText
+                        : AppColors.warnText,
+                  ),
                 ),
               ),
             ),
