@@ -4,6 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:ceyiz_listem/core/theme/app_colors.dart';
 import 'package:ceyiz_listem/features/categories/presentation/providers/category_state_notifier.dart';
 import 'package:ceyiz_listem/features/products/presentation/providers/product_state_notifier.dart';
+import 'package:ceyiz_listem/features/products/presentation/widgets/add_product_dialog.dart';
 import 'package:ceyiz_listem/features/products/presentation/widgets/product_tile.dart';
 
 class ProductScreen extends ConsumerWidget {
@@ -48,7 +49,15 @@ class ProductScreen extends ConsumerWidget {
             ),
             const SizedBox(height: 12),
             OutlinedButton(
-              onPressed: () {},
+              onPressed: () {
+                showModalBottomSheet(
+                  context: context,
+                  isScrollControlled: true,
+                  backgroundColor: Colors.transparent,
+                  builder: (context) =>
+                      AddProductDialog(categoryId: categoryId),
+                );
+              },
               style: OutlinedButton.styleFrom(
                 side: const BorderSide(color: AppColors.terracotta, width: 1),
                 padding: const EdgeInsets.symmetric(vertical: 13),
