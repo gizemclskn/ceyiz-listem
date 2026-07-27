@@ -1,15 +1,14 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 
 import 'package:ceyiz_listem/core/theme/app_colors.dart';
 import 'package:ceyiz_listem/features/categories/presentation/providers/category_state_notifier.dart';
 import 'package:ceyiz_listem/features/categories/presentation/widgets/add_category_dialog.dart';
 import 'package:ceyiz_listem/features/categories/presentation/widgets/category_tile.dart';
+import 'package:ceyiz_listem/features/products/presentation/providers/product_repository_provider.dart';
+import 'package:ceyiz_listem/features/products/presentation/providers/product_state_notifier.dart';
 
-// Not: Bu ekrandaki silme işlemi şu an Product feature'ı ile
-// ilişkili değildir. Sprint 3'te Product-Category ilişkisi
-// kurulduğunda, silme davranışı (engelleme / kategorisiz bırakma)
-// ayrı bir ADR ile netleştirilecektir.
 class CategoryScreen extends ConsumerWidget {
   const CategoryScreen({super.key});
 
@@ -19,14 +18,21 @@ class CategoryScreen extends ConsumerWidget {
     String categoryId,
     String categoryName,
   ) async {
+    final productCount = ref
+        .read(productRepositoryProvider)
+        .getByCategoryId(categoryId)
+        .length;
+
+    final message = productCount > 0
+        ? '"$categoryName" kategorisini ve içindeki $productCount ürünü silmek istediğine emin misin?'
+        : '"$categoryName" kategorisini silmek istediğine emin misin?';
+
     final confirmed = await showDialog<bool>(
       context: context,
       builder: (context) => AlertDialog(
         backgroundColor: AppColors.cream,
         title: const Text('Kategoriyi sil'),
-        content: Text(
-          '"$categoryName" kategorisini silmek istediğine emin misin?',
-        ),
+        content: Text(message),
         actions: [
           TextButton(
             onPressed: () => Navigator.of(context).pop(false),
@@ -44,6 +50,9 @@ class CategoryScreen extends ConsumerWidget {
     );
 
     if (confirmed == true) {
+      await ref
+          .read(productStateNotifierProvider.notifier)
+          .deleteByCategoryId(categoryId);
       ref.read(categoryStateNotifierProvider.notifier).delete(categoryId);
     }
   }
@@ -77,6 +86,9 @@ class CategoryScreen extends ConsumerWidget {
                         return CategoryTile(
                           category: category,
                           onTap: () {
+                            context.go('/categories/${category.id}/products');
+                          },
+                          onEdit: () {
                             showModalBottomSheet(
                               context: context,
                               isScrollControlled: true,

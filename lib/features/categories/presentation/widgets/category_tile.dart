@@ -6,19 +6,21 @@ import 'package:ceyiz_listem/features/categories/data/models/category_model.dart
 
 /// Kategori listesinde her bir kategoriyi temsil eden reusable kart.
 ///
-/// Icon, renk, isim, bir "ilerle" göstergesi ve bir silme aksiyonu
-/// içerir. Dokunulduğunda [onTap] (düzenleme akışı), silme ikonuna
-/// dokunulduğunda [onDelete] tetiklenir.
+/// Karta dokunulduğunda [onTap] (ürün listesine gitme), kalem
+/// ikonuna dokunulduğunda [onEdit] (düzenleme), çöp kutusu ikonuna
+/// dokunulduğunda [onDelete] (silme) tetiklenir.
 class CategoryTile extends StatelessWidget {
   const CategoryTile({
     super.key,
     required this.category,
     this.onTap,
+    this.onEdit,
     this.onDelete,
   });
 
   final CategoryModel category;
   final VoidCallback? onTap;
+  final VoidCallback? onEdit;
   final VoidCallback? onDelete;
 
   @override
@@ -66,6 +68,16 @@ class CategoryTile extends StatelessWidget {
                 style: Theme.of(context).textTheme.bodyLarge,
               ),
             ),
+            if (onEdit != null)
+              IconButton(
+                onPressed: onEdit,
+                icon: const Icon(Icons.edit_outlined, size: 18),
+                color: AppColors.label,
+                padding: EdgeInsets.zero,
+                constraints: const BoxConstraints(),
+                splashRadius: 18,
+              ),
+            const SizedBox(width: 8),
             if (onDelete != null)
               IconButton(
                 onPressed: onDelete,
@@ -76,11 +88,7 @@ class CategoryTile extends StatelessWidget {
                 splashRadius: 18,
               ),
             const SizedBox(width: 8),
-            const Icon(
-              Icons.chevron_right,
-              size: 16,
-              color: AppColors.label,
-            ),
+            const Icon(Icons.chevron_right, size: 16, color: AppColors.label),
           ],
         ),
       ),
