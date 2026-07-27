@@ -1,8 +1,8 @@
-import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
 import 'package:ceyiz_listem/features/categories/presentation/screens/category_screen.dart';
 import 'package:ceyiz_listem/features/home/presentation/screens/home_page.dart';
+import 'package:ceyiz_listem/features/products/presentation/screens/product_screen.dart';
 
 class AppRouter {
   const AppRouter._();
@@ -19,10 +19,7 @@ class AppRouter {
         path: '/categories/:categoryId/products',
         builder: (context, state) {
           final categoryId = state.pathParameters['categoryId']!;
-          return Scaffold(
-            appBar: AppBar(title: const Text('Ürünler')),
-            body: Center(child: Text('categoryId: $categoryId')),
-          );
+          return ProductScreen(categoryId: categoryId);
         },
       ),
     ],

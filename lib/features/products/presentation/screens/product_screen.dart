@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import 'package:ceyiz_listem/core/theme/app_colors.dart';
 import 'package:ceyiz_listem/features/categories/presentation/providers/category_state_notifier.dart';
 import 'package:ceyiz_listem/features/products/presentation/providers/product_state_notifier.dart';
 import 'package:ceyiz_listem/features/products/presentation/widgets/product_tile.dart';
@@ -25,15 +26,38 @@ class ProductScreen extends ConsumerWidget {
 
     return Scaffold(
       appBar: AppBar(title: Text(title)),
-      body: products.isEmpty
-          ? const Center(child: Text('Bu koleksiyonda henüz ürün yok.'))
-          : ListView.builder(
-              padding: const EdgeInsets.all(16),
-              itemCount: products.length,
-              itemBuilder: (context, index) {
-                return ProductTile(product: products[index]);
-              },
+      body: Padding(
+        padding: const EdgeInsets.all(16),
+        child: Column(
+          children: [
+            Expanded(
+              child: products.isEmpty
+                  ? const Center(child: Text('Bu koleksiyonda henüz ürün yok.'))
+                  : ListView.builder(
+                      itemCount: products.length,
+                      itemBuilder: (context, index) {
+                        return ProductTile(product: products[index]);
+                      },
+                    ),
             ),
+            const SizedBox(height: 12),
+            const Row(
+              children: [
+                Expanded(child: Divider(color: AppColors.borderStrong)),
+              ],
+            ),
+            const SizedBox(height: 12),
+            OutlinedButton(
+              onPressed: () {},
+              style: OutlinedButton.styleFrom(
+                side: const BorderSide(color: AppColors.terracotta, width: 1),
+                padding: const EdgeInsets.symmetric(vertical: 13),
+              ),
+              child: const Text('+ Ürün ekle'),
+            ),
+          ],
+        ),
+      ),
     );
   }
 }
