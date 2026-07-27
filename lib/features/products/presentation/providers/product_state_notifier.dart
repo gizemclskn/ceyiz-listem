@@ -55,13 +55,8 @@ class ProductStateNotifier extends StateNotifier<List<ProductModel>> {
         state.where((product) => product.categoryId == categoryId).toList()
           ..sort((a, b) => a.sortOrder.compareTo(b.sortOrder));
 
-    var targetIndex = newIndex;
-    if (targetIndex > oldIndex) {
-      targetIndex -= 1;
-    }
-
     final movedProduct = categoryProducts.removeAt(oldIndex);
-    categoryProducts.insert(targetIndex, movedProduct);
+    categoryProducts.insert(newIndex, movedProduct);
 
     for (var i = 0; i < categoryProducts.length; i++) {
       final product = categoryProducts[i];

@@ -13,12 +13,14 @@ class ProductTile extends StatelessWidget {
   const ProductTile({
     super.key,
     required this.product,
+    required this.index,
     this.onTap,
     this.onToggleStatus,
     this.onDelete,
   });
 
   final ProductModel product;
+  final int index;
   final VoidCallback? onTap;
   final VoidCallback? onToggleStatus;
   final VoidCallback? onDelete;
@@ -104,7 +106,7 @@ class ProductTile extends StatelessWidget {
               ),
             ),
             if (onDelete != null) ...[
-              const SizedBox(width: 8),
+              const SizedBox(width: 4),
               IconButton(
                 onPressed: onDelete,
                 icon: const Icon(Icons.delete_outline, size: 18),
@@ -114,6 +116,18 @@ class ProductTile extends StatelessWidget {
                 splashRadius: 18,
               ),
             ],
+            const SizedBox(width: 4),
+            ReorderableDragStartListener(
+              index: index,
+              child: const Padding(
+                padding: EdgeInsets.symmetric(horizontal: 4),
+                child: Icon(
+                  Icons.drag_handle,
+                  size: 20,
+                  color: AppColors.borderStrong,
+                ),
+              ),
+            ),
           ],
         ),
       ),

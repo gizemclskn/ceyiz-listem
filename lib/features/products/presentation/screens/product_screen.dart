@@ -83,11 +83,19 @@ class ProductScreen extends ConsumerWidget {
             Expanded(
               child: products.isEmpty
                   ? const Center(child: Text('Bu koleksiyonda henüz ürün yok.'))
-                  : ListView.builder(
+                  : ReorderableListView.builder(
                       itemCount: products.length,
+                      buildDefaultDragHandles: false,
+                      onReorderItem: (index, newIndex) {
+                        ref
+                            .read(productStateNotifierProvider.notifier)
+                            .reorder(categoryId, index, newIndex);
+                      },
                       itemBuilder: (context, index) {
                         final product = products[index];
                         return ProductTile(
+                          key: ValueKey(product.id),
+                          index: index,
                           product: product,
                           onTap: () {
                             showModalBottomSheet(

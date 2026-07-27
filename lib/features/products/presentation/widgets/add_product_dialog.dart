@@ -7,29 +7,47 @@ import 'package:ceyiz_listem/features/categories/presentation/providers/category
 import 'package:ceyiz_listem/features/products/data/models/product_model.dart';
 import 'package:ceyiz_listem/features/products/presentation/providers/product_state_notifier.dart';
 
-/// Yeni ürün ekleme formunu gösteren alt sayfa (bottom sheet).
+/// Ürün ekleme/düzenleme formunu gösteren alt sayfa (bottom sheet).
 ///
-/// İkon, kategoriden otomatik alınır. Fiyat isteğe bağlıdır; boş
-/// bırakılırsa 0 olarak kaydedilir. Doğrulama geçtiğinde ürünü
-/// kalıcı olarak kaydeder.
+/// [product] verilirse düzenleme modunda açılır ve mevcut değerlerle
+/// önceden doldurulur; verilmezse yeni ürün ekleme modunda açılır.
+/// İkon her zaman kategoriden miras alınır.
 class AddProductDialog extends ConsumerStatefulWidget {
-  const AddProductDialog({super.key, required this.categoryId});
+  const AddProductDialog({super.key, required this.categoryId, this.product});
 
   final String categoryId;
+  final ProductModel? product;
 
   @override
   ConsumerState<AddProductDialog> createState() => _AddProductDialogState();
 }
 
 class _AddProductDialogState extends ConsumerState<AddProductDialog> {
-  final TextEditingController _nameController = TextEditingController();
-  final TextEditingController _priceController = TextEditingController();
-  final TextEditingController _noteController = TextEditingController();
+  late final TextEditingController _nameController;
+  late final TextEditingController _priceController;
+  late final TextEditingController _noteController;
 
   String? _nameError;
   String? _priceError;
 
   static const int _maxNameLength = 50;
+
+  bool get _isEditMode => widget.product != null;
+
+  @override
+  void initState() {
+    super.initState();
+
+    final product = widget.product;
+
+    _nameController = TextEditingController(text: product?.name ?? '');
+    _priceController = TextEditingController(
+      text: product == null || product.price == 0
+          ? ''
+          : (product.price / 100).toStringAsFixed(0),
+    );
+    _noteController = TextEditingController(text: product?.note ?? '');
+  }
 
   @override
   void dispose() {
@@ -74,36 +92,51 @@ class _AddProductDialogState extends ConsumerState<AddProductDialog> {
       return;
     }
 
-    final categories = ref.read(categoryStateNotifierProvider);
-    final category = categories
-        .where((c) => c.id == widget.categoryId)
-        .firstOrNull;
-    final iconCodePoint =
-        category?.iconCodePoint ?? Icons.category_outlined.codePoint;
+    final notifier = ref.read(productStateNotifierProvider.notifier);
 
-    final existingProducts = ref
-        .read(productStateNotifierProvider.notifier)
-        .productsForCategory(widget.categoryId);
-    final nextSortOrder = existingProducts.isEmpty
-        ? 0
-        : existingProducts
-                  .map((product) => product.sortOrder)
-                  .reduce((a, b) => a > b ? a : b) +
-              1;
+    if (_isEditMode) {
+      final existing = widget.product!;
+      final updatedProduct = ProductModel(
+        id: existing.id,
+        name: trimmedName,
+        categoryId: existing.categoryId,
+        iconCodePoint: existing.iconCodePoint,
+        price: (parsedPrice * 100).round(),
+        note: trimmedNote.isEmpty ? null : trimmedNote,
+        isPurchased: existing.isPurchased,
+        sortOrder: existing.sortOrder,
+        createdAt: existing.createdAt,
+      );
+      notifier.update(updatedProduct);
+    } else {
+      final categories = ref.read(categoryStateNotifierProvider);
+      final category = categories
+          .where((c) => c.id == widget.categoryId)
+          .firstOrNull;
+      final iconCodePoint =
+          category?.iconCodePoint ?? Icons.category_outlined.codePoint;
 
-    final newProduct = ProductModel(
-      id: DateTime.now().microsecondsSinceEpoch.toString(),
-      name: trimmedName,
-      categoryId: widget.categoryId,
-      iconCodePoint: iconCodePoint,
-      price: (parsedPrice * 100).round(),
-      note: trimmedNote.isEmpty ? null : trimmedNote,
-      isPurchased: false,
-      sortOrder: nextSortOrder,
-      createdAt: DateTime.now(),
-    );
+      final existingProducts = notifier.productsForCategory(widget.categoryId);
+      final nextSortOrder = existingProducts.isEmpty
+          ? 0
+          : existingProducts
+                    .map((product) => product.sortOrder)
+                    .reduce((a, b) => a > b ? a : b) +
+                1;
 
-    ref.read(productStateNotifierProvider.notifier).add(newProduct);
+      final newProduct = ProductModel(
+        id: DateTime.now().microsecondsSinceEpoch.toString(),
+        name: trimmedName,
+        categoryId: widget.categoryId,
+        iconCodePoint: iconCodePoint,
+        price: (parsedPrice * 100).round(),
+        note: trimmedNote.isEmpty ? null : trimmedNote,
+        isPurchased: false,
+        sortOrder: nextSortOrder,
+        createdAt: DateTime.now(),
+      );
+      notifier.add(newProduct);
+    }
 
     Navigator.of(context).pop();
   }
@@ -135,7 +168,10 @@ class _AddProductDialogState extends ConsumerState<AddProductDialog> {
                 ),
               ),
             ),
-            Text('Yeni ürün', style: Theme.of(context).textTheme.titleLarge),
+            Text(
+              _isEditMode ? 'Ürünü düzenle' : 'Yeni ürün',
+              style: Theme.of(context).textTheme.titleLarge,
+            ),
             const SizedBox(height: 18),
             Text('Ürün adı', style: Theme.of(context).textTheme.bodySmall),
             const SizedBox(height: 6),
