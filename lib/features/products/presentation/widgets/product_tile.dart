@@ -1,0 +1,116 @@
+import 'package:flutter/material.dart';
+import 'package:intl/intl.dart';
+
+import 'package:ceyiz_listem/core/theme/app_colors.dart';
+import 'package:ceyiz_listem/core/theme/app_theme.dart';
+import 'package:ceyiz_listem/features/products/data/models/product_model.dart';
+
+/// Ürün listesinde her bir ürünü temsil eden reusable kart.
+///
+/// Icon, isim, fiyat ve satın alma durumu rozeti içerir.
+class ProductTile extends StatelessWidget {
+  const ProductTile({
+    super.key,
+    required this.product,
+    this.onTap,
+    this.onDelete,
+  });
+
+  final ProductModel product;
+  final VoidCallback? onTap;
+  final VoidCallback? onDelete;
+
+  static final _currencyFormat = NumberFormat.currency(
+    locale: 'tr_TR',
+    symbol: '₺',
+    decimalDigits: 0,
+  );
+
+  String get _formattedPrice => _currencyFormat.format(product.price / 100);
+
+  @override
+  Widget build(BuildContext context) {
+    return GestureDetector(
+      onTap: onTap,
+      child: Container(
+        margin: const EdgeInsets.only(bottom: 8),
+        padding: const EdgeInsets.symmetric(horizontal: 13, vertical: 11),
+        decoration: BoxDecoration(
+          color: AppColors.card,
+          border: Border.all(color: AppColors.border, width: 0.5),
+          borderRadius: AppTheme.signatureRadius,
+        ),
+        child: Row(
+          children: [
+            Container(
+              width: 38,
+              height: 38,
+              decoration: const BoxDecoration(
+                color: AppColors.iconBg,
+                borderRadius: BorderRadius.only(
+                  topLeft: Radius.circular(4),
+                  topRight: Radius.circular(12),
+                  bottomLeft: Radius.circular(12),
+                  bottomRight: Radius.circular(4),
+                ),
+              ),
+              child: Icon(
+                // TODO(Task 24 kararına paralel): iconCodePoint yerine
+                // isim/key tabanlı bir ikon eşlemesine geçilecek.
+                // ignore: non_const_argument_for_const_parameter
+                IconData(product.iconCodePoint, fontFamily: 'MaterialIcons'),
+                size: 17,
+                color: AppColors.terracottaDark,
+              ),
+            ),
+            const SizedBox(width: 12),
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    product.name,
+                    style: Theme.of(context).textTheme.bodyLarge,
+                  ),
+                  Text(
+                    _formattedPrice,
+                    style: Theme.of(context).textTheme.bodySmall,
+                  ),
+                ],
+              ),
+            ),
+            Container(
+              padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+              decoration: BoxDecoration(
+                color: product.isPurchased
+                    ? AppColors.successBg
+                    : AppColors.warnBg,
+                borderRadius: BorderRadius.circular(8),
+              ),
+              child: Text(
+                product.isPurchased ? 'Alındı' : 'Bekliyor',
+                style: TextStyle(
+                  fontSize: 11,
+                  color: product.isPurchased
+                      ? AppColors.successText
+                      : AppColors.warnText,
+                ),
+              ),
+            ),
+            if (onDelete != null) ...[
+              const SizedBox(width: 8),
+              IconButton(
+                onPressed: onDelete,
+                icon: const Icon(Icons.delete_outline, size: 18),
+                color: AppColors.dangerText,
+                padding: EdgeInsets.zero,
+                constraints: const BoxConstraints(),
+                splashRadius: 18,
+              ),
+            ],
+          ],
+        ),
+      ),
+    );
+  }
+}
