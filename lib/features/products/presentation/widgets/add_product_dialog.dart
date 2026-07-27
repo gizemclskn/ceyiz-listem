@@ -1,24 +1,27 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import 'package:ceyiz_listem/core/theme/app_colors.dart';
 import 'package:ceyiz_listem/core/theme/app_theme.dart';
+import 'package:ceyiz_listem/features/categories/presentation/providers/category_state_notifier.dart';
+import 'package:ceyiz_listem/features/products/data/models/product_model.dart';
+import 'package:ceyiz_listem/features/products/presentation/providers/product_state_notifier.dart';
 
 /// Yeni ürün ekleme formunu gösteren alt sayfa (bottom sheet).
 ///
-/// İkon, kategoriden otomatik alınır. Fiyat isteğe bağlıdır (henüz
-/// alınmamış, hediye gelmiş vb. ürünler için). Bu widget form
-/// validasyonu yapar ancak henüz gerçek bir kayıt işlemi
-/// gerçekleştirmez.
-class AddProductDialog extends StatefulWidget {
+/// İkon, kategoriden otomatik alınır. Fiyat isteğe bağlıdır; boş
+/// bırakılırsa 0 olarak kaydedilir. Doğrulama geçtiğinde ürünü
+/// kalıcı olarak kaydeder.
+class AddProductDialog extends ConsumerStatefulWidget {
   const AddProductDialog({super.key, required this.categoryId});
 
   final String categoryId;
 
   @override
-  State<AddProductDialog> createState() => _AddProductDialogState();
+  ConsumerState<AddProductDialog> createState() => _AddProductDialogState();
 }
 
-class _AddProductDialogState extends State<AddProductDialog> {
+class _AddProductDialogState extends ConsumerState<AddProductDialog> {
   final TextEditingController _nameController = TextEditingController();
   final TextEditingController _priceController = TextEditingController();
   final TextEditingController _noteController = TextEditingController();
@@ -39,9 +42,11 @@ class _AddProductDialogState extends State<AddProductDialog> {
   void _handleSave() {
     final trimmedName = _nameController.text.trim();
     final priceText = _priceController.text.trim();
+    final trimmedNote = _noteController.text.trim();
 
     String? nameError;
     String? priceError;
+    double parsedPrice = 0;
 
     if (trimmedName.isEmpty) {
       nameError = 'Ürün adı boş olamaz.';
@@ -49,13 +54,14 @@ class _AddProductDialogState extends State<AddProductDialog> {
       nameError = 'Ürün adı en fazla $_maxNameLength karakter olabilir.';
     }
 
-    // Fiyat isteğe bağlıdır; yalnızca girildiyse doğrulanır.
     if (priceText.isNotEmpty) {
-      final parsedPrice = double.tryParse(priceText.replaceAll(',', '.'));
-      if (parsedPrice == null) {
+      final value = double.tryParse(priceText.replaceAll(',', '.'));
+      if (value == null) {
         priceError = 'Geçerli bir fiyat girin.';
-      } else if (parsedPrice < 0) {
+      } else if (value < 0) {
         priceError = 'Fiyat negatif olamaz.';
+      } else {
+        parsedPrice = value;
       }
     }
 
@@ -68,7 +74,38 @@ class _AddProductDialogState extends State<AddProductDialog> {
       return;
     }
 
-    // Gerçek kayıt işlemi Task 51'de eklenecek.
+    final categories = ref.read(categoryStateNotifierProvider);
+    final category = categories
+        .where((c) => c.id == widget.categoryId)
+        .firstOrNull;
+    final iconCodePoint =
+        category?.iconCodePoint ?? Icons.category_outlined.codePoint;
+
+    final existingProducts = ref
+        .read(productStateNotifierProvider.notifier)
+        .productsForCategory(widget.categoryId);
+    final nextSortOrder = existingProducts.isEmpty
+        ? 0
+        : existingProducts
+                  .map((product) => product.sortOrder)
+                  .reduce((a, b) => a > b ? a : b) +
+              1;
+
+    final newProduct = ProductModel(
+      id: DateTime.now().microsecondsSinceEpoch.toString(),
+      name: trimmedName,
+      categoryId: widget.categoryId,
+      iconCodePoint: iconCodePoint,
+      price: (parsedPrice * 100).round(),
+      note: trimmedNote.isEmpty ? null : trimmedNote,
+      isPurchased: false,
+      sortOrder: nextSortOrder,
+      createdAt: DateTime.now(),
+    );
+
+    ref.read(productStateNotifierProvider.notifier).add(newProduct);
+
+    Navigator.of(context).pop();
   }
 
   @override

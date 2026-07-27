@@ -83,6 +83,15 @@ class ProductStateNotifier extends StateNotifier<List<ProductModel>> {
 
     load();
   }
+
+  /// Belirtilen kategoriye ait ürünleri, sortOrder'a göre sıralı döndürür.
+  List<ProductModel> productsForCategory(String categoryId) {
+    final filtered = state
+        .where((product) => product.categoryId == categoryId)
+        .toList();
+    filtered.sort((a, b) => a.sortOrder.compareTo(b.sortOrder));
+    return filtered;
+  }
 }
 
 /// [ProductStateNotifier] için provider.
