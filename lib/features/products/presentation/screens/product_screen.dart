@@ -28,6 +28,39 @@ class ProductScreen extends ConsumerWidget {
     ref.read(productStateNotifierProvider.notifier).update(updated);
   }
 
+  Future<void> _confirmDelete(
+    BuildContext context,
+    WidgetRef ref,
+    String productId,
+    String productName,
+  ) async {
+    final confirmed = await showDialog<bool>(
+      context: context,
+      builder: (context) => AlertDialog(
+        backgroundColor: AppColors.cream,
+        title: const Text('Ürünü sil'),
+        content: Text('"$productName" ürününü silmek istediğine emin misin?'),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.of(context).pop(false),
+            child: const Text('İptal'),
+          ),
+          TextButton(
+            onPressed: () => Navigator.of(context).pop(true),
+            child: const Text(
+              'Sil',
+              style: TextStyle(color: AppColors.dangerText),
+            ),
+          ),
+        ],
+      ),
+    );
+
+    if (confirmed == true) {
+      ref.read(productStateNotifierProvider.notifier).delete(productId);
+    }
+  }
+
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final categories = ref.watch(categoryStateNotifierProvider);
@@ -68,6 +101,12 @@ class ProductScreen extends ConsumerWidget {
                             );
                           },
                           onToggleStatus: () => _toggleStatus(ref, product),
+                          onDelete: () => _confirmDelete(
+                            context,
+                            ref,
+                            product.id,
+                            product.name,
+                          ),
                         );
                       },
                     ),
