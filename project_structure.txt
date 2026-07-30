@@ -1,0 +1,2189 @@
+Folder PATH listing
+Volume serial number is 000000B6 1612:DC99
+C:.
+-   .flutter-plugins-dependencies
+-   .gitignore
+-   .metadata
+-   analysis_options.yaml
+-   ceyiz_listem.iml
+-   project_structure.txt
+-   pubspec.lock
+-   pubspec.yaml
+-   README.md
+-   
++¦¦¦.dart_tool
+-   -   package_config.json
+-   -   package_graph.json
+-   -   version
+-   -   
+-   +¦¦¦build
+-   -   +¦¦¦entrypoint
+-   -   -       .packageLocations
+-   -   -       build.dart
+-   -   -       build.dart.dill
+-   -   -       
+-   -   +¦¦¦fcd1995bc647fb959e82ea360c6c2c9a
+-   -   -       asset_graph.json
+-   -   -       
+-   -   L¦¦¦generated
+-   -       +¦¦¦ceyiz_listem
+-   -       -   L¦¦¦lib
+-   -       -       L¦¦¦features
+-   -       -           +¦¦¦categories
+-   -       -           -   L¦¦¦data
+-   -       -           -       L¦¦¦models
+-   -       -           -               category_model.hive_generator.g.part
+-   -       -           -               
+-   -       -           L¦¦¦products
+-   -       -               L¦¦¦data
+-   -       -                   L¦¦¦models
+-   -       -                           product_model.hive_generator.g.part
+-   -       -                           
+-   -       +¦¦¦crypto
+-   -       -   L¦¦¦lib
+-   -       -           crypto.dart.transitive_digest
+-   -       -           
+-   -       +¦¦¦hive
+-   -       -   L¦¦¦lib
+-   -       -           hive.dart.transitive_digest
+-   -       -           
+-   -       L¦¦¦meta
+-   -           L¦¦¦lib
+-   -                   meta.dart.transitive_digest
+-   -                   
+-   +¦¦¦build_resolvers
+-   -       sdk.sum
+-   -       sdk.sum.deps
+-   -       
+-   +¦¦¦chrome-device
+-   -   L¦¦¦Default
+-   -       -   Account Web Data
+-   -       -   Account Web Data-journal
+-   -       -   Affiliation Database
+-   -       -   Affiliation Database-journal
+-   -       -   BookmarkMergedSurfaceOrdering
+-   -       -   BrowsingTopicsSiteData
+-   -       -   BrowsingTopicsSiteData-journal
+-   -       -   BrowsingTopicsState
+-   -       -   DIPS
+-   -       -   engine_allowlist.bf
+-   -       -   Favicons
+-   -       -   Favicons-journal
+-   -       -   heavy_ad_intervention_opt_out.db
+-   -       -   heavy_ad_intervention_opt_out.db-journal
+-   -       -   History
+-   -       -   History-journal
+-   -       -   LOCK
+-   -       -   LOG
+-   -       -   LOG.old
+-   -       -   Login Data
+-   -       -   Login Data For Account
+-   -       -   Login Data For Account-journal
+-   -       -   Login Data-journal
+-   -       -   Network Action Predictor
+-   -       -   Network Action Predictor-journal
+-   -       -   Preferences
+-   -       -   PreferredApps
+-   -       -   README
+-   -       -   Secure Preferences
+-   -       -   ServerCertificate
+-   -       -   ServerCertificate-journal
+-   -       -   SharedStorage
+-   -       -   Shortcuts
+-   -       -   Shortcuts-journal
+-   -       -   Top Sites
+-   -       -   Top Sites-journal
+-   -       -   trusted_vault.pb
+-   -       -   Web Data
+-   -       -   Web Data-journal
+-   -       -   
+-   -       +¦¦¦AutofillStrikeDatabase
+-   -       -       LOCK
+-   -       -       LOG
+-   -       -       LOG.old
+-   -       -       
+-   -       +¦¦¦blob_storage
+-   -       -   +¦¦¦0594830c-f360-4371-b71e-a99fc5b8da82
+-   -       -   +¦¦¦05d5d708-e836-4507-8902-8d971fc6be15
+-   -       -   +¦¦¦05f9c869-5c28-4a94-b2e2-88eb98f21762
+-   -       -   +¦¦¦06870d71-867d-49c8-8ade-c202d56ff785
+-   -       -   +¦¦¦08e953e9-c8a2-4b50-8c97-40d3bc77447b
+-   -       -   +¦¦¦092dbbb1-d0e2-4409-8510-dc5c6371d745
+-   -       -   +¦¦¦09841a7f-0498-473f-8a31-27595283c2bf
+-   -       -   +¦¦¦0cf728f1-dee9-4f52-ba71-c7f9809dc5e2
+-   -       -   +¦¦¦114822b0-6826-4146-b095-b41b77796230
+-   -       -   +¦¦¦2253418f-8dd9-448e-8c56-8773f9c9fbe4
+-   -       -   +¦¦¦286d3e5a-3c1d-4746-a47d-71d46cb60e99
+-   -       -   +¦¦¦2eed5935-ff2c-44d1-b13c-4493628bc481
+-   -       -   +¦¦¦31dbf837-b2d5-4eed-8016-b180e1995594
+-   -       -   +¦¦¦33b9c569-3d5a-49d4-bd11-617b0422a60a
+-   -       -   +¦¦¦35330ecc-7c79-4d74-86b8-9686661657fc
+-   -       -   +¦¦¦45432d1f-e459-4a45-b9ba-02548a1ba59d
+-   -       -   +¦¦¦4c9b13f5-8a26-4666-84ad-3a500f0328c9
+-   -       -   +¦¦¦519925da-23e9-4dad-8ab4-a943c829fda4
+-   -       -   +¦¦¦59e4ec1f-e4f0-4a62-8293-f45030df4c4b
+-   -       -   +¦¦¦64e9d228-f083-46f9-8f66-2249d73a8da6
+-   -       -   +¦¦¦665bc1a6-cdce-4531-b559-8471b0434cdc
+-   -       -   +¦¦¦69c687a4-8d99-4b5f-86ae-c4b72d9fdb85
+-   -       -   +¦¦¦6c1b6c61-a03a-4862-ba65-f0742b6174be
+-   -       -   +¦¦¦71b4f9b3-2e94-4374-b4cd-939c67dbae7c
+-   -       -   +¦¦¦80823494-478e-486f-838e-e932b8fed4b4
+-   -       -   +¦¦¦8328dc2a-ff05-4def-9f51-f963205d737f
+-   -       -   +¦¦¦8452b742-b16e-4625-9802-80abaaa56f9e
+-   -       -   +¦¦¦8636215b-a5fd-4beb-a14a-2a52c02f4cce
+-   -       -   +¦¦¦86c30c12-8033-4395-8cda-7b487cac50f9
+-   -       -   +¦¦¦88e72d59-6b33-4fb8-af18-280193990fee
+-   -       -   +¦¦¦8a085401-0bfa-4904-8c84-7f00f30b2d33
+-   -       -   +¦¦¦8bcf3fb6-dec2-4018-8403-a4f111112aa6
+-   -       -   +¦¦¦8eb31516-a5bb-4389-a58d-3e3904908705
+-   -       -   +¦¦¦922427c8-5526-4b9b-bb16-cfd4c0e5bd1e
+-   -       -   +¦¦¦97f697f4-d1b2-4e5f-8968-2a9dfbc1e612
+-   -       -   +¦¦¦a0bbcd8f-16d8-400f-89a4-6e65f7f9de2e
+-   -       -   +¦¦¦a3fc0556-98f8-4d0f-9c7e-ceee14112f66
+-   -       -   +¦¦¦a687050d-87a9-41aa-b399-a5a064b60e03
+-   -       -   +¦¦¦a865ae2e-af3f-4443-a7f7-64f5fab25074
+-   -       -   +¦¦¦b3ad1e21-9e4b-48d3-af00-750b5be3f991
+-   -       -   +¦¦¦bffedfb0-d748-4b42-a526-874c658e63ee
+-   -       -   +¦¦¦c1860754-64ec-408d-a5ee-159096ca22ec
+-   -       -   +¦¦¦c19c9a32-da32-482d-9fde-25f781dc0da6
+-   -       -   +¦¦¦c6450626-6c2b-4221-915f-70c4f2f7a991
+-   -       -   +¦¦¦c8d5c114-51ee-4e55-8db2-66f56a54a8a9
+-   -       -   +¦¦¦c95c025d-29c9-4e88-9aba-3b972249663a
+-   -       -   +¦¦¦d672df02-cb58-4b31-bf33-1566fd83b7e4
+-   -       -   +¦¦¦d675d40f-e783-498a-9cb0-f6a28474c265
+-   -       -   +¦¦¦d93d5bdd-e42e-4ef0-8525-c8e1ea5c4a4a
+-   -       -   +¦¦¦e3a76e03-5080-4f01-a1cf-87adf619e1f8
+-   -       -   +¦¦¦e406d40e-bba0-4540-89d6-e454acb867ed
+-   -       -   +¦¦¦e5c8431a-946d-4183-9d86-2e7aecb50587
+-   -       -   +¦¦¦e5caa0d5-2dbb-4672-a5bb-21b691746c68
+-   -       -   +¦¦¦e8733d28-5907-474c-a664-6693caab0776
+-   -       -   +¦¦¦edccb1d8-8cad-4055-859d-b7164b0d7f77
+-   -       -   +¦¦¦f1d67100-2963-437f-baf7-f4fe3dee0b2a
+-   -       -   +¦¦¦fb52f5e0-c21c-4310-9fbc-4726f44cc8ec
+-   -       -   L¦¦¦fb69ad66-9d92-4353-a776-5cc5df0bc9ad
+-   -       +¦¦¦BudgetDatabase
+-   -       -       LOCK
+-   -       -       LOG
+-   -       -       LOG.old
+-   -       -       
+-   -       +¦¦¦chrome_cart_db
+-   -       -       LOCK
+-   -       -       LOG
+-   -       -       LOG.old
+-   -       -       
+-   -       +¦¦¦ClientCertificates
+-   -       -       LOCK
+-   -       -       LOG
+-   -       -       LOG.old
+-   -       -       
+-   -       +¦¦¦commerce_subscription_db
+-   -       -       LOCK
+-   -       -       LOG
+-   -       -       LOG.old
+-   -       -       
+-   -       +¦¦¦discounts_db
+-   -       -       LOCK
+-   -       -       LOG
+-   -       -       LOG.old
+-   -       -       
+-   -       +¦¦¦discount_infos_db
+-   -       -       LOCK
+-   -       -       LOG
+-   -       -       LOG.old
+-   -       -       
+-   -       +¦¦¦Download Service
+-   -       -   +¦¦¦EntryDB
+-   -       -   -       LOCK
+-   -       -   -       LOG
+-   -       -   -       LOG.old
+-   -       -   -       
+-   -       -   L¦¦¦Files
+-   -       +¦¦¦Extension Rules
+-   -       -       000003.log
+-   -       -       CURRENT
+-   -       -       LOCK
+-   -       -       LOG
+-   -       -       LOG.old
+-   -       -       MANIFEST-000001
+-   -       -       
+-   -       +¦¦¦Extension Scripts
+-   -       -       000003.log
+-   -       -       CURRENT
+-   -       -       LOCK
+-   -       -       LOG
+-   -       -       LOG.old
+-   -       -       MANIFEST-000001
+-   -       -       
+-   -       +¦¦¦Extension State
+-   -       -       000003.log
+-   -       -       CURRENT
+-   -       -       LOCK
+-   -       -       LOG
+-   -       -       LOG.old
+-   -       -       MANIFEST-000001
+-   -       -       
+-   -       +¦¦¦Feature Engagement Tracker
+-   -       -   +¦¦¦AvailabilityDB
+-   -       -   -       LOCK
+-   -       -   -       LOG
+-   -       -   -       LOG.old
+-   -       -   -       
+-   -       -   L¦¦¦EventDB
+-   -       -           LOCK
+-   -       -           LOG
+-   -       -           LOG.old
+-   -       -           
+-   -       +¦¦¦GCM Store
+-   -       -   -   000003.log
+-   -       -   -   CURRENT
+-   -       -   -   LOCK
+-   -       -   -   LOG
+-   -       -   -   MANIFEST-000001
+-   -       -   -   
+-   -       -   L¦¦¦Encryption
+-   -       -           000003.log
+-   -       -           CURRENT
+-   -       -           LOCK
+-   -       -           LOG
+-   -       -           LOG.old
+-   -       -           MANIFEST-000001
+-   -       -           
+-   -       +¦¦¦IndexedDB
+-   -       -   +¦¦¦http_localhost_49679.indexeddb.leveldb
+-   -       -   -       000003.log
+-   -       -   -       CURRENT
+-   -       -   -       LOCK
+-   -       -   -       LOG
+-   -       -   -       MANIFEST-000001
+-   -       -   -       
+-   -       -   +¦¦¦http_localhost_49708.indexeddb.leveldb
+-   -       -   -       000003.log
+-   -       -   -       CURRENT
+-   -       -   -       LOCK
+-   -       -   -       LOG
+-   -       -   -       MANIFEST-000001
+-   -       -   -       
+-   -       -   +¦¦¦http_localhost_49938.indexeddb.leveldb
+-   -       -   -       000003.log
+-   -       -   -       CURRENT
+-   -       -   -       LOCK
+-   -       -   -       LOG
+-   -       -   -       MANIFEST-000001
+-   -       -   -       
+-   -       -   +¦¦¦http_localhost_50838.indexeddb.leveldb
+-   -       -   -       000003.log
+-   -       -   -       CURRENT
+-   -       -   -       LOCK
+-   -       -   -       LOG
+-   -       -   -       MANIFEST-000001
+-   -       -   -       
+-   -       -   +¦¦¦http_localhost_51113.indexeddb.leveldb
+-   -       -   -       000003.log
+-   -       -   -       CURRENT
+-   -       -   -       LOCK
+-   -       -   -       LOG
+-   -       -   -       MANIFEST-000001
+-   -       -   -       
+-   -       -   +¦¦¦http_localhost_51300.indexeddb.leveldb
+-   -       -   -       000004.log
+-   -       -   -       000005.ldb
+-   -       -   -       CURRENT
+-   -       -   -       LOCK
+-   -       -   -       LOG
+-   -       -   -       MANIFEST-000001
+-   -       -   -       
+-   -       -   +¦¦¦http_localhost_52625.indexeddb.leveldb
+-   -       -   -       000003.log
+-   -       -   -       CURRENT
+-   -       -   -       LOCK
+-   -       -   -       LOG
+-   -       -   -       MANIFEST-000001
+-   -       -   -       
+-   -       -   +¦¦¦http_localhost_52935.indexeddb.leveldb
+-   -       -   -       000003.log
+-   -       -   -       CURRENT
+-   -       -   -       LOCK
+-   -       -   -       LOG
+-   -       -   -       MANIFEST-000001
+-   -       -   -       
+-   -       -   +¦¦¦http_localhost_53276.indexeddb.leveldb
+-   -       -   -       000003.log
+-   -       -   -       CURRENT
+-   -       -   -       LOCK
+-   -       -   -       LOG
+-   -       -   -       MANIFEST-000001
+-   -       -   -       
+-   -       -   +¦¦¦http_localhost_53330.indexeddb.leveldb
+-   -       -   -       000003.log
+-   -       -   -       CURRENT
+-   -       -   -       LOCK
+-   -       -   -       LOG
+-   -       -   -       MANIFEST-000001
+-   -       -   -       
+-   -       -   +¦¦¦http_localhost_53670.indexeddb.leveldb
+-   -       -   -       000003.log
+-   -       -   -       CURRENT
+-   -       -   -       LOCK
+-   -       -   -       LOG
+-   -       -   -       MANIFEST-000001
+-   -       -   -       
+-   -       -   +¦¦¦http_localhost_53748.indexeddb.leveldb
+-   -       -   -       000003.log
+-   -       -   -       CURRENT
+-   -       -   -       LOCK
+-   -       -   -       LOG
+-   -       -   -       MANIFEST-000001
+-   -       -   -       
+-   -       -   +¦¦¦http_localhost_54096.indexeddb.leveldb
+-   -       -   -       000003.log
+-   -       -   -       CURRENT
+-   -       -   -       LOCK
+-   -       -   -       LOG
+-   -       -   -       LOG.old
+-   -       -   -       MANIFEST-000001
+-   -       -   -       
+-   -       -   +¦¦¦http_localhost_54135.indexeddb.leveldb
+-   -       -   -       000003.log
+-   -       -   -       CURRENT
+-   -       -   -       LOCK
+-   -       -   -       LOG
+-   -       -   -       LOG.old
+-   -       -   -       MANIFEST-000001
+-   -       -   -       
+-   -       -   +¦¦¦http_localhost_54207.indexeddb.leveldb
+-   -       -   -       000003.log
+-   -       -   -       CURRENT
+-   -       -   -       LOCK
+-   -       -   -       LOG
+-   -       -   -       MANIFEST-000001
+-   -       -   -       
+-   -       -   +¦¦¦http_localhost_54263.indexeddb.leveldb
+-   -       -   -       000003.log
+-   -       -   -       CURRENT
+-   -       -   -       LOCK
+-   -       -   -       LOG
+-   -       -   -       MANIFEST-000001
+-   -       -   -       
+-   -       -   +¦¦¦http_localhost_54565.indexeddb.leveldb
+-   -       -   -       000003.log
+-   -       -   -       CURRENT
+-   -       -   -       LOCK
+-   -       -   -       LOG
+-   -       -   -       MANIFEST-000001
+-   -       -   -       
+-   -       -   +¦¦¦http_localhost_55530.indexeddb.leveldb
+-   -       -   -       000003.log
+-   -       -   -       CURRENT
+-   -       -   -       LOCK
+-   -       -   -       LOG
+-   -       -   -       MANIFEST-000001
+-   -       -   -       
+-   -       -   +¦¦¦http_localhost_55612.indexeddb.leveldb
+-   -       -   -       000003.log
+-   -       -   -       CURRENT
+-   -       -   -       LOCK
+-   -       -   -       LOG
+-   -       -   -       MANIFEST-000001
+-   -       -   -       
+-   -       -   +¦¦¦http_localhost_56813.indexeddb.leveldb
+-   -       -   -       000003.log
+-   -       -   -       CURRENT
+-   -       -   -       LOCK
+-   -       -   -       LOG
+-   -       -   -       MANIFEST-000001
+-   -       -   -       
+-   -       -   +¦¦¦http_localhost_57092.indexeddb.leveldb
+-   -       -   -       000003.log
+-   -       -   -       CURRENT
+-   -       -   -       LOCK
+-   -       -   -       LOG
+-   -       -   -       MANIFEST-000001
+-   -       -   -       
+-   -       -   +¦¦¦http_localhost_57247.indexeddb.leveldb
+-   -       -   -       000003.log
+-   -       -   -       CURRENT
+-   -       -   -       LOCK
+-   -       -   -       LOG
+-   -       -   -       MANIFEST-000001
+-   -       -   -       
+-   -       -   +¦¦¦http_localhost_57267.indexeddb.leveldb
+-   -       -   -       000003.log
+-   -       -   -       CURRENT
+-   -       -   -       LOCK
+-   -       -   -       LOG
+-   -       -   -       MANIFEST-000001
+-   -       -   -       
+-   -       -   +¦¦¦http_localhost_57374.indexeddb.leveldb
+-   -       -   -       000003.log
+-   -       -   -       CURRENT
+-   -       -   -       LOCK
+-   -       -   -       LOG
+-   -       -   -       MANIFEST-000001
+-   -       -   -       
+-   -       -   +¦¦¦http_localhost_57793.indexeddb.leveldb
+-   -       -   -       000003.log
+-   -       -   -       CURRENT
+-   -       -   -       LOCK
+-   -       -   -       LOG
+-   -       -   -       MANIFEST-000001
+-   -       -   -       
+-   -       -   +¦¦¦http_localhost_58044.indexeddb.leveldb
+-   -       -   -       000003.log
+-   -       -   -       CURRENT
+-   -       -   -       LOCK
+-   -       -   -       LOG
+-   -       -   -       MANIFEST-000001
+-   -       -   -       
+-   -       -   +¦¦¦http_localhost_58549.indexeddb.leveldb
+-   -       -   -       000003.log
+-   -       -   -       CURRENT
+-   -       -   -       LOCK
+-   -       -   -       LOG
+-   -       -   -       MANIFEST-000001
+-   -       -   -       
+-   -       -   +¦¦¦http_localhost_58602.indexeddb.leveldb
+-   -       -   -       000003.log
+-   -       -   -       CURRENT
+-   -       -   -       LOCK
+-   -       -   -       LOG
+-   -       -   -       MANIFEST-000001
+-   -       -   -       
+-   -       -   +¦¦¦http_localhost_58631.indexeddb.leveldb
+-   -       -   -       000003.log
+-   -       -   -       CURRENT
+-   -       -   -       LOCK
+-   -       -   -       LOG
+-   -       -   -       LOG.old
+-   -       -   -       MANIFEST-000001
+-   -       -   -       
+-   -       -   +¦¦¦http_localhost_58632.indexeddb.leveldb
+-   -       -   -       000003.log
+-   -       -   -       CURRENT
+-   -       -   -       LOCK
+-   -       -   -       LOG
+-   -       -   -       MANIFEST-000001
+-   -       -   -       
+-   -       -   +¦¦¦http_localhost_58800.indexeddb.leveldb
+-   -       -   -       000003.log
+-   -       -   -       CURRENT
+-   -       -   -       LOCK
+-   -       -   -       LOG
+-   -       -   -       LOG.old
+-   -       -   -       MANIFEST-000001
+-   -       -   -       
+-   -       -   +¦¦¦http_localhost_58810.indexeddb.leveldb
+-   -       -   -       000003.log
+-   -       -   -       CURRENT
+-   -       -   -       LOCK
+-   -       -   -       LOG
+-   -       -   -       LOG.old
+-   -       -   -       MANIFEST-000001
+-   -       -   -       
+-   -       -   +¦¦¦http_localhost_58906.indexeddb.leveldb
+-   -       -   -       000003.log
+-   -       -   -       CURRENT
+-   -       -   -       LOCK
+-   -       -   -       LOG
+-   -       -   -       MANIFEST-000001
+-   -       -   -       
+-   -       -   +¦¦¦http_localhost_59665.indexeddb.leveldb
+-   -       -   -       000003.log
+-   -       -   -       CURRENT
+-   -       -   -       LOCK
+-   -       -   -       LOG
+-   -       -   -       MANIFEST-000001
+-   -       -   -       
+-   -       -   +¦¦¦http_localhost_59830.indexeddb.leveldb
+-   -       -   -       000003.log
+-   -       -   -       CURRENT
+-   -       -   -       LOCK
+-   -       -   -       LOG
+-   -       -   -       MANIFEST-000001
+-   -       -   -       
+-   -       -   +¦¦¦http_localhost_60042.indexeddb.leveldb
+-   -       -   -       000003.log
+-   -       -   -       CURRENT
+-   -       -   -       LOCK
+-   -       -   -       LOG
+-   -       -   -       MANIFEST-000001
+-   -       -   -       
+-   -       -   +¦¦¦http_localhost_60216.indexeddb.leveldb
+-   -       -   -       000003.log
+-   -       -   -       CURRENT
+-   -       -   -       LOCK
+-   -       -   -       LOG
+-   -       -   -       MANIFEST-000001
+-   -       -   -       
+-   -       -   +¦¦¦http_localhost_60280.indexeddb.leveldb
+-   -       -   -       000003.log
+-   -       -   -       CURRENT
+-   -       -   -       LOCK
+-   -       -   -       LOG
+-   -       -   -       LOG.old
+-   -       -   -       MANIFEST-000001
+-   -       -   -       
+-   -       -   +¦¦¦http_localhost_61211.indexeddb.leveldb
+-   -       -   -       000003.log
+-   -       -   -       CURRENT
+-   -       -   -       LOCK
+-   -       -   -       LOG
+-   -       -   -       MANIFEST-000001
+-   -       -   -       
+-   -       -   +¦¦¦http_localhost_61303.indexeddb.leveldb
+-   -       -   -       000003.log
+-   -       -   -       CURRENT
+-   -       -   -       LOCK
+-   -       -   -       LOG
+-   -       -   -       MANIFEST-000001
+-   -       -   -       
+-   -       -   +¦¦¦http_localhost_61825.indexeddb.leveldb
+-   -       -   -       000003.log
+-   -       -   -       CURRENT
+-   -       -   -       LOCK
+-   -       -   -       LOG
+-   -       -   -       MANIFEST-000001
+-   -       -   -       
+-   -       -   +¦¦¦http_localhost_61854.indexeddb.leveldb
+-   -       -   -       000003.log
+-   -       -   -       CURRENT
+-   -       -   -       LOCK
+-   -       -   -       LOG
+-   -       -   -       MANIFEST-000001
+-   -       -   -       
+-   -       -   +¦¦¦http_localhost_62649.indexeddb.leveldb
+-   -       -   -       000003.log
+-   -       -   -       CURRENT
+-   -       -   -       LOCK
+-   -       -   -       LOG
+-   -       -   -       MANIFEST-000001
+-   -       -   -       
+-   -       -   +¦¦¦http_localhost_62720.indexeddb.leveldb
+-   -       -   -       000003.log
+-   -       -   -       CURRENT
+-   -       -   -       LOCK
+-   -       -   -       LOG
+-   -       -   -       LOG.old
+-   -       -   -       MANIFEST-000001
+-   -       -   -       
+-   -       -   +¦¦¦http_localhost_63451.indexeddb.leveldb
+-   -       -   -       000003.log
+-   -       -   -       CURRENT
+-   -       -   -       LOCK
+-   -       -   -       LOG
+-   -       -   -       MANIFEST-000001
+-   -       -   -       
+-   -       -   +¦¦¦http_localhost_63482.indexeddb.leveldb
+-   -       -   -       000003.log
+-   -       -   -       CURRENT
+-   -       -   -       LOCK
+-   -       -   -       LOG
+-   -       -   -       MANIFEST-000001
+-   -       -   -       
+-   -       -   +¦¦¦http_localhost_63518.indexeddb.leveldb
+-   -       -   -       000003.log
+-   -       -   -       CURRENT
+-   -       -   -       LOCK
+-   -       -   -       LOG
+-   -       -   -       MANIFEST-000001
+-   -       -   -       
+-   -       -   +¦¦¦http_localhost_63806.indexeddb.leveldb
+-   -       -   -       000003.log
+-   -       -   -       CURRENT
+-   -       -   -       LOCK
+-   -       -   -       LOG
+-   -       -   -       MANIFEST-000001
+-   -       -   -       
+-   -       -   +¦¦¦http_localhost_64300.indexeddb.leveldb
+-   -       -   -       000003.log
+-   -       -   -       CURRENT
+-   -       -   -       LOCK
+-   -       -   -       LOG
+-   -       -   -       LOG.old
+-   -       -   -       MANIFEST-000001
+-   -       -   -       
+-   -       -   +¦¦¦http_localhost_64694.indexeddb.leveldb
+-   -       -   -       000003.log
+-   -       -   -       CURRENT
+-   -       -   -       LOCK
+-   -       -   -       LOG
+-   -       -   -       MANIFEST-000001
+-   -       -   -       
+-   -       -   +¦¦¦http_localhost_64763.indexeddb.leveldb
+-   -       -   -       000003.log
+-   -       -   -       CURRENT
+-   -       -   -       LOCK
+-   -       -   -       LOG
+-   -       -   -       MANIFEST-000001
+-   -       -   -       
+-   -       -   +¦¦¦http_localhost_64885.indexeddb.leveldb
+-   -       -   -       000003.log
+-   -       -   -       CURRENT
+-   -       -   -       LOCK
+-   -       -   -       LOG
+-   -       -   -       MANIFEST-000001
+-   -       -   -       
+-   -       -   +¦¦¦http_localhost_64912.indexeddb.leveldb
+-   -       -   -       000003.log
+-   -       -   -       CURRENT
+-   -       -   -       LOCK
+-   -       -   -       LOG
+-   -       -   -       MANIFEST-000001
+-   -       -   -       
+-   -       -   L¦¦¦http_localhost_65278.indexeddb.leveldb
+-   -       -           000003.log
+-   -       -           CURRENT
+-   -       -           LOCK
+-   -       -           LOG
+-   -       -           MANIFEST-000001
+-   -       -           
+-   -       +¦¦¦Local Storage
+-   -       -   L¦¦¦leveldb
+-   -       -           000003.log
+-   -       -           CURRENT
+-   -       -           LOCK
+-   -       -           LOG
+-   -       -           LOG.old
+-   -       -           MANIFEST-000001
+-   -       -           
+-   -       +¦¦¦Network
+-   -       -       Cookies
+-   -       -       Cookies-journal
+-   -       -       Device Bound Sessions
+-   -       -       Device Bound Sessions-journal
+-   -       -       Network Persistent State
+-   -       -       NetworkDataMigrated
+-   -       -       Reporting and NEL
+-   -       -       Reporting and NEL-journal
+-   -       -       TransportSecurity
+-   -       -       Trust Tokens
+-   -       -       Trust Tokens-journal
+-   -       -       
+-   -       +¦¦¦optimization_guide_hint_cache_store
+-   -       -       LOCK
+-   -       -       LOG
+-   -       -       LOG.old
+-   -       -       
+-   -       +¦¦¦parcel_tracking_db
+-   -       -       LOCK
+-   -       -       LOG
+-   -       -       LOG.old
+-   -       -       
+-   -       +¦¦¦PersistentOriginTrials
+-   -       -       LOCK
+-   -       -       LOG
+-   -       -       LOG.old
+-   -       -       
+-   -       +¦¦¦Safe Browsing Network
+-   -       -       NetworkDataMigrated
+-   -       -       Safe Browsing Cookies
+-   -       -       Safe Browsing Cookies-journal
+-   -       -       
+-   -       +¦¦¦Segmentation Platform
+-   -       -   +¦¦¦SegmentInfoDB
+-   -       -   -       LOCK
+-   -       -   -       LOG
+-   -       -   -       LOG.old
+-   -       -   -       
+-   -       -   +¦¦¦SignalDB
+-   -       -   -       LOCK
+-   -       -   -       LOG
+-   -       -   -       LOG.old
+-   -       -   -       
+-   -       -   L¦¦¦SignalStorageConfigDB
+-   -       -           LOCK
+-   -       -           LOG
+-   -       -           LOG.old
+-   -       -           
+-   -       +¦¦¦Service Worker
+-   -       -   L¦¦¦Database
+-   -       -           000003.log
+-   -       -           CURRENT
+-   -       -           LOCK
+-   -       -           LOG
+-   -       -           LOG.old
+-   -       -           MANIFEST-000001
+-   -       -           
+-   -       +¦¦¦Session Storage
+-   -       -       000003.log
+-   -       -       CURRENT
+-   -       -       LOCK
+-   -       -       LOG
+-   -       -       MANIFEST-000001
+-   -       -       
+-   -       +¦¦¦Sessions
+-   -       -       Session_13429029653456105
+-   -       -       Session_13429030380880298
+-   -       -       Session_13429036373566338
+-   -       -       Session_13429382435030766
+-   -       -       Session_13429383987339992
+-   -       -       Session_13429384465279348
+-   -       -       Session_13429384768288203
+-   -       -       Session_13429385224503294
+-   -       -       Session_13429435864503307
+-   -       -       Session_13429445392500750
+-   -       -       Session_13429454485840595
+-   -       -       Session_13429454730310096
+-   -       -       Session_13429454940478840
+-   -       -       Session_13429456823527838
+-   -       -       Session_13429473690449244
+-   -       -       Session_13429475289978820
+-   -       -       Session_13429478468755448
+-   -       -       Session_13429526412463591
+-   -       -       Session_13429526633585880
+-   -       -       Session_13429528919638957
+-   -       -       Session_13429530772451657
+-   -       -       Session_13429532692640034
+-   -       -       Session_13429533096340112
+-   -       -       Session_13429533225545436
+-   -       -       Session_13429533525244508
+-   -       -       Session_13429543664235063
+-   -       -       Session_13429544058507940
+-   -       -       Session_13429544404085516
+-   -       -       Session_13429544597675701
+-   -       -       Session_13429545804586791
+-   -       -       Session_13429545930724839
+-   -       -       Session_13429557686071608
+-   -       -       Session_13429558143850947
+-   -       -       Session_13429562651322078
+-   -       -       Session_13429562841485162
+-   -       -       Session_13429563896213556
+-   -       -       Session_13429609513115727
+-   -       -       Session_13429609734121377
+-   -       -       Session_13429610047904384
+-   -       -       Session_13429610374732498
+-   -       -       Session_13429610548003382
+-   -       -       Session_13429610764908650
+-   -       -       Session_13429610978694485
+-   -       -       Session_13429611415758570
+-   -       -       Session_13429611709100098
+-   -       -       Session_13429611900174816
+-   -       -       Session_13429612124905364
+-   -       -       Session_13429615653247252
+-   -       -       Session_13429627155307508
+-   -       -       Session_13429629283338267
+-   -       -       Session_13429629825918785
+-   -       -       Session_13429630522843781
+-   -       -       Session_13429630902657281
+-   -       -       Session_13429633490545337
+-   -       -       Session_13429635150972028
+-   -       -       Session_13429635303869409
+-   -       -       Session_13429635395810771
+-   -       -       Session_13429635607465145
+-   -       -       Session_13429635861031096
+-   -       -       Session_13429635989151388
+-   -       -       Tabs_13429029710934178
+-   -       -       Tabs_13429030380983738
+-   -       -       Tabs_13429036373672285
+-   -       -       Tabs_13429382435136782
+-   -       -       Tabs_13429383987463459
+-   -       -       Tabs_13429384465389701
+-   -       -       Tabs_13429384768400629
+-   -       -       Tabs_13429385224608208
+-   -       -       Tabs_13429435864634409
+-   -       -       Tabs_13429445392625053
+-   -       -       Tabs_13429454485970757
+-   -       -       Tabs_13429454730426128
+-   -       -       Tabs_13429454940597356
+-   -       -       Tabs_13429456824011970
+-   -       -       Tabs_13429473690573054
+-   -       -       Tabs_13429475290111916
+-   -       -       Tabs_13429478468880172
+-   -       -       Tabs_13429526412572885
+-   -       -       Tabs_13429526633718271
+-   -       -       Tabs_13429528919748265
+-   -       -       Tabs_13429530772565941
+-   -       -       Tabs_13429532692761714
+-   -       -       Tabs_13429533096475568
+-   -       -       Tabs_13429533225664175
+-   -       -       Tabs_13429533525373053
+-   -       -       Tabs_13429543664402034
+-   -       -       Tabs_13429544058643282
+-   -       -       Tabs_13429544404211224
+-   -       -       Tabs_13429544597806411
+-   -       -       Tabs_13429545804760207
+-   -       -       Tabs_13429545930866224
+-   -       -       Tabs_13429557686185893
+-   -       -       Tabs_13429558143958574
+-   -       -       Tabs_13429562651441801
+-   -       -       Tabs_13429562841605498
+-   -       -       Tabs_13429563896336352
+-   -       -       Tabs_13429609513218678
+-   -       -       Tabs_13429609734227675
+-   -       -       Tabs_13429610048015026
+-   -       -       Tabs_13429610374847622
+-   -       -       Tabs_13429610548118560
+-   -       -       Tabs_13429610765027140
+-   -       -       Tabs_13429610978807780
+-   -       -       Tabs_13429611415881974
+-   -       -       Tabs_13429611709202995
+-   -       -       Tabs_13429611900282132
+-   -       -       Tabs_13429612125047599
+-   -       -       Tabs_13429615653801944
+-   -       -       Tabs_13429627155438580
+-   -       -       Tabs_13429629283451620
+-   -       -       Tabs_13429629826057362
+-   -       -       Tabs_13429630522959781
+-   -       -       Tabs_13429630902759809
+-   -       -       Tabs_13429633490658896
+-   -       -       Tabs_13429635151080861
+-   -       -       Tabs_13429635303988515
+-   -       -       Tabs_13429635395912810
+-   -       -       Tabs_13429635607568669
+-   -       -       Tabs_13429635861148093
+-   -       -       Tabs_13429635989282754
+-   -       -       
+-   -       +¦¦¦Shared Dictionary
+-   -       -   -   db
+-   -       -   -   db-journal
+-   -       -   -   
+-   -       -   L¦¦¦cache
+-   -       -       -   index
+-   -       -       -   
+-   -       -       L¦¦¦index-dir
+-   -       -               the-real-index
+-   -       -               
+-   -       +¦¦¦shared_proto_db
+-   -       -   -   000003.log
+-   -       -   -   000004.log
+-   -       -   -   000005.ldb
+-   -       -   -   000007.log
+-   -       -   -   000008.ldb
+-   -       -   -   000010.log
+-   -       -   -   000011.ldb
+-   -       -   -   000013.log
+-   -       -   -   000014.ldb
+-   -       -   -   000016.log
+-   -       -   -   000017.ldb
+-   -       -   -   000019.log
+-   -       -   -   000021.ldb
+-   -       -   -   000023.log
+-   -       -   -   000024.ldb
+-   -       -   -   000026.log
+-   -       -   -   000027.ldb
+-   -       -   -   000029.log
+-   -       -   -   000030.ldb
+-   -       -   -   000032.log
+-   -       -   -   000034.ldb
+-   -       -   -   CURRENT
+-   -       -   -   LOCK
+-   -       -   -   LOG
+-   -       -   -   LOG.old
+-   -       -   -   MANIFEST-000001
+-   -       -   -   
+-   -       -   L¦¦¦metadata
+-   -       -           000003.log
+-   -       -           CURRENT
+-   -       -           LOCK
+-   -       -           LOG
+-   -       -           LOG.old
+-   -       -           MANIFEST-000001
+-   -       -           
+-   -       +¦¦¦Site Characteristics Database
+-   -       -       000003.log
+-   -       -       CURRENT
+-   -       -       LOCK
+-   -       -       LOG
+-   -       -       LOG.old
+-   -       -       MANIFEST-000001
+-   -       -       
+-   -       +¦¦¦Sync Data
+-   -       -   L¦¦¦LevelDB
+-   -       -           000003.log
+-   -       -           CURRENT
+-   -       -           LOCK
+-   -       -           LOG
+-   -       -           LOG.old
+-   -       -           MANIFEST-000001
+-   -       -           
+-   -       L¦¦¦WebStorage
+-   -               QuotaManager
+-   -               QuotaManager-journal
+-   -               
+-   +¦¦¦dartpad
+-   -       web_plugin_registrant.dart
+-   -       
+-   +¦¦¦extension_discovery
+-   -       vs_code.json
+-   -       
+-   +¦¦¦flutter_build
+-   +¦¦¦hooks_runner
+-   -   +¦¦¦objective_c
+-   -   -   L¦¦¦337ce265dc
+-   -   -       -   .lock
+-   -   -       -   dependencies.dependencies_hash_file.json
+-   -   -       -   hook.dependencies_hash_file.json
+-   -   -       -   hook.dill
+-   -   -       -   hook.dill.d
+-   -   -       -   input.json
+-   -   -       -   output.json
+-   -   -       -   stderr.txt
+-   -   -       -   stdout.txt
+-   -   -       -   
+-   -   -       L¦¦¦out
+-   -   L¦¦¦shared
+-   -       L¦¦¦objective_c
+-   -           -   .lock
+-   -           -   
+-   -           L¦¦¦build
+-   -               L¦¦¦337ce265dc
+-   L¦¦¦pub
+-       L¦¦¦bin
+-           L¦¦¦build_runner
+-                   build_runner.dart-3.12.2.snapshot
+-                   
++¦¦¦.idea
+-   -   modules.xml
+-   -   workspace.xml
+-   -   
+-   +¦¦¦libraries
+-   -       Dart_SDK.xml
+-   -       KotlinJavaRuntime.xml
+-   -       
+-   L¦¦¦runConfigurations
+-           main_dart.xml
+-           
++¦¦¦android
+-   -   .gitignore
+-   -   build.gradle.kts
+-   -   ceyiz_listem_android.iml
+-   -   gradle.properties
+-   -   gradlew
+-   -   gradlew.bat
+-   -   local.properties
+-   -   settings.gradle.kts
+-   -   
+-   +¦¦¦app
+-   -   -   build.gradle.kts
+-   -   -   
+-   -   L¦¦¦src
+-   -       +¦¦¦debug
+-   -       -       AndroidManifest.xml
+-   -       -       
+-   -       +¦¦¦main
+-   -       -   -   AndroidManifest.xml
+-   -       -   -   
+-   -       -   +¦¦¦java
+-   -       -   -   L¦¦¦io
+-   -       -   -       L¦¦¦flutter
+-   -       -   -           L¦¦¦plugins
+-   -       -   -                   GeneratedPluginRegistrant.java
+-   -       -   -                   
+-   -       -   +¦¦¦kotlin
+-   -       -   -   L¦¦¦com
+-   -       -   -       L¦¦¦example
+-   -       -   -           L¦¦¦ceyiz_listem
+-   -       -   -                   MainActivity.kt
+-   -       -   -                   
+-   -       -   L¦¦¦res
+-   -       -       +¦¦¦drawable
+-   -       -       -       launch_background.xml
+-   -       -       -       
+-   -       -       +¦¦¦drawable-v21
+-   -       -       -       launch_background.xml
+-   -       -       -       
+-   -       -       +¦¦¦mipmap-hdpi
+-   -       -       -       ic_launcher.png
+-   -       -       -       
+-   -       -       +¦¦¦mipmap-mdpi
+-   -       -       -       ic_launcher.png
+-   -       -       -       
+-   -       -       +¦¦¦mipmap-xhdpi
+-   -       -       -       ic_launcher.png
+-   -       -       -       
+-   -       -       +¦¦¦mipmap-xxhdpi
+-   -       -       -       ic_launcher.png
+-   -       -       -       
+-   -       -       +¦¦¦mipmap-xxxhdpi
+-   -       -       -       ic_launcher.png
+-   -       -       -       
+-   -       -       +¦¦¦values
+-   -       -       -       styles.xml
+-   -       -       -       
+-   -       -       L¦¦¦values-night
+-   -       -               styles.xml
+-   -       -               
+-   -       L¦¦¦profile
+-   -               AndroidManifest.xml
+-   -               
+-   L¦¦¦gradle
+-       L¦¦¦wrapper
+-               gradle-wrapper.jar
+-               gradle-wrapper.properties
+-               
++¦¦¦build
+-   -   1440e92da5fcea1003b944440c5fd1be.cache.dill.track.dill
+-   -   
+-   +¦¦¦28280655aab141f5b4a8969b390aa342
+-   -       gen_dart_plugin_registrant.stamp
+-   -       gen_localizations.stamp
+-   -       _composite.stamp
+-   -       
+-   L¦¦¦flutter_assets
+-       -   AssetManifest.bin
+-       -   AssetManifest.bin.json
+-       -   FontManifest.json
+-       -   NOTICES
+-       -   
+-       +¦¦¦fonts
+-       -       MaterialIcons-Regular.otf
+-       -       
+-       +¦¦¦packages
+-       -   L¦¦¦cupertino_icons
+-       -       L¦¦¦assets
+-       -               CupertinoIcons.ttf
+-       -               
+-       L¦¦¦shaders
+-               ink_sparkle.frag
+-               stretch_effect.frag
+-               
++¦¦¦docs
+-   +¦¦¦adr
+-   +¦¦¦architecture
+-   -       ARCHITECTURE.md
+-   -       DATA_STRATEGY.md
+-   -       MONETIZATION.md
+-   -       STATE_MANAGEMENT.md
+-   -       
+-   +¦¦¦charter
+-   -       ENGINEERING_CHARTER.md
+-   -       
+-   +¦¦¦product
+-   -       PRD.md
+-   -       
+-   L¦¦¦standards
+-           CODING_STANDARDS.md
+-           
++¦¦¦ios
+-   -   .gitignore
+-   -   
+-   +¦¦¦Flutter
+-   -   -   AppFrameworkInfo.plist
+-   -   -   Debug.xcconfig
+-   -   -   flutter_export_environment.sh
+-   -   -   Generated.xcconfig
+-   -   -   Release.xcconfig
+-   -   -   
+-   -   L¦¦¦ephemeral
+-   -       -   flutter_lldbinit
+-   -       -   flutter_lldb_helper.py
+-   -       -   flutter_native_integration.env
+-   -       -   
+-   -       L¦¦¦Packages
+-   -           +¦¦¦.packages
+-   -           L¦¦¦FlutterGeneratedPluginSwiftPackage
+-   -               -   Package.swift
+-   -               -   
+-   -               L¦¦¦Sources
+-   -                   L¦¦¦FlutterGeneratedPluginSwiftPackage
+-   -                           FlutterGeneratedPluginSwiftPackage.swift
+-   -                           
+-   +¦¦¦Runner
+-   -   -   AppDelegate.swift
+-   -   -   GeneratedPluginRegistrant.h
+-   -   -   GeneratedPluginRegistrant.m
+-   -   -   Info.plist
+-   -   -   Runner-Bridging-Header.h
+-   -   -   SceneDelegate.swift
+-   -   -   
+-   -   +¦¦¦Assets.xcassets
+-   -   -   +¦¦¦AppIcon.appiconset
+-   -   -   -       Contents.json
+-   -   -   -       Icon-App-1024x1024@1x.png
+-   -   -   -       Icon-App-20x20@1x.png
+-   -   -   -       Icon-App-20x20@2x.png
+-   -   -   -       Icon-App-20x20@3x.png
+-   -   -   -       Icon-App-29x29@1x.png
+-   -   -   -       Icon-App-29x29@2x.png
+-   -   -   -       Icon-App-29x29@3x.png
+-   -   -   -       Icon-App-40x40@1x.png
+-   -   -   -       Icon-App-40x40@2x.png
+-   -   -   -       Icon-App-40x40@3x.png
+-   -   -   -       Icon-App-60x60@2x.png
+-   -   -   -       Icon-App-60x60@3x.png
+-   -   -   -       Icon-App-76x76@1x.png
+-   -   -   -       Icon-App-76x76@2x.png
+-   -   -   -       Icon-App-83.5x83.5@2x.png
+-   -   -   -       
+-   -   -   L¦¦¦LaunchImage.imageset
+-   -   -           Contents.json
+-   -   -           LaunchImage.png
+-   -   -           LaunchImage@2x.png
+-   -   -           LaunchImage@3x.png
+-   -   -           README.md
+-   -   -           
+-   -   L¦¦¦Base.lproj
+-   -           LaunchScreen.storyboard
+-   -           Main.storyboard
+-   -           
+-   +¦¦¦Runner.xcodeproj
+-   -   -   project.pbxproj
+-   -   -   
+-   -   +¦¦¦project.xcworkspace
+-   -   -   -   contents.xcworkspacedata
+-   -   -   -   
+-   -   -   L¦¦¦xcshareddata
+-   -   -           IDEWorkspaceChecks.plist
+-   -   -           WorkspaceSettings.xcsettings
+-   -   -           
+-   -   L¦¦¦xcshareddata
+-   -       L¦¦¦xcschemes
+-   -               Runner.xcscheme
+-   -               
+-   +¦¦¦Runner.xcworkspace
+-   -   -   contents.xcworkspacedata
+-   -   -   
+-   -   L¦¦¦xcshareddata
+-   -           IDEWorkspaceChecks.plist
+-   -           WorkspaceSettings.xcsettings
+-   -           
+-   L¦¦¦RunnerTests
+-           RunnerTests.swift
+-           
++¦¦¦lib
+-   -   main.dart
+-   -   
+-   +¦¦¦app
+-   -       app.dart
+-   -       bootstrap.dart
+-   -       
+-   +¦¦¦core
+-   -   +¦¦¦constants
+-   -   -       hive_box_constants.dart
+-   -   -       
+-   -   +¦¦¦extensions
+-   -   +¦¦¦formatters
+-   -   +¦¦¦router
+-   -   -       app_router.dart
+-   -   -       
+-   -   +¦¦¦services
+-   -   -   L¦¦¦ads
+-   -   -           ad_service.dart
+-   -   -           
+-   -   +¦¦¦storage
+-   -   -       hive_initializer.dart
+-   -   -       
+-   -   +¦¦¦theme
+-   -   -       app_colors.dart
+-   -   -       app_theme.dart
+-   -   -       
+-   -   L¦¦¦validators
+-   +¦¦¦features
+-   -   +¦¦¦budget
+-   -   -   +¦¦¦application
+-   -   -   +¦¦¦data
+-   -   -   -   +¦¦¦models
+-   -   -   -   L¦¦¦repository
+-   -   -   L¦¦¦presentation
+-   -   -       +¦¦¦screens
+-   -   -       L¦¦¦widgets
+-   -   +¦¦¦categories
+-   -   -   +¦¦¦application
+-   -   -   +¦¦¦constants
+-   -   -   -       category_color_options.dart
+-   -   -   -       category_icon_options.dart
+-   -   -   -       
+-   -   -   +¦¦¦data
+-   -   -   -   +¦¦¦models
+-   -   -   -   -       category_model.dart
+-   -   -   -   -       category_model.g.dart
+-   -   -   -   -       
+-   -   -   -   L¦¦¦repository
+-   -   -   -           category_repository.dart
+-   -   -   -           category_seed_service.dart
+-   -   -   -           
+-   -   -   L¦¦¦presentation
+-   -   -       +¦¦¦providers
+-   -   -       -       category_repository_provider.dart
+-   -   -       -       category_state_notifier.dart
+-   -   -       -       
+-   -   -       +¦¦¦screens
+-   -   -       -       category_screen.dart
+-   -   -       -       
+-   -   -       L¦¦¦widgets
+-   -   -               add_category_dialog.dart
+-   -   -               category_tile.dart
+-   -   -               
+-   -   +¦¦¦home
+-   -   -   +¦¦¦application
+-   -   -   L¦¦¦presentation
+-   -   -       +¦¦¦screens
+-   -   -       -       home_page.dart
+-   -   -       -       
+-   -   -       L¦¦¦widgets
+-   -   L¦¦¦products
+-   -       +¦¦¦application
+-   -       +¦¦¦data
+-   -       -   +¦¦¦models
+-   -       -   -       product_model.dart
+-   -       -   -       product_model.g.dart
+-   -       -   -       
+-   -       -   L¦¦¦repository
+-   -       -           product_repository.dart
+-   -       -           
+-   -       L¦¦¦presentation
+-   -           +¦¦¦providers
+-   -           -       product_repository_provider.dart
+-   -           -       product_state_notifier.dart
+-   -           -       
+-   -           +¦¦¦screens
+-   -           -       product_screen.dart
+-   -           -       
+-   -           L¦¦¦widgets
+-   -                   add_product_dialog.dart
+-   -                   product_tile.dart
+-   -                   
+-   L¦¦¦shared
+-       L¦¦¦widgets
++¦¦¦linux
+-   -   .gitignore
+-   -   CMakeLists.txt
+-   -   
+-   +¦¦¦flutter
+-   -   -   CMakeLists.txt
+-   -   -   generated_plugins.cmake
+-   -   -   generated_plugin_registrant.cc
+-   -   -   generated_plugin_registrant.h
+-   -   -   
+-   -   L¦¦¦ephemeral
+-   -       L¦¦¦.plugin_symlinks
+-   -           +¦¦¦jni
+-   -           -   -   analysis_options.yaml
+-   -           -   -   CHANGELOG.md
+-   -           -   -   dart_test.yaml
+-   -           -   -   ffigen.yaml
+-   -           -   -   ffigen_exts.yaml
+-   -           -   -   LICENSE
+-   -           -   -   pubspec.yaml
+-   -           -   -   README.md
+-   -           -   -   
+-   -           -   +¦¦¦android
+-   -           -   -   -   build.gradle
+-   -           -   -   -   consumer-rules.pro
+-   -           -   -   -   README.md
+-   -           -   -   -   settings.gradle
+-   -           -   -   -   
+-   -           -   -   L¦¦¦src
+-   -           -   -       L¦¦¦main
+-   -           -   -           -   AndroidManifest.xml
+-   -           -   -           -   
+-   -           -   -           L¦¦¦java
+-   -           -   -               L¦¦¦com
+-   -           -   -                   L¦¦¦github
+-   -           -   -                       L¦¦¦dart_lang
+-   -           -   -                           L¦¦¦jni
+-   -           -   -                                   JniPlugin.java
+-   -           -   -                                   
+-   -           -   +¦¦¦bin
+-   -           -   -       setup.dart
+-   -           -   -       
+-   -           -   +¦¦¦example
+-   -           -   -   -   analysis_options.yaml
+-   -           -   -   -   pubspec.yaml
+-   -           -   -   -   README.md
+-   -           -   -   -   
+-   -           -   -   +¦¦¦android
+-   -           -   -   -   -   build.gradle
+-   -           -   -   -   -   gradle.properties
+-   -           -   -   -   -   settings.gradle
+-   -           -   -   -   -   
+-   -           -   -   -   +¦¦¦app
+-   -           -   -   -   -   -   build.gradle
+-   -           -   -   -   -   -   
+-   -           -   -   -   -   L¦¦¦src
+-   -           -   -   -   -       +¦¦¦debug
+-   -           -   -   -   -       -       AndroidManifest.xml
+-   -           -   -   -   -       -       
+-   -           -   -   -   -       +¦¦¦main
+-   -           -   -   -   -       -   -   AndroidManifest.xml
+-   -           -   -   -   -       -   -   
+-   -           -   -   -   -       -   +¦¦¦java
+-   -           -   -   -   -       -   -   +¦¦¦com
+-   -           -   -   -   -       -   -   -   L¦¦¦github
+-   -           -   -   -   -       -   -   -       L¦¦¦dart_lang
+-   -           -   -   -   -       -   -   -           L¦¦¦jni_example
+-   -           -   -   -   -       -   -   -                   Toaster.java
+-   -           -   -   -   -       -   -   -                   
+-   -           -   -   -   -       -   -   L¦¦¦io
+-   -           -   -   -   -       -   -       L¦¦¦flutter
+-   -           -   -   -   -       -   -           L¦¦¦plugins
+-   -           -   -   -   -       -   +¦¦¦kotlin
+-   -           -   -   -   -       -   -   L¦¦¦dev
+-   -           -   -   -   -       -   -       L¦¦¦dart
+-   -           -   -   -   -       -   -           L¦¦¦jni_example
+-   -           -   -   -   -       -   -                   MainActivity.kt
+-   -           -   -   -   -       -   -                   
+-   -           -   -   -   -       -   L¦¦¦res
+-   -           -   -   -   -       -       +¦¦¦drawable
+-   -           -   -   -   -       -       -       launch_background.xml
+-   -           -   -   -   -       -       -       
+-   -           -   -   -   -       -       +¦¦¦drawable-v21
+-   -           -   -   -   -       -       -       launch_background.xml
+-   -           -   -   -   -       -       -       
+-   -           -   -   -   -       -       +¦¦¦mipmap-hdpi
+-   -           -   -   -   -       -       -       ic_launcher.png
+-   -           -   -   -   -       -       -       
+-   -           -   -   -   -       -       +¦¦¦mipmap-mdpi
+-   -           -   -   -   -       -       -       ic_launcher.png
+-   -           -   -   -   -       -       -       
+-   -           -   -   -   -       -       +¦¦¦mipmap-xhdpi
+-   -           -   -   -   -       -       -       ic_launcher.png
+-   -           -   -   -   -       -       -       
+-   -           -   -   -   -       -       +¦¦¦mipmap-xxhdpi
+-   -           -   -   -   -       -       -       ic_launcher.png
+-   -           -   -   -   -       -       -       
+-   -           -   -   -   -       -       +¦¦¦mipmap-xxxhdpi
+-   -           -   -   -   -       -       -       ic_launcher.png
+-   -           -   -   -   -       -       -       
+-   -           -   -   -   -       -       +¦¦¦values
+-   -           -   -   -   -       -       -       styles.xml
+-   -           -   -   -   -       -       -       
+-   -           -   -   -   -       -       L¦¦¦values-night
+-   -           -   -   -   -       -               styles.xml
+-   -           -   -   -   -       -               
+-   -           -   -   -   -       L¦¦¦profile
+-   -           -   -   -   -               AndroidManifest.xml
+-   -           -   -   -   -               
+-   -           -   -   -   L¦¦¦gradle
+-   -           -   -   -       L¦¦¦wrapper
+-   -           -   -   -               gradle-wrapper.properties
+-   -           -   -   -               
+-   -           -   -   +¦¦¦integration_test
+-   -           -   -   -       on_device_jni_test.dart
+-   -           -   -   -       
+-   -           -   -   +¦¦¦lib
+-   -           -   -   -       main.dart
+-   -           -   -   -       
+-   -           -   -   +¦¦¦linux
+-   -           -   -   -   -   CMakeLists.txt
+-   -           -   -   -   -   main.cc
+-   -           -   -   -   -   my_application.cc
+-   -           -   -   -   -   my_application.h
+-   -           -   -   -   -   
+-   -           -   -   -   L¦¦¦flutter
+-   -           -   -   -           CMakeLists.txt
+-   -           -   -   -           
+-   -           -   -   +¦¦¦macos
+-   -           -   -   -   -   Podfile
+-   -           -   -   -   -   
+-   -           -   -   -   +¦¦¦Flutter
+-   -           -   -   -   -       Flutter-Debug.xcconfig
+-   -           -   -   -   -       Flutter-Release.xcconfig
+-   -           -   -   -   -       
+-   -           -   -   -   +¦¦¦Runner
+-   -           -   -   -   -   -   AppDelegate.swift
+-   -           -   -   -   -   -   DebugProfile.entitlements
+-   -           -   -   -   -   -   Info.plist
+-   -           -   -   -   -   -   MainFlutterWindow.swift
+-   -           -   -   -   -   -   Release.entitlements
+-   -           -   -   -   -   -   
+-   -           -   -   -   -   +¦¦¦Assets.xcassets
+-   -           -   -   -   -   -   L¦¦¦AppIcon.appiconset
+-   -           -   -   -   -   -           app_icon_1024.png
+-   -           -   -   -   -   -           app_icon_128.png
+-   -           -   -   -   -   -           app_icon_16.png
+-   -           -   -   -   -   -           app_icon_256.png
+-   -           -   -   -   -   -           app_icon_32.png
+-   -           -   -   -   -   -           app_icon_512.png
+-   -           -   -   -   -   -           app_icon_64.png
+-   -           -   -   -   -   -           Contents.json
+-   -           -   -   -   -   -           
+-   -           -   -   -   -   +¦¦¦Base.lproj
+-   -           -   -   -   -   -       MainMenu.xib
+-   -           -   -   -   -   -       
+-   -           -   -   -   -   L¦¦¦Configs
+-   -           -   -   -   -           AppInfo.xcconfig
+-   -           -   -   -   -           Debug.xcconfig
+-   -           -   -   -   -           Release.xcconfig
+-   -           -   -   -   -           Warnings.xcconfig
+-   -           -   -   -   -           
+-   -           -   -   -   +¦¦¦Runner.xcodeproj
+-   -           -   -   -   -   -   project.pbxproj
+-   -           -   -   -   -   -   
+-   -           -   -   -   -   +¦¦¦project.xcworkspace
+-   -           -   -   -   -   -   L¦¦¦xcshareddata
+-   -           -   -   -   -   -           IDEWorkspaceChecks.plist
+-   -           -   -   -   -   -           
+-   -           -   -   -   -   L¦¦¦xcshareddata
+-   -           -   -   -   -       L¦¦¦xcschemes
+-   -           -   -   -   -               Runner.xcscheme
+-   -           -   -   -   -               
+-   -           -   -   -   L¦¦¦Runner.xcworkspace
+-   -           -   -   -       -   contents.xcworkspacedata
+-   -           -   -   -       -   
+-   -           -   -   -       L¦¦¦xcshareddata
+-   -           -   -   -               IDEWorkspaceChecks.plist
+-   -           -   -   -               
+-   -           -   -   L¦¦¦windows
+-   -           -   -       -   CMakeLists.txt
+-   -           -   -       -   
+-   -           -   -       +¦¦¦flutter
+-   -           -   -       -       CMakeLists.txt
+-   -           -   -       -       
+-   -           -   -       L¦¦¦runner
+-   -           -   -           -   CMakeLists.txt
+-   -           -   -           -   flutter_window.cpp
+-   -           -   -           -   flutter_window.h
+-   -           -   -           -   main.cpp
+-   -           -   -           -   resource.h
+-   -           -   -           -   runner.exe.manifest
+-   -           -   -           -   Runner.rc
+-   -           -   -           -   utils.cpp
+-   -           -   -           -   utils.h
+-   -           -   -           -   win32_window.cpp
+-   -           -   -           -   win32_window.h
+-   -           -   -           -   
+-   -           -   -           L¦¦¦resources
+-   -           -   -                   app_icon.ico
+-   -           -   -                   
+-   -           -   +¦¦¦java
+-   -           -   -   -   build.gradle.kts
+-   -           -   -   -   gradlew
+-   -           -   -   -   gradlew.bat
+-   -           -   -   -   README.md
+-   -           -   -   -   settings.gradle.kts
+-   -           -   -   -   
+-   -           -   -   +¦¦¦gradle
+-   -           -   -   -   -   libs.versions.toml
+-   -           -   -   -   -   
+-   -           -   -   -   L¦¦¦wrapper
+-   -           -   -   -           gradle-wrapper.jar
+-   -           -   -   -           gradle-wrapper.properties
+-   -           -   -   -           
+-   -           -   -   +¦¦¦src
+-   -           -   -   -   L¦¦¦main
+-   -           -   -   -       L¦¦¦java
+-   -           -   -   -           L¦¦¦com
+-   -           -   -   -               L¦¦¦github
+-   -           -   -   -                   L¦¦¦dart_lang
+-   -           -   -   -                       L¦¦¦jni
+-   -           -   -   -                               JniUtils.java
+-   -           -   -   -                               PortCleaner.java
+-   -           -   -   -                               PortContinuation.java
+-   -           -   -   -                               PortProxyBuilder.java
+-   -           -   -   -                               
+-   -           -   -   L¦¦¦~
+-   -           -   -       L¦¦¦dev
+-   -           -   -           +¦¦¦native
+-   -           -   -           -   L¦¦¦native
+-   -           -   -           -       L¦¦¦pkgs
+-   -           -   -           -           L¦¦¦jnigen
+-   -           -   -           -               L¦¦¦example
+-   -           -   -           -                   L¦¦¦pdfbox_plugin
+-   -           -   -           -                       L¦¦¦dart_example
+-   -           -   -           L¦¦¦native2
+-   -           -   -               L¦¦¦pkgs
+-   -           -   -                   L¦¦¦jnigen
+-   -           -   -                       L¦¦¦example
+-   -           -   -                           L¦¦¦pdfbox_plugin
+-   -           -   -                               L¦¦¦dart_example
+-   -           -   +¦¦¦lib
+-   -           -   -   -   jni.dart
+-   -           -   -   -   jni_symbols.yaml
+-   -           -   -   -   _internal.dart
+-   -           -   -   -   
+-   -           -   -   L¦¦¦src
+-   -           -   -       -   accessors.dart
+-   -           -   -       -   core_bindings.dart
+-   -           -   -       -   errors.dart
+-   -           -   -       -   jarray.dart
+-   -           -   -       -   jclass.dart
+-   -           -   -       -   jimplementer.dart
+-   -           -   -       -   jni.dart
+-   -           -   -       -   jobject.dart
+-   -           -   -       -   jprimitives.dart
+-   -           -   -       -   jreference.dart
+-   -           -   -       -   jvalues.dart
+-   -           -   -       -   kotlin.dart
+-   -           -   -       -   method_invocation.dart
+-   -           -   -       -   primitive_jarrays.dart
+-   -           -   -       -   types.dart
+-   -           -   -       -   version_check.dart
+-   -           -   -       -   
+-   -           -   -       +¦¦¦build_util
+-   -           -   -       -       build_util.dart
+-   -           -   -       -       
+-   -           -   -       +¦¦¦lang
+-   -           -   -       -       jboolean.dart
+-   -           -   -       -       jbyte.dart
+-   -           -   -       -       jcharacter.dart
+-   -           -   -       -       jdouble.dart
+-   -           -   -       -       jfloat.dart
+-   -           -   -       -       jinteger.dart
+-   -           -   -       -       jlong.dart
+-   -           -   -       -       jnumber.dart
+-   -           -   -       -       jshort.dart
+-   -           -   -       -       jstring.dart
+-   -           -   -       -       lang.dart
+-   -           -   -       -       
+-   -           -   -       +¦¦¦nio
+-   -           -   -       -       jbuffer.dart
+-   -           -   -       -       jbyte_buffer.dart
+-   -           -   -       -       nio.dart
+-   -           -   -       -       
+-   -           -   -       +¦¦¦third_party
+-   -           -   -       -       generated_bindings.dart
+-   -           -   -       -       global_env_extensions.dart
+-   -           -   -       -       jni_bindings_generated.dart
+-   -           -   -       -       
+-   -           -   -       L¦¦¦util
+-   -           -   -               jiterator.dart
+-   -           -   -               jlist.dart
+-   -           -   -               jmap.dart
+-   -           -   -               jset.dart
+-   -           -   -               util.dart
+-   -           -   -               
+-   -           -   +¦¦¦linux
+-   -           -   -       CMakeLists.txt
+-   -           -   -       
+-   -           -   +¦¦¦src
+-   -           -   -   -   CMakeLists.txt
+-   -           -   -   -   dartjni.c
+-   -           -   -   -   dartjni.h
+-   -           -   -   -   jni_constants.h
+-   -           -   -   -   README.md
+-   -           -   -   -   
+-   -           -   -   +¦¦¦include
+-   -           -   -   -   -   analyze_snapshot_api.h
+-   -           -   -   -   -   BUILD.gn
+-   -           -   -   -   -   dart_api.h
+-   -           -   -   -   -   dart_api_dl.c
+-   -           -   -   -   -   dart_api_dl.h
+-   -           -   -   -   -   dart_embedder_api.h
+-   -           -   -   -   -   dart_native_api.h
+-   -           -   -   -   -   dart_tools_api.h
+-   -           -   -   -   -   dart_version.h
+-   -           -   -   -   -   
+-   -           -   -   -   +¦¦¦bin
+-   -           -   -   -   -       dart_io_api.h
+-   -           -   -   -   -       native_assets_api.h
+-   -           -   -   -   -       
+-   -           -   -   -   L¦¦¦internal
+-   -           -   -   -           dart_api_dl_impl.h
+-   -           -   -   -           
+-   -           -   -   L¦¦¦third_party
+-   -           -   -           global_jni_env.c
+-   -           -   -           global_jni_env.h
+-   -           -   -           
+-   -           -   +¦¦¦test
+-   -           -   -   -   boxed_test.dart
+-   -           -   -   -   debug_release_test.dart
+-   -           -   -   -   exception_test.dart
+-   -           -   -   -   global_env_test.dart
+-   -           -   -   -   isolate_test.dart
+-   -           -   -   -   jarray_test.dart
+-   -           -   -   -   jbyte_buffer_test.dart
+-   -           -   -   -   jlist_test.dart
+-   -           -   -   -   jmap_test.dart
+-   -           -   -   -   jobject_test.dart
+-   -           -   -   -   jset_test.dart
+-   -           -   -   -   jstring_test.dart
+-   -           -   -   -   load_test.dart
+-   -           -   -   -   version_check_test.dart
+-   -           -   -   -   
+-   -           -   -   +¦¦¦test_util
+-   -           -   -   -       test_util.dart
+-   -           -   -   -       
+-   -           -   -   L¦¦¦version_check
+-   -           -   -           fail_major.dart
+-   -           -   -           fail_minor.dart
+-   -           -   -           pass.dart
+-   -           -   -           
+-   -           -   +¦¦¦third_party
+-   -           -   -       jni.h
+-   -           -   -       
+-   -           -   +¦¦¦tool
+-   -           -   -   -   generate_ffi_bindings.dart
+-   -           -   -   -   generate_ide_files.dart
+-   -           -   -   -   generate_jni_bindings.dart
+-   -           -   -   -   generate_primitive_arrays.dart
+-   -           -   -   -   
+-   -           -   -   L¦¦¦wrapper_generators
+-   -           -   -           ffigen_util.dart
+-   -           -   -           generate_c_extensions.dart
+-   -           -   -           generate_dart_extensions.dart
+-   -           -   -           generate_helper_functions.dart
+-   -           -   -           logging.dart
+-   -           -   -           
+-   -           -   L¦¦¦windows
+-   -           -           CMakeLists.txt
+-   -           -           
+-   -           L¦¦¦path_provider_linux
+-   -               -   AUTHORS
+-   -               -   CHANGELOG.md
+-   -               -   LICENSE
+-   -               -   pubspec.yaml
+-   -               -   README.md
+-   -               -   
+-   -               +¦¦¦example
+-   -               -   -   pubspec.yaml
+-   -               -   -   README.md
+-   -               -   -   
+-   -               -   +¦¦¦integration_test
+-   -               -   -       path_provider_test.dart
+-   -               -   -       
+-   -               -   +¦¦¦lib
+-   -               -   -       main.dart
+-   -               -   -       
+-   -               -   +¦¦¦linux
+-   -               -   -   -   CMakeLists.txt
+-   -               -   -   -   main.cc
+-   -               -   -   -   my_application.cc
+-   -               -   -   -   my_application.h
+-   -               -   -   -   
+-   -               -   -   L¦¦¦flutter
+-   -               -   -           CMakeLists.txt
+-   -               -   -           
+-   -               -   L¦¦¦test_driver
+-   -               -           integration_test.dart
+-   -               -           
+-   -               +¦¦¦lib
+-   -               -   -   path_provider_linux.dart
+-   -               -   -   
+-   -               -   L¦¦¦src
+-   -               -           get_application_id.dart
+-   -               -           get_application_id_real.dart
+-   -               -           get_application_id_stub.dart
+-   -               -           path_provider_linux.dart
+-   -               -           
+-   -               L¦¦¦test
+-   -                       get_application_id_test.dart
+-   -                       path_provider_linux_test.dart
+-   -                       
+-   L¦¦¦runner
+-           CMakeLists.txt
+-           main.cc
+-           my_application.cc
+-           my_application.h
+-           
++¦¦¦macos
+-   -   .gitignore
+-   -   
+-   +¦¦¦Flutter
+-   -   -   Flutter-Debug.xcconfig
+-   -   -   Flutter-Release.xcconfig
+-   -   -   GeneratedPluginRegistrant.swift
+-   -   -   
+-   -   L¦¦¦ephemeral
+-   -       -   Flutter-Generated.xcconfig
+-   -       -   flutter_export_environment.sh
+-   -       -   flutter_native_integration.env
+-   -       -   
+-   -       L¦¦¦Packages
+-   -           +¦¦¦.packages
+-   -           L¦¦¦FlutterGeneratedPluginSwiftPackage
+-   -               -   Package.swift
+-   -               -   
+-   -               L¦¦¦Sources
+-   -                   L¦¦¦FlutterGeneratedPluginSwiftPackage
+-   -                           FlutterGeneratedPluginSwiftPackage.swift
+-   -                           
+-   +¦¦¦Runner
+-   -   -   AppDelegate.swift
+-   -   -   DebugProfile.entitlements
+-   -   -   Info.plist
+-   -   -   MainFlutterWindow.swift
+-   -   -   Release.entitlements
+-   -   -   
+-   -   +¦¦¦Assets.xcassets
+-   -   -   L¦¦¦AppIcon.appiconset
+-   -   -           app_icon_1024.png
+-   -   -           app_icon_128.png
+-   -   -           app_icon_16.png
+-   -   -           app_icon_256.png
+-   -   -           app_icon_32.png
+-   -   -           app_icon_512.png
+-   -   -           app_icon_64.png
+-   -   -           Contents.json
+-   -   -           
+-   -   +¦¦¦Base.lproj
+-   -   -       MainMenu.xib
+-   -   -       
+-   -   L¦¦¦Configs
+-   -           AppInfo.xcconfig
+-   -           Debug.xcconfig
+-   -           Release.xcconfig
+-   -           Warnings.xcconfig
+-   -           
+-   +¦¦¦Runner.xcodeproj
+-   -   -   project.pbxproj
+-   -   -   
+-   -   +¦¦¦project.xcworkspace
+-   -   -   L¦¦¦xcshareddata
+-   -   -           IDEWorkspaceChecks.plist
+-   -   -           
+-   -   L¦¦¦xcshareddata
+-   -       L¦¦¦xcschemes
+-   -               Runner.xcscheme
+-   -               
+-   +¦¦¦Runner.xcworkspace
+-   -   -   contents.xcworkspacedata
+-   -   -   
+-   -   L¦¦¦xcshareddata
+-   -           IDEWorkspaceChecks.plist
+-   -           
+-   L¦¦¦RunnerTests
+-           RunnerTests.swift
+-           
++¦¦¦test
++¦¦¦web
+-   -   favicon.png
+-   -   index.html
+-   -   manifest.json
+-   -   
+-   L¦¦¦icons
+-           Icon-192.png
+-           Icon-512.png
+-           Icon-maskable-192.png
+-           Icon-maskable-512.png
+-           
+L¦¦¦windows
+    -   .gitignore
+    -   CMakeLists.txt
+    -   
+    +¦¦¦flutter
+    -   -   CMakeLists.txt
+    -   -   generated_plugins.cmake
+    -   -   generated_plugin_registrant.cc
+    -   -   generated_plugin_registrant.h
+    -   -   
+    -   L¦¦¦ephemeral
+    -       -   generated_config.cmake
+    -       -   
+    -       L¦¦¦.plugin_symlinks
+    -           +¦¦¦jni
+    -           -   -   analysis_options.yaml
+    -           -   -   CHANGELOG.md
+    -           -   -   dart_test.yaml
+    -           -   -   ffigen.yaml
+    -           -   -   ffigen_exts.yaml
+    -           -   -   LICENSE
+    -           -   -   pubspec.yaml
+    -           -   -   README.md
+    -           -   -   
+    -           -   +¦¦¦android
+    -           -   -   -   build.gradle
+    -           -   -   -   consumer-rules.pro
+    -           -   -   -   README.md
+    -           -   -   -   settings.gradle
+    -           -   -   -   
+    -           -   -   L¦¦¦src
+    -           -   -       L¦¦¦main
+    -           -   -           -   AndroidManifest.xml
+    -           -   -           -   
+    -           -   -           L¦¦¦java
+    -           -   -               L¦¦¦com
+    -           -   -                   L¦¦¦github
+    -           -   -                       L¦¦¦dart_lang
+    -           -   -                           L¦¦¦jni
+    -           -   -                                   JniPlugin.java
+    -           -   -                                   
+    -           -   +¦¦¦bin
+    -           -   -       setup.dart
+    -           -   -       
+    -           -   +¦¦¦example
+    -           -   -   -   analysis_options.yaml
+    -           -   -   -   pubspec.yaml
+    -           -   -   -   README.md
+    -           -   -   -   
+    -           -   -   +¦¦¦android
+    -           -   -   -   -   build.gradle
+    -           -   -   -   -   gradle.properties
+    -           -   -   -   -   settings.gradle
+    -           -   -   -   -   
+    -           -   -   -   +¦¦¦app
+    -           -   -   -   -   -   build.gradle
+    -           -   -   -   -   -   
+    -           -   -   -   -   L¦¦¦src
+    -           -   -   -   -       +¦¦¦debug
+    -           -   -   -   -       -       AndroidManifest.xml
+    -           -   -   -   -       -       
+    -           -   -   -   -       +¦¦¦main
+    -           -   -   -   -       -   -   AndroidManifest.xml
+    -           -   -   -   -       -   -   
+    -           -   -   -   -       -   +¦¦¦java
+    -           -   -   -   -       -   -   +¦¦¦com
+    -           -   -   -   -       -   -   -   L¦¦¦github
+    -           -   -   -   -       -   -   -       L¦¦¦dart_lang
+    -           -   -   -   -       -   -   -           L¦¦¦jni_example
+    -           -   -   -   -       -   -   -                   Toaster.java
+    -           -   -   -   -       -   -   -                   
+    -           -   -   -   -       -   -   L¦¦¦io
+    -           -   -   -   -       -   -       L¦¦¦flutter
+    -           -   -   -   -       -   -           L¦¦¦plugins
+    -           -   -   -   -       -   +¦¦¦kotlin
+    -           -   -   -   -       -   -   L¦¦¦dev
+    -           -   -   -   -       -   -       L¦¦¦dart
+    -           -   -   -   -       -   -           L¦¦¦jni_example
+    -           -   -   -   -       -   -                   MainActivity.kt
+    -           -   -   -   -       -   -                   
+    -           -   -   -   -       -   L¦¦¦res
+    -           -   -   -   -       -       +¦¦¦drawable
+    -           -   -   -   -       -       -       launch_background.xml
+    -           -   -   -   -       -       -       
+    -           -   -   -   -       -       +¦¦¦drawable-v21
+    -           -   -   -   -       -       -       launch_background.xml
+    -           -   -   -   -       -       -       
+    -           -   -   -   -       -       +¦¦¦mipmap-hdpi
+    -           -   -   -   -       -       -       ic_launcher.png
+    -           -   -   -   -       -       -       
+    -           -   -   -   -       -       +¦¦¦mipmap-mdpi
+    -           -   -   -   -       -       -       ic_launcher.png
+    -           -   -   -   -       -       -       
+    -           -   -   -   -       -       +¦¦¦mipmap-xhdpi
+    -           -   -   -   -       -       -       ic_launcher.png
+    -           -   -   -   -       -       -       
+    -           -   -   -   -       -       +¦¦¦mipmap-xxhdpi
+    -           -   -   -   -       -       -       ic_launcher.png
+    -           -   -   -   -       -       -       
+    -           -   -   -   -       -       +¦¦¦mipmap-xxxhdpi
+    -           -   -   -   -       -       -       ic_launcher.png
+    -           -   -   -   -       -       -       
+    -           -   -   -   -       -       +¦¦¦values
+    -           -   -   -   -       -       -       styles.xml
+    -           -   -   -   -       -       -       
+    -           -   -   -   -       -       L¦¦¦values-night
+    -           -   -   -   -       -               styles.xml
+    -           -   -   -   -       -               
+    -           -   -   -   -       L¦¦¦profile
+    -           -   -   -   -               AndroidManifest.xml
+    -           -   -   -   -               
+    -           -   -   -   L¦¦¦gradle
+    -           -   -   -       L¦¦¦wrapper
+    -           -   -   -               gradle-wrapper.properties
+    -           -   -   -               
+    -           -   -   +¦¦¦integration_test
+    -           -   -   -       on_device_jni_test.dart
+    -           -   -   -       
+    -           -   -   +¦¦¦lib
+    -           -   -   -       main.dart
+    -           -   -   -       
+    -           -   -   +¦¦¦linux
+    -           -   -   -   -   CMakeLists.txt
+    -           -   -   -   -   main.cc
+    -           -   -   -   -   my_application.cc
+    -           -   -   -   -   my_application.h
+    -           -   -   -   -   
+    -           -   -   -   L¦¦¦flutter
+    -           -   -   -           CMakeLists.txt
+    -           -   -   -           
+    -           -   -   +¦¦¦macos
+    -           -   -   -   -   Podfile
+    -           -   -   -   -   
+    -           -   -   -   +¦¦¦Flutter
+    -           -   -   -   -       Flutter-Debug.xcconfig
+    -           -   -   -   -       Flutter-Release.xcconfig
+    -           -   -   -   -       
+    -           -   -   -   +¦¦¦Runner
+    -           -   -   -   -   -   AppDelegate.swift
+    -           -   -   -   -   -   DebugProfile.entitlements
+    -           -   -   -   -   -   Info.plist
+    -           -   -   -   -   -   MainFlutterWindow.swift
+    -           -   -   -   -   -   Release.entitlements
+    -           -   -   -   -   -   
+    -           -   -   -   -   +¦¦¦Assets.xcassets
+    -           -   -   -   -   -   L¦¦¦AppIcon.appiconset
+    -           -   -   -   -   -           app_icon_1024.png
+    -           -   -   -   -   -           app_icon_128.png
+    -           -   -   -   -   -           app_icon_16.png
+    -           -   -   -   -   -           app_icon_256.png
+    -           -   -   -   -   -           app_icon_32.png
+    -           -   -   -   -   -           app_icon_512.png
+    -           -   -   -   -   -           app_icon_64.png
+    -           -   -   -   -   -           Contents.json
+    -           -   -   -   -   -           
+    -           -   -   -   -   +¦¦¦Base.lproj
+    -           -   -   -   -   -       MainMenu.xib
+    -           -   -   -   -   -       
+    -           -   -   -   -   L¦¦¦Configs
+    -           -   -   -   -           AppInfo.xcconfig
+    -           -   -   -   -           Debug.xcconfig
+    -           -   -   -   -           Release.xcconfig
+    -           -   -   -   -           Warnings.xcconfig
+    -           -   -   -   -           
+    -           -   -   -   +¦¦¦Runner.xcodeproj
+    -           -   -   -   -   -   project.pbxproj
+    -           -   -   -   -   -   
+    -           -   -   -   -   +¦¦¦project.xcworkspace
+    -           -   -   -   -   -   L¦¦¦xcshareddata
+    -           -   -   -   -   -           IDEWorkspaceChecks.plist
+    -           -   -   -   -   -           
+    -           -   -   -   -   L¦¦¦xcshareddata
+    -           -   -   -   -       L¦¦¦xcschemes
+    -           -   -   -   -               Runner.xcscheme
+    -           -   -   -   -               
+    -           -   -   -   L¦¦¦Runner.xcworkspace
+    -           -   -   -       -   contents.xcworkspacedata
+    -           -   -   -       -   
+    -           -   -   -       L¦¦¦xcshareddata
+    -           -   -   -               IDEWorkspaceChecks.plist
+    -           -   -   -               
+    -           -   -   L¦¦¦windows
+    -           -   -       -   CMakeLists.txt
+    -           -   -       -   
+    -           -   -       +¦¦¦flutter
+    -           -   -       -       CMakeLists.txt
+    -           -   -       -       
+    -           -   -       L¦¦¦runner
+    -           -   -           -   CMakeLists.txt
+    -           -   -           -   flutter_window.cpp
+    -           -   -           -   flutter_window.h
+    -           -   -           -   main.cpp
+    -           -   -           -   resource.h
+    -           -   -           -   runner.exe.manifest
+    -           -   -           -   Runner.rc
+    -           -   -           -   utils.cpp
+    -           -   -           -   utils.h
+    -           -   -           -   win32_window.cpp
+    -           -   -           -   win32_window.h
+    -           -   -           -   
+    -           -   -           L¦¦¦resources
+    -           -   -                   app_icon.ico
+    -           -   -                   
+    -           -   +¦¦¦java
+    -           -   -   -   build.gradle.kts
+    -           -   -   -   gradlew
+    -           -   -   -   gradlew.bat
+    -           -   -   -   README.md
+    -           -   -   -   settings.gradle.kts
+    -           -   -   -   
+    -           -   -   +¦¦¦gradle
+    -           -   -   -   -   libs.versions.toml
+    -           -   -   -   -   
+    -           -   -   -   L¦¦¦wrapper
+    -           -   -   -           gradle-wrapper.jar
+    -           -   -   -           gradle-wrapper.properties
+    -           -   -   -           
+    -           -   -   +¦¦¦src
+    -           -   -   -   L¦¦¦main
+    -           -   -   -       L¦¦¦java
+    -           -   -   -           L¦¦¦com
+    -           -   -   -               L¦¦¦github
+    -           -   -   -                   L¦¦¦dart_lang
+    -           -   -   -                       L¦¦¦jni
+    -           -   -   -                               JniUtils.java
+    -           -   -   -                               PortCleaner.java
+    -           -   -   -                               PortContinuation.java
+    -           -   -   -                               PortProxyBuilder.java
+    -           -   -   -                               
+    -           -   -   L¦¦¦~
+    -           -   -       L¦¦¦dev
+    -           -   -           +¦¦¦native
+    -           -   -           -   L¦¦¦native
+    -           -   -           -       L¦¦¦pkgs
+    -           -   -           -           L¦¦¦jnigen
+    -           -   -           -               L¦¦¦example
+    -           -   -           -                   L¦¦¦pdfbox_plugin
+    -           -   -           -                       L¦¦¦dart_example
+    -           -   -           L¦¦¦native2
+    -           -   -               L¦¦¦pkgs
+    -           -   -                   L¦¦¦jnigen
+    -           -   -                       L¦¦¦example
+    -           -   -                           L¦¦¦pdfbox_plugin
+    -           -   -                               L¦¦¦dart_example
+    -           -   +¦¦¦lib
+    -           -   -   -   jni.dart
+    -           -   -   -   jni_symbols.yaml
+    -           -   -   -   _internal.dart
+    -           -   -   -   
+    -           -   -   L¦¦¦src
+    -           -   -       -   accessors.dart
+    -           -   -       -   core_bindings.dart
+    -           -   -       -   errors.dart
+    -           -   -       -   jarray.dart
+    -           -   -       -   jclass.dart
+    -           -   -       -   jimplementer.dart
+    -           -   -       -   jni.dart
+    -           -   -       -   jobject.dart
+    -           -   -       -   jprimitives.dart
+    -           -   -       -   jreference.dart
+    -           -   -       -   jvalues.dart
+    -           -   -       -   kotlin.dart
+    -           -   -       -   method_invocation.dart
+    -           -   -       -   primitive_jarrays.dart
+    -           -   -       -   types.dart
+    -           -   -       -   version_check.dart
+    -           -   -       -   
+    -           -   -       +¦¦¦build_util
+    -           -   -       -       build_util.dart
+    -           -   -       -       
+    -           -   -       +¦¦¦lang
+    -           -   -       -       jboolean.dart
+    -           -   -       -       jbyte.dart
+    -           -   -       -       jcharacter.dart
+    -           -   -       -       jdouble.dart
+    -           -   -       -       jfloat.dart
+    -           -   -       -       jinteger.dart
+    -           -   -       -       jlong.dart
+    -           -   -       -       jnumber.dart
+    -           -   -       -       jshort.dart
+    -           -   -       -       jstring.dart
+    -           -   -       -       lang.dart
+    -           -   -       -       
+    -           -   -       +¦¦¦nio
+    -           -   -       -       jbuffer.dart
+    -           -   -       -       jbyte_buffer.dart
+    -           -   -       -       nio.dart
+    -           -   -       -       
+    -           -   -       +¦¦¦third_party
+    -           -   -       -       generated_bindings.dart
+    -           -   -       -       global_env_extensions.dart
+    -           -   -       -       jni_bindings_generated.dart
+    -           -   -       -       
+    -           -   -       L¦¦¦util
+    -           -   -               jiterator.dart
+    -           -   -               jlist.dart
+    -           -   -               jmap.dart
+    -           -   -               jset.dart
+    -           -   -               util.dart
+    -           -   -               
+    -           -   +¦¦¦linux
+    -           -   -       CMakeLists.txt
+    -           -   -       
+    -           -   +¦¦¦src
+    -           -   -   -   CMakeLists.txt
+    -           -   -   -   dartjni.c
+    -           -   -   -   dartjni.h
+    -           -   -   -   jni_constants.h
+    -           -   -   -   README.md
+    -           -   -   -   
+    -           -   -   +¦¦¦include
+    -           -   -   -   -   analyze_snapshot_api.h
+    -           -   -   -   -   BUILD.gn
+    -           -   -   -   -   dart_api.h
+    -           -   -   -   -   dart_api_dl.c
+    -           -   -   -   -   dart_api_dl.h
+    -           -   -   -   -   dart_embedder_api.h
+    -           -   -   -   -   dart_native_api.h
+    -           -   -   -   -   dart_tools_api.h
+    -           -   -   -   -   dart_version.h
+    -           -   -   -   -   
+    -           -   -   -   +¦¦¦bin
+    -           -   -   -   -       dart_io_api.h
+    -           -   -   -   -       native_assets_api.h
+    -           -   -   -   -       
+    -           -   -   -   L¦¦¦internal
+    -           -   -   -           dart_api_dl_impl.h
+    -           -   -   -           
+    -           -   -   L¦¦¦third_party
+    -           -   -           global_jni_env.c
+    -           -   -           global_jni_env.h
+    -           -   -           
+    -           -   +¦¦¦test
+    -           -   -   -   boxed_test.dart
+    -           -   -   -   debug_release_test.dart
+    -           -   -   -   exception_test.dart
+    -           -   -   -   global_env_test.dart
+    -           -   -   -   isolate_test.dart
+    -           -   -   -   jarray_test.dart
+    -           -   -   -   jbyte_buffer_test.dart
+    -           -   -   -   jlist_test.dart
+    -           -   -   -   jmap_test.dart
+    -           -   -   -   jobject_test.dart
+    -           -   -   -   jset_test.dart
+    -           -   -   -   jstring_test.dart
+    -           -   -   -   load_test.dart
+    -           -   -   -   version_check_test.dart
+    -           -   -   -   
+    -           -   -   +¦¦¦test_util
+    -           -   -   -       test_util.dart
+    -           -   -   -       
+    -           -   -   L¦¦¦version_check
+    -           -   -           fail_major.dart
+    -           -   -           fail_minor.dart
+    -           -   -           pass.dart
+    -           -   -           
+    -           -   +¦¦¦third_party
+    -           -   -       jni.h
+    -           -   -       
+    -           -   +¦¦¦tool
+    -           -   -   -   generate_ffi_bindings.dart
+    -           -   -   -   generate_ide_files.dart
+    -           -   -   -   generate_jni_bindings.dart
+    -           -   -   -   generate_primitive_arrays.dart
+    -           -   -   -   
+    -           -   -   L¦¦¦wrapper_generators
+    -           -   -           ffigen_util.dart
+    -           -   -           generate_c_extensions.dart
+    -           -   -           generate_dart_extensions.dart
+    -           -   -           generate_helper_functions.dart
+    -           -   -           logging.dart
+    -           -   -           
+    -           -   L¦¦¦windows
+    -           -           CMakeLists.txt
+    -           -           
+    -           L¦¦¦path_provider_windows
+    -               -   AUTHORS
+    -               -   CHANGELOG.md
+    -               -   LICENSE
+    -               -   pubspec.yaml
+    -               -   README.md
+    -               -   
+    -               +¦¦¦example
+    -               -   -   pubspec.yaml
+    -               -   -   README.md
+    -               -   -   
+    -               -   +¦¦¦integration_test
+    -               -   -       path_provider_test.dart
+    -               -   -       
+    -               -   +¦¦¦lib
+    -               -   -       main.dart
+    -               -   -       
+    -               -   +¦¦¦test_driver
+    -               -   -       integration_test.dart
+    -               -   -       
+    -               -   L¦¦¦windows
+    -               -       -   CMakeLists.txt
+    -               -       -   
+    -               -       +¦¦¦flutter
+    -               -       -       CMakeLists.txt
+    -               -       -       generated_plugins.cmake
+    -               -       -       
+    -               -       L¦¦¦runner
+    -               -           -   CMakeLists.txt
+    -               -           -   flutter_window.cpp
+    -               -           -   flutter_window.h
+    -               -           -   main.cpp
+    -               -           -   resource.h
+    -               -           -   runner.exe.manifest
+    -               -           -   Runner.rc
+    -               -           -   run_loop.cpp
+    -               -           -   run_loop.h
+    -               -           -   utils.cpp
+    -               -           -   utils.h
+    -               -           -   win32_window.cpp
+    -               -           -   win32_window.h
+    -               -           -   
+    -               -           L¦¦¦resources
+    -               -                   app_icon.ico
+    -               -                   
+    -               +¦¦¦lib
+    -               -   -   path_provider_windows.dart
+    -               -   -   
+    -               -   L¦¦¦src
+    -               -           folders.dart
+    -               -           folders_stub.dart
+    -               -           guid.dart
+    -               -           path_provider_windows_real.dart
+    -               -           path_provider_windows_stub.dart
+    -               -           win32_wrappers.dart
+    -               -           
+    -               L¦¦¦test
+    -                       guid_test.dart
+    -                       path_provider_windows_test.dart
+    -                       
+    L¦¦¦runner
+        -   CMakeLists.txt
+        -   flutter_window.cpp
+        -   flutter_window.h
+        -   main.cpp
+        -   resource.h
+        -   runner.exe.manifest
+        -   Runner.rc
+        -   utils.cpp
+        -   utils.h
+        -   win32_window.cpp
+        -   win32_window.h
+        -   
+        L¦¦¦resources
+                app_icon.ico
+                

@@ -5,36 +5,37 @@ import 'package:ceyiz_listem/core/constants/hive_box_constants.dart';
 import 'package:ceyiz_listem/features/categories/constants/category_icon_options.dart';
 import 'package:ceyiz_listem/features/categories/data/models/category_model.dart';
 import 'package:ceyiz_listem/features/categories/data/repository/category_repository.dart';
+import 'package:ceyiz_listem/features/products/data/models/product_model.dart';
+import 'package:ceyiz_listem/features/products/data/repository/product_repository.dart';
 
-/// Uygulama ilk açıldığında varsayılan kategorileri ekleyen servis.
-///
-/// Kategoriler yalnızca daha önce hiç seed edilmemişse eklenir; bu
-/// durum "categoriesSeeded" bayrağıyla kalıcı olarak izlenir, box'ın
-/// boş olup olmaması bu kararı etkilemez. Böylece kullanıcı tüm
-/// kategorilerini silse bile varsayılanlar geri gelmez.
+/// Uygulama ilk açıldığında varsayılan kategorileri ve ürünleri ekleyen servis.
 class CategorySeedService {
-  const CategorySeedService(this._repository);
+  const CategorySeedService(this._categoryRepository, this._productRepository);
 
-  final CategoryRepository _repository;
+  final CategoryRepository _categoryRepository;
+  final ProductRepository _productRepository;
 
   static const String _seededFlagKey = 'categoriesSeeded';
 
-  /// Daha önce hiç seed edilmemişse varsayılan kategorileri ekler.
   Future<void> seedIfNeeded() async {
     final settingsBox = Hive.box(HiveBoxConstants.appSettingsBox);
+
     final alreadySeeded =
         settingsBox.get(_seededFlagKey, defaultValue: false) as bool;
 
-    if (alreadySeeded) {
-      return;
-    }
+    if (alreadySeeded) return;
 
     final now = DateTime.now();
 
     IconData iconFor(String label) {
-      return categoryIconOptions
-          .firstWhere((option) => option.label == label)
-          .icon;
+      final option = categoryIconOptions.where((e) => e.label == label);
+
+      if (option.isEmpty) {
+        debugPrint('İkon bulunamadı: $label');
+        return Icons.category_outlined;
+      }
+
+      return option.first.icon;
     }
 
     final defaults = <(String name, int color)>[
@@ -43,22 +44,137 @@ class CategorySeedService {
       ('Mutfak', 0xFFA8BC9C),
       ('Banyo', 0xFFA3B7C4),
       ('Tekstil', 0xFF9AC0B9),
-      ('Dekorasyon', 0xFFDCC08A),
-      ('Elektronik', 0xFFCBA890),
+      ('Beyaz Eşyalar', 0xFFDCC08A),
+      ('Küçük Ev Aletleri', 0xFFCBA890),
     ];
+
+    const defaultProducts = <String, List<String>>{
+      'Oturma Odası': [
+        'Koltuk Takımı',
+        'TV Ünitesi',
+        'Orta Sehpa',
+        'Yan Sehpa',
+        'Halı',
+        'Fon Perde',
+        'Lambader',
+        'Dekoratif Ayna',
+        'Yemek Masası',
+        'Kitaplık',
+        'Konsol',
+        'Televizyon',
+      ],
+      'Yatak Odası': [
+        'Karyola',
+        'Yatak',
+        'Gardırop',
+        'Komodin',
+        'Şifonyer',
+        'Boy Aynası',
+        'Halı',
+        'Makyaj Aynası',
+        'Abajur',
+      ],
+      'Mutfak': [
+        'Cezve',
+        'Tencere Seti',
+        'Tava Seti',
+        'Misafir Yemek Takımı',
+        'Çatal Kaşık Bıçak Takımı',
+        'Bardak Takımı',
+        'Saklama Kabı Seti',
+        'Kesme Tahtası',
+        'Düdüklü Tencere',
+        'Döküm Tava',
+        'Kek Kalıbı',
+        'Günlük Yemek Takımı',
+        'Su Bardağı Seti',
+        'Kahve Fincanı Seti',
+        'Bahar Seti',
+        'Çöp Kovası',
+        'Süzgeç',
+      ],
+      'Banyo': [
+        'Havlu Seti',
+        'Bornoz Takımı',
+        'Banyo Paspası',
+        'Kirli Çamaşır Sepeti',
+        'Sabunluk Seti',
+        'Diş Fırçalık',
+        'Ayna',
+        'Organizer',
+        'Çöp Kovası',
+      ],
+      'Tekstil': [
+        'Nevresim Takımı',
+        'Lastikli Çarşaf',
+        'Pike',
+        'Battaniye',
+        'Yorgan',
+        'Yastık',
+        'El Havlusu',
+        'Banyo Havlusu',
+        'Mutfak Havlusu',
+        'Masa Örtüsü',
+        'Runner',
+        'Fon Perde',
+        'Misafir Havlusu',
+      ],
+      'Beyaz Eşyalar': [
+        'Buzdolabı',
+        'Çamaşır Makinesi',
+        'Bulaşık Makinesi',
+        'Kurutma Makinesi',
+        'Ocak',
+        'Fırın',
+      ],
+      'Küçük Ev Aletleri': [
+        'Robot Süpürge',
+        'Dikey Süpürge',
+        'Ütü',
+        'Ütü Masası',
+        'Saç Kurutma Makinesi',
+        'Kahve Makinesi',
+        'Kettle',
+        'Mikrodalga Fırın',
+        'Blender',
+        'Mikser',
+        'Tost Makinesi',
+        'Dijital Mutfak Tartısı',
+        'Çaycı',
+      ],
+    };
 
     for (var i = 0; i < defaults.length; i++) {
       final (name, color) = defaults[i];
-      await _repository.add(
-        CategoryModel(
-          id: '${now.microsecondsSinceEpoch}_$i',
-          name: name,
-          iconCodePoint: iconFor(name).codePoint,
-          colorValue: color,
-          sortOrder: i,
-          createdAt: now,
-        ),
+
+      final category = CategoryModel(
+        id: '${now.microsecondsSinceEpoch}_$i',
+        name: name,
+        iconCodePoint: iconFor(name).codePoint,
+        colorValue: color,
+        sortOrder: i,
+        createdAt: now,
       );
+
+      await _categoryRepository.add(category);
+
+      final products = defaultProducts[name] ?? [];
+
+      for (var j = 0; j < products.length; j++) {
+        await _productRepository.add(
+          ProductModel(
+            id: '${category.id}_$j',
+            name: products[j],
+            categoryId: category.id,
+            iconCodePoint: iconFor(name).codePoint,
+            price: 0,
+            note: null,
+            isPurchased: false,
+            sortOrder: j,
+            createdAt: now,
+          ),
+        );
+      }
     }
 
     await settingsBox.put(_seededFlagKey, true);

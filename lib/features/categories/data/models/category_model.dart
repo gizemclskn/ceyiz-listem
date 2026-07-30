@@ -11,6 +11,7 @@ class CategoryModel {
     required this.colorValue,
     required this.sortOrder,
     required this.createdAt,
+    this.budgetTarget,
   });
 
   @HiveField(0)
@@ -30,4 +31,31 @@ class CategoryModel {
 
   @HiveField(5)
   final DateTime createdAt;
+
+  /// Kategori bazlı bütçe hedefi, kuruş cinsinden. Girilmemişse null.
+  @HiveField(6)
+  final int? budgetTarget;
+
+  CategoryModel copyWith({
+    String? id,
+    String? name,
+    int? iconCodePoint,
+    int? colorValue,
+    int? sortOrder,
+    DateTime? createdAt,
+    int? budgetTarget,
+    bool clearBudgetTarget = false,
+  }) {
+    return CategoryModel(
+      id: id ?? this.id,
+      name: name ?? this.name,
+      iconCodePoint: iconCodePoint ?? this.iconCodePoint,
+      colorValue: colorValue ?? this.colorValue,
+      sortOrder: sortOrder ?? this.sortOrder,
+      createdAt: createdAt ?? this.createdAt,
+      budgetTarget: clearBudgetTarget
+          ? null
+          : (budgetTarget ?? this.budgetTarget),
+    );
+  }
 }

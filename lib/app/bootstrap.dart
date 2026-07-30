@@ -5,13 +5,18 @@ import 'package:ceyiz_listem/app/app.dart';
 import 'package:ceyiz_listem/core/storage/hive_initializer.dart';
 import 'package:ceyiz_listem/features/categories/data/repository/category_repository.dart';
 import 'package:ceyiz_listem/features/categories/data/repository/category_seed_service.dart';
+import 'package:ceyiz_listem/features/products/data/repository/product_repository.dart';
 
 Future<void> bootstrap() async {
   WidgetsFlutterBinding.ensureInitialized();
 
   await HiveInitializer.init();
 
-  const categorySeedService = CategorySeedService(CategoryRepository());
+  const categorySeedService = CategorySeedService(
+    CategoryRepository(),
+    ProductRepository(),
+  );
+
   await categorySeedService.seedIfNeeded();
 
   runApp(const ProviderScope(child: CeyizApp()));
