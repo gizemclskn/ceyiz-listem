@@ -23,6 +23,7 @@ class CategoryModelAdapter extends TypeAdapter<CategoryModel> {
       colorValue: fields[3] as int,
       sortOrder: fields[4] as int,
       createdAt: fields[5] as DateTime,
+      budgetTarget: fields[6] as int?,
     );
   }
 

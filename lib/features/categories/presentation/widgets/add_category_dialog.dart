@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import 'package:ceyiz_listem/core/theme/app_colors.dart';
@@ -23,7 +24,9 @@ class AddCategoryDialog extends ConsumerStatefulWidget {
 
 class _AddCategoryDialogState extends ConsumerState<AddCategoryDialog> {
   late final TextEditingController _nameController;
+  late final TextEditingController _budgetController;
   String? _errorText;
+  String? _budgetErrorText;
 
   static const int _maxNameLength = 30;
 
@@ -39,6 +42,14 @@ class _AddCategoryDialogState extends ConsumerState<AddCategoryDialog> {
     final category = widget.category;
 
     _nameController = TextEditingController(text: category?.name ?? '');
+
+    // budgetTarget kuruş cinsinden saklanıyor; kullanıcıya TL olarak gösteriyoruz.
+    final initialBudgetText = category?.budgetTarget == null
+        ? ''
+        : (category!.budgetTarget! / 100).toStringAsFixed(
+            category.budgetTarget! % 100 == 0 ? 0 : 2,
+          );
+    _budgetController = TextEditingController(text: initialBudgetText);
 
     _selectedIcon = category == null
         ? categoryIconOptions.first
@@ -58,7 +69,24 @@ class _AddCategoryDialogState extends ConsumerState<AddCategoryDialog> {
   @override
   void dispose() {
     _nameController.dispose();
+    _budgetController.dispose();
     super.dispose();
+  }
+
+  /// TL cinsinden girilen metni kuruşa çevirir. Boşsa null döner.
+  /// Geçersizse [_BudgetParseException] fırlatır.
+  int? _parseBudgetTarget() {
+    final raw = _budgetController.text.trim();
+    if (raw.isEmpty) return null;
+
+    final normalized = raw.replaceAll(',', '.');
+    final parsed = double.tryParse(normalized);
+
+    if (parsed == null || parsed < 0) {
+      throw const _BudgetParseException('Geçerli bir tutar gir.');
+    }
+
+    return (parsed * 100).round();
   }
 
   void _handleSave() {
@@ -78,20 +106,31 @@ class _AddCategoryDialogState extends ConsumerState<AddCategoryDialog> {
       return;
     }
 
+    int? budgetTarget;
+    try {
+      budgetTarget = _parseBudgetTarget();
+    } on _BudgetParseException catch (e) {
+      setState(() {
+        _errorText = null;
+        _budgetErrorText = e.message;
+      });
+      return;
+    }
+
     setState(() {
       _errorText = null;
+      _budgetErrorText = null;
     });
 
     final notifier = ref.read(categoryStateNotifierProvider.notifier);
 
     if (_isEditMode) {
-      final updatedCategory = CategoryModel(
-        id: widget.category!.id,
+      final updatedCategory = widget.category!.copyWith(
         name: trimmedName,
         iconCodePoint: _selectedIcon.icon.codePoint,
         colorValue: _selectedColor.toARGB32(),
-        sortOrder: widget.category!.sortOrder,
-        createdAt: widget.category!.createdAt,
+        budgetTarget: budgetTarget,
+        clearBudgetTarget: budgetTarget == null,
       );
       notifier.update(updatedCategory);
     } else {
@@ -99,9 +138,9 @@ class _AddCategoryDialogState extends ConsumerState<AddCategoryDialog> {
       final nextSortOrder = existingCategories.isEmpty
           ? 0
           : existingCategories
-                  .map((category) => category.sortOrder)
-                  .reduce((a, b) => a > b ? a : b) +
-              1;
+                    .map((category) => category.sortOrder)
+                    .reduce((a, b) => a > b ? a : b) +
+                1;
 
       final newCategory = CategoryModel(
         id: DateTime.now().microsecondsSinceEpoch.toString(),
@@ -110,6 +149,7 @@ class _AddCategoryDialogState extends ConsumerState<AddCategoryDialog> {
         colorValue: _selectedColor.toARGB32(),
         sortOrder: nextSortOrder,
         createdAt: DateTime.now(),
+        budgetTarget: budgetTarget,
       );
       notifier.add(newCategory);
     }
@@ -149,10 +189,7 @@ class _AddCategoryDialogState extends ConsumerState<AddCategoryDialog> {
               style: Theme.of(context).textTheme.titleLarge,
             ),
             const SizedBox(height: 18),
-            Text(
-              'Kategori adı',
-              style: Theme.of(context).textTheme.bodySmall,
-            ),
+            Text('Kategori adı', style: Theme.of(context).textTheme.bodySmall),
             const SizedBox(height: 6),
             TextField(
               controller: _nameController,
@@ -169,9 +206,32 @@ class _AddCategoryDialogState extends ConsumerState<AddCategoryDialog> {
             ),
             const SizedBox(height: 18),
             Text(
-              'Bir ikon seç',
+              'Koleksiyon bütçesi (isteğe bağlı)',
               style: Theme.of(context).textTheme.bodySmall,
             ),
+            const SizedBox(height: 6),
+            TextField(
+              controller: _budgetController,
+              keyboardType: const TextInputType.numberWithOptions(
+                decimal: true,
+              ),
+              inputFormatters: [
+                FilteringTextInputFormatter.allow(RegExp(r'^\d*[.,]?\d{0,2}')),
+              ],
+              decoration: InputDecoration(
+                hintText: 'Örn. 1500',
+                prefixText: '₺ ',
+                filled: true,
+                fillColor: AppColors.card,
+                errorText: _budgetErrorText,
+                border: const OutlineInputBorder(
+                  borderRadius: AppTheme.signatureRadius,
+                  borderSide: BorderSide(color: AppColors.border, width: 0.5),
+                ),
+              ),
+            ),
+            const SizedBox(height: 18),
+            Text('Bir ikon seç', style: Theme.of(context).textTheme.bodySmall),
             const SizedBox(height: 8),
             Wrap(
               spacing: 10,
@@ -212,10 +272,7 @@ class _AddCategoryDialogState extends ConsumerState<AddCategoryDialog> {
               }).toList(),
             ),
             const SizedBox(height: 18),
-            Text(
-              'Bir renk seç',
-              style: Theme.of(context).textTheme.bodySmall,
-            ),
+            Text('Bir renk seç', style: Theme.of(context).textTheme.bodySmall),
             const SizedBox(height: 8),
             Wrap(
               spacing: 10,
@@ -269,4 +326,9 @@ class _AddCategoryDialogState extends ConsumerState<AddCategoryDialog> {
       ),
     );
   }
+}
+
+class _BudgetParseException implements Exception {
+  const _BudgetParseException(this.message);
+  final String message;
 }
