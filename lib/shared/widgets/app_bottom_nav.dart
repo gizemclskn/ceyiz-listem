@@ -6,40 +6,25 @@ import 'package:ceyiz_listem/core/theme/app_colors.dart';
 /// Uygulamanın ana sekmeleri (Ana sayfa, Koleksiyon, Bütçe) arasında
 /// gezinmeyi sağlayan ortak alt navigasyon çubuğu.
 ///
-/// Bu ekranlarda (HomePage, CategoryScreen, BudgetScreen) kullanılır.
-/// Ayarlar ekranı henüz oluşturulmadığı için yer tutucu bir bildirim
-/// gösterir. İleride tüm sekmeler ortak bir StatefulShellRoute altında
-/// birleştirilebilir.
+/// [AppShell] içinde tek bir örnek olarak yaşar ve seçili index'i /
+/// sekme değiştirme davranışını [navigationShell] üzerinden alır.
+/// Ayarlar sekmesi (index 3) henüz bir StatefulShellBranch'e sahip değil
+/// (bkz. Sprint 7); bu yüzden branch geçişi yerine bilgilendirme
+/// snackbar'ı gösterir.
 class AppBottomNav extends StatelessWidget {
-  const AppBottomNav({super.key, required this.currentIndex});
+  const AppBottomNav({super.key, required this.navigationShell});
 
-  /// Şu anda seçili olan sekmenin index'i (0: Ana sayfa, 1: Koleksiyon,
-  /// 2: Bütçe, 3: Ayarlar).
-  final int currentIndex;
+  final StatefulNavigationShell navigationShell;
 
   @override
   Widget build(BuildContext context) {
     return BottomNavigationBar(
-      currentIndex: currentIndex,
+      currentIndex: navigationShell.currentIndex,
       backgroundColor: AppColors.card,
       selectedItemColor: AppColors.terracottaDark,
       unselectedItemColor: AppColors.label,
       type: BottomNavigationBarType.fixed,
-      onTap: (index) {
-        if (index == currentIndex) return;
-        switch (index) {
-          case 0:
-            context.go('/');
-          case 1:
-            context.go('/categories');
-          case 2:
-            context.go('/budget');
-          case 3:
-            ScaffoldMessenger.of(context).showSnackBar(
-              const SnackBar(content: Text('Ayarlar yakında eklenecek.')),
-            );
-        }
-      },
+      onTap: (index) => _onTap(context, index),
       items: const [
         BottomNavigationBarItem(
           icon: Icon(Icons.home_outlined),
@@ -58,6 +43,24 @@ class AppBottomNav extends StatelessWidget {
           label: 'Ayarlar',
         ),
       ],
+    );
+  }
+
+  void _onTap(BuildContext context, int index) {
+    if (index == 3) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(content: Text('Ayarlar yakında eklenecek.')),
+      );
+      return;
+    }
+
+    // initialLocation: true -> sekmenin kök rotasına döner (ör. ürün
+    // ekranındayken Koleksiyon'a tekrar basınca kategori listesine döner).
+    // Zaten seçili olmayan bir sekmeye geçişte ise branch'in kaldığı
+    // yerdeki state korunur.
+    navigationShell.goBranch(
+      index,
+      initialLocation: index == navigationShell.currentIndex,
     );
   }
 }
