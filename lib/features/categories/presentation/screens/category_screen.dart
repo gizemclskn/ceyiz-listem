@@ -3,7 +3,6 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import 'package:ceyiz_listem/core/theme/app_colors.dart';
-import 'package:ceyiz_listem/shared/widgets/app_bottom_nav.dart';
 import 'package:ceyiz_listem/features/categories/presentation/providers/category_state_notifier.dart';
 import 'package:ceyiz_listem/features/categories/presentation/widgets/add_category_dialog.dart';
 import 'package:ceyiz_listem/features/categories/presentation/widgets/category_tile.dart';
@@ -126,7 +125,6 @@ class CategoryScreen extends ConsumerWidget {
           ],
         ),
       ),
-      bottomNavigationBar: const AppBottomNav(currentIndex: 1),
     );
   }
 }

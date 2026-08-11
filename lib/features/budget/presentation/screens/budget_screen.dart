@@ -6,7 +6,6 @@ import 'package:intl/intl.dart';
 
 import 'package:ceyiz_listem/core/theme/app_colors.dart';
 import 'package:ceyiz_listem/core/theme/app_theme.dart';
-import 'package:ceyiz_listem/shared/widgets/app_bottom_nav.dart';
 import 'package:ceyiz_listem/features/budget/presentation/providers/budget_summary_provider.dart';
 import 'package:ceyiz_listem/features/categories/presentation/providers/category_state_notifier.dart';
 
@@ -107,7 +106,6 @@ class BudgetScreen extends ConsumerWidget {
                 ],
               ),
       ),
-      bottomNavigationBar: const AppBottomNav(currentIndex: 2),
     );
   }
 }

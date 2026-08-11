@@ -1,8 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
-import 'package:ceyiz_listem/shared/widgets/app_bottom_nav.dart';
-
 class HomePage extends StatelessWidget {
   const HomePage({super.key});
 
@@ -38,7 +36,6 @@ class HomePage extends StatelessWidget {
           ],
         ),
       ),
-      bottomNavigationBar: const AppBottomNav(currentIndex: 0),
     );
   }
 }
