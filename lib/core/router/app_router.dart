@@ -5,6 +5,7 @@ import 'package:ceyiz_listem/features/budget/presentation/screens/budget_screen.
 import 'package:ceyiz_listem/features/categories/presentation/screens/category_screen.dart';
 import 'package:ceyiz_listem/features/home/presentation/screens/home_page.dart';
 import 'package:ceyiz_listem/features/products/presentation/screens/product_screen.dart';
+import 'package:ceyiz_listem/features/splash/presentation/screens/splash_screen.dart';
 import 'package:ceyiz_listem/shared/widgets/app_shell.dart';
 
 class AppRouter {
@@ -23,8 +24,14 @@ class AppRouter {
 
   static final GoRouter router = GoRouter(
     navigatorKey: _rootNavigatorKey,
-    initialLocation: '/',
+    initialLocation: '/splash',
     routes: [
+      // Açılış ekranı — StatefulShellRoute dışında, tam ekran ve
+      // alt navigasyon barı olmadan gösterilir.
+      GoRoute(
+        path: '/splash',
+        builder: (context, state) => const SplashScreen(),
+      ),
       StatefulShellRoute.indexedStack(
         builder: (context, state, navigationShell) =>
             AppShell(navigationShell: navigationShell),
