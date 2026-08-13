@@ -235,21 +235,33 @@ class _ProductScreenState extends ConsumerState<ProductScreen> {
               children: [Expanded(child: Divider(color: colors.borderStrong))],
             ),
             const SizedBox(height: 12),
-            OutlinedButton(
-              onPressed: () {
-                showModalBottomSheet(
-                  context: context,
-                  isScrollControlled: true,
-                  backgroundColor: Colors.transparent,
-                  builder: (context) =>
-                      AddProductDialog(categoryId: widget.categoryId),
-                );
-              },
-              style: OutlinedButton.styleFrom(
-                side: BorderSide(color: colors.terracotta, width: 1),
-                padding: const EdgeInsets.symmetric(vertical: 13),
+            SizedBox(
+              width: double.infinity,
+              child: OutlinedButton.icon(
+                onPressed: () {
+                  showModalBottomSheet(
+                    context: context,
+                    isScrollControlled: true,
+                    backgroundColor: Colors.transparent,
+                    builder: (context) =>
+                        AddProductDialog(categoryId: widget.categoryId),
+                  );
+                },
+                icon: Icon(Icons.add, color: colors.terracotta, size: 20),
+                label: const Text('Ürün ekle'),
+                style: OutlinedButton.styleFrom(
+                  foregroundColor: colors.terracotta,
+                  side: BorderSide(color: colors.terracotta, width: 1.2),
+                  padding: const EdgeInsets.symmetric(vertical: 16),
+                  shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(16),
+                  ),
+                  textStyle: const TextStyle(
+                    fontSize: 15,
+                    fontWeight: FontWeight.w600,
+                  ),
+                ),
               ),
-              child: const Text('+ Ürün ekle'),
             ),
           ],
         ),

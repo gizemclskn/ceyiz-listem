@@ -113,13 +113,25 @@ class CategoryScreen extends ConsumerWidget {
               children: [Expanded(child: Divider(color: colors.borderStrong))],
             ),
             const SizedBox(height: 12),
-            OutlinedButton(
-              onPressed: () => _openAddDialog(context),
-              style: OutlinedButton.styleFrom(
-                side: BorderSide(color: colors.terracotta, width: 1),
-                padding: const EdgeInsets.symmetric(vertical: 13),
+            SizedBox(
+              width: double.infinity,
+              child: OutlinedButton.icon(
+                onPressed: () => _openAddDialog(context),
+                icon: Icon(Icons.add, color: colors.terracotta, size: 20),
+                label: const Text('Koleksiyon ekle'),
+                style: OutlinedButton.styleFrom(
+                  foregroundColor: colors.terracotta,
+                  side: BorderSide(color: colors.terracotta, width: 1.2),
+                  padding: const EdgeInsets.symmetric(vertical: 16),
+                  shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(16),
+                  ),
+                  textStyle: const TextStyle(
+                    fontSize: 15,
+                    fontWeight: FontWeight.w600,
+                  ),
+                ),
               ),
-              child: const Text('+ Kendi koleksiyonunu oluştur'),
             ),
           ],
         ),
