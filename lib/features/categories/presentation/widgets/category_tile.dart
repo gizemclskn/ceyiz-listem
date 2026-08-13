@@ -28,6 +28,7 @@ class CategoryTile extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
+    final colors = context.colors;
     final categoryColor = Color(category.colorValue);
 
     final allProducts = ref.watch(productStateNotifierProvider);
@@ -48,8 +49,8 @@ class CategoryTile extends ConsumerWidget {
         margin: const EdgeInsets.only(bottom: 8),
         padding: const EdgeInsets.symmetric(horizontal: 13, vertical: 11),
         decoration: BoxDecoration(
-          color: AppColors.card,
-          border: Border.all(color: AppColors.border, width: 0.5),
+          color: colors.card,
+          border: Border.all(color: colors.border, width: 0.5),
           borderRadius: AppTheme.signatureRadius,
         ),
         child: Row(
@@ -57,9 +58,9 @@ class CategoryTile extends ConsumerWidget {
             Container(
               width: 38,
               height: 38,
-              decoration: const BoxDecoration(
-                color: AppColors.iconBg,
-                borderRadius: BorderRadius.only(
+              decoration: BoxDecoration(
+                color: colors.iconBg,
+                borderRadius: const BorderRadius.only(
                   topLeft: Radius.circular(4),
                   topRight: Radius.circular(12),
                   bottomLeft: Radius.circular(12),
@@ -97,7 +98,7 @@ class CategoryTile extends ConsumerWidget {
               Text(
                 '%$progressPercent',
                 style: Theme.of(context).textTheme.titleMedium?.copyWith(
-                  color: AppColors.terracottaDark,
+                  color: colors.terracottaDark,
                   fontWeight: FontWeight.w600,
                 ),
               ),
@@ -107,7 +108,7 @@ class CategoryTile extends ConsumerWidget {
               IconButton(
                 onPressed: onEdit,
                 icon: const Icon(Icons.edit_outlined, size: 18),
-                color: AppColors.label,
+                color: colors.label,
                 padding: EdgeInsets.zero,
                 constraints: const BoxConstraints(),
                 splashRadius: 18,
@@ -117,13 +118,13 @@ class CategoryTile extends ConsumerWidget {
               IconButton(
                 onPressed: onDelete,
                 icon: const Icon(Icons.delete_outline, size: 18),
-                color: AppColors.dangerText,
+                color: colors.dangerText,
                 padding: EdgeInsets.zero,
                 constraints: const BoxConstraints(),
                 splashRadius: 18,
               ),
             const SizedBox(width: 8),
-            const Icon(Icons.chevron_right, size: 16, color: AppColors.label),
+            Icon(Icons.chevron_right, size: 16, color: colors.label),
           ],
         ),
       ),

@@ -143,10 +143,12 @@ class _AddProductDialogState extends ConsumerState<AddProductDialog> {
 
   @override
   Widget build(BuildContext context) {
+    final colors = context.colors;
+
     return Container(
-      decoration: const BoxDecoration(
-        color: AppColors.cream,
-        borderRadius: BorderRadius.only(
+      decoration: BoxDecoration(
+        color: colors.cream,
+        borderRadius: const BorderRadius.only(
           topLeft: Radius.circular(22),
           topRight: Radius.circular(22),
         ),
@@ -163,7 +165,7 @@ class _AddProductDialogState extends ConsumerState<AddProductDialog> {
                 height: 4,
                 margin: const EdgeInsets.only(bottom: 16),
                 decoration: BoxDecoration(
-                  color: AppColors.borderStrong,
+                  color: colors.borderStrong,
                   borderRadius: BorderRadius.circular(3),
                 ),
               ),
@@ -180,11 +182,11 @@ class _AddProductDialogState extends ConsumerState<AddProductDialog> {
               decoration: InputDecoration(
                 hintText: 'Örn. Kahve makinesi',
                 filled: true,
-                fillColor: AppColors.card,
+                fillColor: colors.card,
                 errorText: _nameError,
-                border: const OutlineInputBorder(
+                border: OutlineInputBorder(
                   borderRadius: AppTheme.signatureRadius,
-                  borderSide: BorderSide(color: AppColors.border, width: 0.5),
+                  borderSide: BorderSide(color: colors.border, width: 0.5),
                 ),
               ),
             ),
@@ -202,11 +204,11 @@ class _AddProductDialogState extends ConsumerState<AddProductDialog> {
               decoration: InputDecoration(
                 hintText: 'Örn. 3200',
                 filled: true,
-                fillColor: AppColors.card,
+                fillColor: colors.card,
                 errorText: _priceError,
-                border: const OutlineInputBorder(
+                border: OutlineInputBorder(
                   borderRadius: AppTheme.signatureRadius,
-                  borderSide: BorderSide(color: AppColors.border, width: 0.5),
+                  borderSide: BorderSide(color: colors.border, width: 0.5),
                 ),
               ),
             ),
@@ -219,13 +221,13 @@ class _AddProductDialogState extends ConsumerState<AddProductDialog> {
             TextField(
               controller: _noteController,
               maxLines: 3,
-              decoration: const InputDecoration(
+              decoration: InputDecoration(
                 hintText: 'İsteğe bağlı not...',
                 filled: true,
-                fillColor: AppColors.card,
+                fillColor: colors.card,
                 border: OutlineInputBorder(
                   borderRadius: AppTheme.signatureRadius,
-                  borderSide: BorderSide(color: AppColors.border, width: 0.5),
+                  borderSide: BorderSide(color: colors.border, width: 0.5),
                 ),
               ),
             ),

@@ -5,6 +5,8 @@ import 'package:ceyiz_listem/features/budget/presentation/screens/budget_screen.
 import 'package:ceyiz_listem/features/categories/presentation/screens/category_screen.dart';
 import 'package:ceyiz_listem/features/home/presentation/screens/home_page.dart';
 import 'package:ceyiz_listem/features/products/presentation/screens/product_screen.dart';
+import 'package:ceyiz_listem/features/settings/presentation/screens/privacy_policy_screen.dart';
+import 'package:ceyiz_listem/features/settings/presentation/screens/settings_screen.dart';
 import 'package:ceyiz_listem/features/splash/presentation/screens/splash_screen.dart';
 import 'package:ceyiz_listem/shared/widgets/app_shell.dart';
 
@@ -21,6 +23,8 @@ class AppRouter {
       GlobalKey<NavigatorState>(debugLabel: 'categories');
   static final GlobalKey<NavigatorState> _budgetNavigatorKey =
       GlobalKey<NavigatorState>(debugLabel: 'budget');
+  static final GlobalKey<NavigatorState> _settingsNavigatorKey =
+      GlobalKey<NavigatorState>(debugLabel: 'settings');
 
   static final GoRouter router = GoRouter(
     navigatorKey: _rootNavigatorKey,
@@ -71,6 +75,22 @@ class AppRouter {
               GoRoute(
                 path: '/budget',
                 builder: (context, state) => const BudgetScreen(),
+              ),
+            ],
+          ),
+          // Branch 3 — Ayarlar (Sprint 7).
+          StatefulShellBranch(
+            navigatorKey: _settingsNavigatorKey,
+            routes: [
+              GoRoute(
+                path: '/settings',
+                builder: (context, state) => const SettingsScreen(),
+                routes: [
+                  GoRoute(
+                    path: 'privacy',
+                    builder: (context, state) => const PrivacyPolicyScreen(),
+                  ),
+                ],
               ),
             ],
           ),

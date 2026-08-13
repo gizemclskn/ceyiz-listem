@@ -33,9 +33,10 @@ class HomePage extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final summary = ref.watch(homeSummaryProvider);
+    final colors = context.colors;
 
     return Scaffold(
-      backgroundColor: AppColors.cream,
+      backgroundColor: colors.cream,
       body: SafeArea(
         child: ListView(
           padding: const EdgeInsets.fromLTRB(20, 24, 20, 16),
@@ -43,7 +44,7 @@ class HomePage extends ConsumerWidget {
             Text(
               _greeting(),
               style: Theme.of(context).textTheme.labelSmall?.copyWith(
-                color: AppColors.label,
+                color: colors.label,
                 letterSpacing: 0.5,
               ),
             ),
@@ -61,9 +62,7 @@ class HomePage extends ConsumerWidget {
                   child: _StatCard(
                     label: 'KALAN BÜTÇE',
                     value: _remainingBudgetText(summary),
-                    valueColor: summary.isOverBudget
-                        ? AppColors.dangerText
-                        : null,
+                    valueColor: summary.isOverBudget ? colors.dangerText : null,
                   ),
                 ),
                 const SizedBox(width: 12),
@@ -83,14 +82,14 @@ class HomePage extends ConsumerWidget {
                   Text(
                     'KOLEKSİYONLARIN',
                     style: Theme.of(context).textTheme.labelSmall?.copyWith(
-                      color: AppColors.label,
+                      color: colors.label,
                       letterSpacing: 0.5,
                     ),
                   ),
                   Text(
                     '${summary.collectionProgress.length} koleksiyon',
                     style: Theme.of(context).textTheme.labelSmall?.copyWith(
-                      color: AppColors.label,
+                      color: colors.label,
                       letterSpacing: 0.5,
                     ),
                   ),
@@ -137,6 +136,8 @@ class _OverallProgressSection extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final colors = context.colors;
+
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
@@ -146,7 +147,7 @@ class _OverallProgressSection extends StatelessWidget {
             Text(
               'GENEL İLERLEME',
               style: Theme.of(context).textTheme.labelSmall?.copyWith(
-                color: AppColors.label,
+                color: colors.label,
                 letterSpacing: 0.5,
               ),
             ),
@@ -164,7 +165,7 @@ class _OverallProgressSection extends StatelessWidget {
             'Henüz ürün eklenmedi.',
             style: Theme.of(
               context,
-            ).textTheme.bodySmall?.copyWith(color: AppColors.inkSoft),
+            ).textTheme.bodySmall?.copyWith(color: colors.inkSoft),
           ),
         ],
       ],
@@ -181,12 +182,14 @@ class _StatCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final colors = context.colors;
+
     return Container(
       padding: const EdgeInsets.all(14),
       decoration: BoxDecoration(
-        color: AppColors.card,
+        color: colors.card,
         borderRadius: AppTheme.signatureRadius,
-        border: Border.all(color: AppColors.border, width: 0.5),
+        border: Border.all(color: colors.border, width: 0.5),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -194,7 +197,7 @@ class _StatCard extends StatelessWidget {
           Text(
             label,
             style: Theme.of(context).textTheme.labelSmall?.copyWith(
-              color: AppColors.label,
+              color: colors.label,
               letterSpacing: 0.5,
             ),
           ),
@@ -218,14 +221,15 @@ class _CollectionCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final colors = context.colors;
     final categoryColor = Color(item.colorValue);
 
     return Container(
       padding: const EdgeInsets.symmetric(vertical: 18, horizontal: 10),
       decoration: BoxDecoration(
-        color: AppColors.card,
+        color: colors.card,
         borderRadius: AppTheme.signatureRadius,
-        border: Border.all(color: AppColors.border, width: 0.5),
+        border: Border.all(color: colors.border, width: 0.5),
       ),
       child: Column(
         mainAxisAlignment: MainAxisAlignment.center,
@@ -241,7 +245,7 @@ class _CollectionCard extends StatelessWidget {
                   painter: _EmbroideryBadgePainter(
                     progress: item.progress,
                     color: categoryColor,
-                    trackColor: AppColors.border,
+                    trackColor: colors.border,
                   ),
                 ),
                 Icon(
@@ -268,7 +272,7 @@ class _CollectionCard extends StatelessWidget {
             '${item.purchasedCount}/${item.totalCount}',
             style: Theme.of(
               context,
-            ).textTheme.bodySmall?.copyWith(color: AppColors.label),
+            ).textTheme.bodySmall?.copyWith(color: colors.label),
           ),
         ],
       ),
@@ -486,15 +490,15 @@ class _ProgressBar extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final colors = context.colors;
+
     return ClipRRect(
       borderRadius: BorderRadius.circular(_height / 2),
       child: LinearProgressIndicator(
         value: progress.clamp(0.0, 1.0),
         minHeight: _height,
-        backgroundColor: AppColors.border,
-        valueColor: const AlwaysStoppedAnimation<Color>(
-          AppColors.terracottaDark,
-        ),
+        backgroundColor: colors.border,
+        valueColor: AlwaysStoppedAnimation<Color>(colors.terracottaDark),
       ),
     );
   }

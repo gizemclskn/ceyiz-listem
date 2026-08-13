@@ -29,24 +29,24 @@ class CategoryScreen extends ConsumerWidget {
 
     final confirmed = await showDialog<bool>(
       context: context,
-      builder: (context) => AlertDialog(
-        backgroundColor: AppColors.cream,
-        title: const Text('Kategoriyi sil'),
-        content: Text(message),
-        actions: [
-          TextButton(
-            onPressed: () => Navigator.of(context).pop(false),
-            child: const Text('İptal'),
-          ),
-          TextButton(
-            onPressed: () => Navigator.of(context).pop(true),
-            child: const Text(
-              'Sil',
-              style: TextStyle(color: AppColors.dangerText),
+      builder: (dialogContext) {
+        final colors = dialogContext.colors;
+        return AlertDialog(
+          backgroundColor: colors.cream,
+          title: const Text('Kategoriyi sil'),
+          content: Text(message),
+          actions: [
+            TextButton(
+              onPressed: () => Navigator.of(dialogContext).pop(false),
+              child: const Text('İptal'),
             ),
-          ),
-        ],
-      ),
+            TextButton(
+              onPressed: () => Navigator.of(dialogContext).pop(true),
+              child: Text('Sil', style: TextStyle(color: colors.dangerText)),
+            ),
+          ],
+        );
+      },
     );
 
     if (confirmed == true) {
@@ -69,6 +69,7 @@ class CategoryScreen extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final categories = ref.watch(categoryStateNotifierProvider);
+    final colors = context.colors;
 
     return Scaffold(
       appBar: AppBar(title: const Text('Kategoriler')),
@@ -108,16 +109,14 @@ class CategoryScreen extends ConsumerWidget {
                     ),
             ),
             const SizedBox(height: 12),
-            const Row(
-              children: [
-                Expanded(child: Divider(color: AppColors.borderStrong)),
-              ],
+            Row(
+              children: [Expanded(child: Divider(color: colors.borderStrong))],
             ),
             const SizedBox(height: 12),
             OutlinedButton(
               onPressed: () => _openAddDialog(context),
               style: OutlinedButton.styleFrom(
-                side: const BorderSide(color: AppColors.terracotta, width: 1),
+                side: BorderSide(color: colors.terracotta, width: 1),
                 padding: const EdgeInsets.symmetric(vertical: 13),
               ),
               child: const Text('+ Kendi koleksiyonunu oluştur'),

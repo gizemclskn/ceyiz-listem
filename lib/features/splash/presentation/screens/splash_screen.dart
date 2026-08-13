@@ -29,8 +29,10 @@ class _SplashScreenState extends State<SplashScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final colors = context.colors;
+
     return Scaffold(
-      backgroundColor: AppColors.cream,
+      backgroundColor: colors.cream,
       body: SafeArea(
         child: Center(
           child: Column(
@@ -39,7 +41,12 @@ class _SplashScreenState extends State<SplashScreen> {
               SizedBox(
                 width: 58,
                 height: 52,
-                child: CustomPaint(painter: _HeartPainter()),
+                child: CustomPaint(
+                  painter: _HeartPainter(
+                    fillColor: colors.iconBg,
+                    strokeColor: colors.terracottaDark,
+                  ),
+                ),
               ),
               const SizedBox(height: 28),
               Text(
@@ -47,7 +54,7 @@ class _SplashScreenState extends State<SplashScreen> {
                 style: GoogleFonts.fraunces(
                   fontSize: 26,
                   fontWeight: FontWeight.w600,
-                  color: AppColors.ink,
+                  color: colors.ink,
                 ),
               ),
               const SizedBox(height: 6),
@@ -56,7 +63,7 @@ class _SplashScreenState extends State<SplashScreen> {
                 style: GoogleFonts.inter(
                   fontSize: 14,
                   fontWeight: FontWeight.w500,
-                  color: AppColors.label,
+                  color: colors.label,
                   letterSpacing: 0.2,
                 ),
               ),
@@ -73,6 +80,11 @@ class _SplashScreenState extends State<SplashScreen> {
 /// Kalbin üst bölümleri yuvarlak tutulur.
 /// Alt bölüm yumuşak bir şekilde tek noktaya iner.
 class _HeartPainter extends CustomPainter {
+  const _HeartPainter({required this.fillColor, required this.strokeColor});
+
+  final Color fillColor;
+  final Color strokeColor;
+
   @override
   void paint(Canvas canvas, Size size) {
     final w = size.width;
@@ -93,12 +105,12 @@ class _HeartPainter extends CustomPainter {
 
     // Kalbin dolgusu
     final fillPaint = Paint()
-      ..color = AppColors.iconBg
+      ..color = fillColor
       ..style = PaintingStyle.fill;
 
     // İnce ve yuvarlak dış çizgi
     final strokePaint = Paint()
-      ..color = AppColors.terracottaDark
+      ..color = strokeColor
       ..style = PaintingStyle.stroke
       ..strokeWidth = 2.4
       ..strokeCap = StrokeCap.round
@@ -109,7 +121,7 @@ class _HeartPainter extends CustomPainter {
 
     // Gözler
     final eyePaint = Paint()
-      ..color = AppColors.terracottaDark
+      ..color = strokeColor
       ..style = PaintingStyle.fill;
 
     canvas.drawCircle(Offset(w * 0.40, h * 0.42), 1.5, eyePaint);
@@ -118,5 +130,7 @@ class _HeartPainter extends CustomPainter {
   }
 
   @override
-  bool shouldRepaint(covariant CustomPainter oldDelegate) => false;
+  bool shouldRepaint(covariant _HeartPainter oldDelegate) =>
+      oldDelegate.fillColor != fillColor ||
+      oldDelegate.strokeColor != strokeColor;
 }

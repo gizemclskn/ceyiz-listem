@@ -3,14 +3,13 @@ import 'package:go_router/go_router.dart';
 
 import 'package:ceyiz_listem/core/theme/app_colors.dart';
 
-/// Uygulamanın ana sekmeleri (Ana sayfa, Koleksiyon, Bütçe) arasında
-/// gezinmeyi sağlayan ortak alt navigasyon çubuğu.
+/// Uygulamanın ana sekmeleri (Ana sayfa, Koleksiyon, Bütçe, Ayarlar)
+/// arasında gezinmeyi sağlayan ortak alt navigasyon çubuğu.
 ///
 /// [AppShell] içinde tek bir örnek olarak yaşar ve seçili index'i /
 /// sekme değiştirme davranışını [navigationShell] üzerinden alır.
-/// Ayarlar sekmesi (index 3) henüz bir StatefulShellBranch'e sahip değil
-/// (bkz. Sprint 7); bu yüzden branch geçişi yerine bilgilendirme
-/// snackbar'ı gösterir.
+/// Ayarlar artık kendi StatefulShellBranch'ine sahip (bkz. Sprint 7);
+/// bilgilendirme snackbar'ı kaldırıldı.
 class AppBottomNav extends StatelessWidget {
   const AppBottomNav({super.key, required this.navigationShell});
 
@@ -18,11 +17,13 @@ class AppBottomNav extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final colors = context.colors;
+
     return BottomNavigationBar(
       currentIndex: navigationShell.currentIndex,
-      backgroundColor: AppColors.card,
-      selectedItemColor: AppColors.terracottaDark,
-      unselectedItemColor: AppColors.label,
+      backgroundColor: colors.card,
+      selectedItemColor: colors.terracottaDark,
+      unselectedItemColor: colors.label,
       type: BottomNavigationBarType.fixed,
       onTap: (index) => _onTap(context, index),
       items: const [
@@ -47,13 +48,6 @@ class AppBottomNav extends StatelessWidget {
   }
 
   void _onTap(BuildContext context, int index) {
-    if (index == 3) {
-      ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('Ayarlar yakında eklenecek.')),
-      );
-      return;
-    }
-
     // initialLocation: true -> sekmenin kök rotasına döner (ör. ürün
     // ekranındayken Koleksiyon'a tekrar basınca kategori listesine döner).
     // Zaten seçili olmayan bir sekmeye geçişte ise branch'in kaldığı

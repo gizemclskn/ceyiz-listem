@@ -36,24 +36,24 @@ class ProductScreen extends ConsumerWidget {
   ) async {
     final confirmed = await showDialog<bool>(
       context: context,
-      builder: (context) => AlertDialog(
-        backgroundColor: AppColors.cream,
-        title: const Text('Ürünü sil'),
-        content: Text('"$productName" ürününü silmek istediğine emin misin?'),
-        actions: [
-          TextButton(
-            onPressed: () => Navigator.of(context).pop(false),
-            child: const Text('İptal'),
-          ),
-          TextButton(
-            onPressed: () => Navigator.of(context).pop(true),
-            child: const Text(
-              'Sil',
-              style: TextStyle(color: AppColors.dangerText),
+      builder: (dialogContext) {
+        final colors = dialogContext.colors;
+        return AlertDialog(
+          backgroundColor: colors.cream,
+          title: const Text('Ürünü sil'),
+          content: Text('"$productName" ürününü silmek istediğine emin misin?'),
+          actions: [
+            TextButton(
+              onPressed: () => Navigator.of(dialogContext).pop(false),
+              child: const Text('İptal'),
             ),
-          ),
-        ],
-      ),
+            TextButton(
+              onPressed: () => Navigator.of(dialogContext).pop(true),
+              child: Text('Sil', style: TextStyle(color: colors.dangerText)),
+            ),
+          ],
+        );
+      },
     );
 
     if (confirmed == true) {
@@ -66,6 +66,7 @@ class ProductScreen extends ConsumerWidget {
     final categories = ref.watch(categoryStateNotifierProvider);
     final category = categories.where((c) => c.id == categoryId).firstOrNull;
     final title = category?.name ?? 'Ürünler';
+    final colors = context.colors;
 
     final allProducts = ref.watch(productStateNotifierProvider);
     final products =
@@ -120,10 +121,8 @@ class ProductScreen extends ConsumerWidget {
                     ),
             ),
             const SizedBox(height: 12),
-            const Row(
-              children: [
-                Expanded(child: Divider(color: AppColors.borderStrong)),
-              ],
+            Row(
+              children: [Expanded(child: Divider(color: colors.borderStrong))],
             ),
             const SizedBox(height: 12),
             OutlinedButton(
@@ -137,7 +136,7 @@ class ProductScreen extends ConsumerWidget {
                 );
               },
               style: OutlinedButton.styleFrom(
-                side: const BorderSide(color: AppColors.terracotta, width: 1),
+                side: BorderSide(color: colors.terracotta, width: 1),
                 padding: const EdgeInsets.symmetric(vertical: 13),
               ),
               child: const Text('+ Ürün ekle'),

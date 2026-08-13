@@ -159,10 +159,12 @@ class _AddCategoryDialogState extends ConsumerState<AddCategoryDialog> {
 
   @override
   Widget build(BuildContext context) {
+    final colors = context.colors;
+
     return Container(
-      decoration: const BoxDecoration(
-        color: AppColors.cream,
-        borderRadius: BorderRadius.only(
+      decoration: BoxDecoration(
+        color: colors.cream,
+        borderRadius: const BorderRadius.only(
           topLeft: Radius.circular(22),
           topRight: Radius.circular(22),
         ),
@@ -179,7 +181,7 @@ class _AddCategoryDialogState extends ConsumerState<AddCategoryDialog> {
                 height: 4,
                 margin: const EdgeInsets.only(bottom: 16),
                 decoration: BoxDecoration(
-                  color: AppColors.borderStrong,
+                  color: colors.borderStrong,
                   borderRadius: BorderRadius.circular(3),
                 ),
               ),
@@ -196,11 +198,11 @@ class _AddCategoryDialogState extends ConsumerState<AddCategoryDialog> {
               decoration: InputDecoration(
                 hintText: 'Örn. Misafir odası',
                 filled: true,
-                fillColor: AppColors.card,
+                fillColor: colors.card,
                 errorText: _errorText,
-                border: const OutlineInputBorder(
+                border: OutlineInputBorder(
                   borderRadius: AppTheme.signatureRadius,
-                  borderSide: BorderSide(color: AppColors.border, width: 0.5),
+                  borderSide: BorderSide(color: colors.border, width: 0.5),
                 ),
               ),
             ),
@@ -222,11 +224,11 @@ class _AddCategoryDialogState extends ConsumerState<AddCategoryDialog> {
                 hintText: 'Örn. 1500',
                 prefixText: '₺ ',
                 filled: true,
-                fillColor: AppColors.card,
+                fillColor: colors.card,
                 errorText: _budgetErrorText,
-                border: const OutlineInputBorder(
+                border: OutlineInputBorder(
                   borderRadius: AppTheme.signatureRadius,
-                  borderSide: BorderSide(color: AppColors.border, width: 0.5),
+                  borderSide: BorderSide(color: colors.border, width: 0.5),
                 ),
               ),
             ),
@@ -248,10 +250,10 @@ class _AddCategoryDialogState extends ConsumerState<AddCategoryDialog> {
                     width: 40,
                     height: 40,
                     decoration: BoxDecoration(
-                      color: AppColors.iconBg,
+                      color: colors.iconBg,
                       border: Border.all(
                         color: isSelected
-                            ? AppColors.terracottaDark
+                            ? colors.terracottaDark
                             : Colors.transparent,
                         width: 2,
                       ),
@@ -265,7 +267,7 @@ class _AddCategoryDialogState extends ConsumerState<AddCategoryDialog> {
                     child: Icon(
                       option.icon,
                       size: 18,
-                      color: AppColors.terracottaDark,
+                      color: colors.terracottaDark,
                     ),
                   ),
                 );
@@ -292,7 +294,7 @@ class _AddCategoryDialogState extends ConsumerState<AddCategoryDialog> {
                       color: color,
                       shape: BoxShape.circle,
                       border: Border.all(
-                        color: isSelected ? AppColors.ink : Colors.transparent,
+                        color: isSelected ? colors.ink : Colors.transparent,
                         width: 2,
                       ),
                     ),

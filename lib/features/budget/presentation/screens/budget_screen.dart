@@ -25,9 +25,10 @@ class BudgetScreen extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final categories = ref.watch(categoryStateNotifierProvider);
     final summary = ref.watch(budgetSummaryProvider);
+    final colors = context.colors;
 
     return Scaffold(
-      backgroundColor: AppColors.cream,
+      backgroundColor: colors.cream,
       body: SafeArea(
         child: categories.isEmpty
             ? const Center(child: Text('Henüz kategori eklenmedi.'))
@@ -37,7 +38,7 @@ class BudgetScreen extends ConsumerWidget {
                   Text(
                     'BÜTÇE ÖZETİ',
                     style: Theme.of(context).textTheme.labelSmall?.copyWith(
-                      color: AppColors.label,
+                      color: colors.label,
                       letterSpacing: 0.5,
                     ),
                   ),
@@ -58,7 +59,7 @@ class BudgetScreen extends ConsumerWidget {
                         child: _StatCard(
                           label: 'TAHMİNİ',
                           value: _formatTL(summary.totalEstimated),
-                          background: AppColors.card,
+                          background: colors.card,
                         ),
                       ),
                       const SizedBox(width: 10),
@@ -66,7 +67,7 @@ class BudgetScreen extends ConsumerWidget {
                         child: _StatCard(
                           label: 'GERÇEK',
                           value: _formatTL(summary.totalSpent),
-                          background: AppColors.iconBg,
+                          background: colors.iconBg,
                         ),
                       ),
                     ],
@@ -76,7 +77,7 @@ class BudgetScreen extends ConsumerWidget {
                     Text(
                       'KOLEKSİYON BAZINDA',
                       style: Theme.of(context).textTheme.labelSmall?.copyWith(
-                        color: AppColors.label,
+                        color: colors.label,
                         letterSpacing: 0.5,
                       ),
                     ),
@@ -100,7 +101,7 @@ class BudgetScreen extends ConsumerWidget {
                       'ekleyebilirsin.',
                       style: Theme.of(
                         context,
-                      ).textTheme.bodySmall?.copyWith(color: AppColors.label),
+                      ).textTheme.bodySmall?.copyWith(color: colors.label),
                     ),
                   ],
                 ],
@@ -117,6 +118,7 @@ class _OverallDonutRow extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final colors = context.colors;
     final target = summary.totalTarget!;
     final progress = target == 0 ? 0.0 : summary.totalSpent / target;
     final overBudget = summary.totalSpent > target;
@@ -136,9 +138,7 @@ class _OverallDonutRow extends StatelessWidget {
               Icon(
                 Icons.account_balance_wallet_outlined,
                 size: 15,
-                color: overBudget
-                    ? AppColors.dangerText
-                    : AppColors.terracottaDark,
+                color: overBudget ? colors.dangerText : colors.terracottaDark,
               ),
               const SizedBox(height: 3),
               Text(
@@ -156,7 +156,7 @@ class _OverallDonutRow extends StatelessWidget {
               Text(
                 'HARCANAN',
                 style: Theme.of(context).textTheme.labelSmall?.copyWith(
-                  color: AppColors.label,
+                  color: colors.label,
                   letterSpacing: 0.5,
                 ),
               ),
@@ -188,6 +188,8 @@ class _LegendRow extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final colors = context.colors;
+
     return Row(
       children: [
         Container(
@@ -195,12 +197,12 @@ class _LegendRow extends StatelessWidget {
           height: 8,
           decoration: BoxDecoration(
             shape: BoxShape.circle,
-            color: dotGradient ? null : AppColors.borderStrong,
+            color: dotGradient ? null : colors.borderStrong,
             gradient: dotGradient
-                ? const LinearGradient(
+                ? LinearGradient(
                     begin: Alignment.topLeft,
                     end: Alignment.bottomRight,
-                    colors: [Color(0xFFE9A3BC), AppColors.terracottaDark],
+                    colors: [const Color(0xFFE9A3BC), colors.terracottaDark],
                   )
                 : null,
           ),
@@ -210,7 +212,7 @@ class _LegendRow extends StatelessWidget {
           text,
           style: Theme.of(
             context,
-          ).textTheme.bodySmall?.copyWith(color: AppColors.inkSoft),
+          ).textTheme.bodySmall?.copyWith(color: colors.inkSoft),
         ),
       ],
     );
@@ -230,12 +232,14 @@ class _StatCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final colors = context.colors;
+
     return Container(
       padding: const EdgeInsets.all(12),
       decoration: BoxDecoration(
         color: background,
         borderRadius: AppTheme.signatureRadius,
-        border: Border.all(color: AppColors.border, width: 0.5),
+        border: Border.all(color: colors.border, width: 0.5),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -243,7 +247,7 @@ class _StatCard extends StatelessWidget {
           Text(
             label,
             style: Theme.of(context).textTheme.labelSmall?.copyWith(
-              color: AppColors.label,
+              color: colors.label,
               letterSpacing: 0.5,
             ),
           ),
@@ -262,6 +266,7 @@ class _CategoryDonut extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final colors = context.colors;
     final categoryColor = Color(item.colorValue);
 
     return Column(
@@ -280,8 +285,8 @@ class _CategoryDonut extends StatelessWidget {
             height: 22,
             decoration: BoxDecoration(
               shape: BoxShape.circle,
-              color: AppColors.iconBg,
-              border: Border.all(color: AppColors.cream, width: 2),
+              color: colors.iconBg,
+              border: Border.all(color: colors.cream, width: 2),
             ),
             child: Icon(
               // TODO(Task 24): iconCodePoint yerine isim/key tabanlı bir
@@ -299,14 +304,14 @@ class _CategoryDonut extends StatelessWidget {
           item.categoryName,
           style: Theme.of(
             context,
-          ).textTheme.bodySmall?.copyWith(color: AppColors.inkSoft),
+          ).textTheme.bodySmall?.copyWith(color: colors.inkSoft),
         ),
         const SizedBox(height: 2),
         Text(
           '${_formatTL(item.spent)}/${_formatTL(item.budgetTarget)}',
           style: Theme.of(
             context,
-          ).textTheme.bodySmall?.copyWith(color: AppColors.label, fontSize: 11),
+          ).textTheme.bodySmall?.copyWith(color: colors.label, fontSize: 11),
         ),
       ],
     );
@@ -334,6 +339,8 @@ class _DonutRing extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final colors = context.colors;
+
     return SizedBox(
       width: size,
       height: size,
@@ -346,6 +353,9 @@ class _DonutRing extends StatelessWidget {
               progress: progress.clamp(0.0, 1.0),
               strokeWidth: strokeWidth,
               overBudget: overBudget,
+              trackColor: colors.border,
+              dangerColor: colors.dangerText,
+              gradientEndColor: colors.terracottaDark,
             ),
           ),
           if (center != null) Center(child: center),
@@ -361,11 +371,17 @@ class _DonutPainter extends CustomPainter {
     required this.progress,
     required this.strokeWidth,
     required this.overBudget,
+    required this.trackColor,
+    required this.dangerColor,
+    required this.gradientEndColor,
   });
 
   final double progress;
   final double strokeWidth;
   final bool overBudget;
+  final Color trackColor;
+  final Color dangerColor;
+  final Color gradientEndColor;
 
   @override
   void paint(Canvas canvas, Size size) {
@@ -374,7 +390,7 @@ class _DonutPainter extends CustomPainter {
     final rect = Rect.fromCircle(center: center, radius: radius);
 
     final trackPaint = Paint()
-      ..color = AppColors.border
+      ..color = trackColor
       ..style = PaintingStyle.stroke
       ..strokeWidth = strokeWidth
       ..strokeCap = StrokeCap.round;
@@ -386,12 +402,12 @@ class _DonutPainter extends CustomPainter {
       ..strokeCap = StrokeCap.round;
 
     if (overBudget) {
-      progressPaint.color = AppColors.dangerText;
+      progressPaint.color = dangerColor;
     } else {
-      progressPaint.shader = const LinearGradient(
+      progressPaint.shader = LinearGradient(
         begin: Alignment.topLeft,
         end: Alignment.bottomRight,
-        colors: [Color(0xFFE9A3BC), AppColors.terracottaDark],
+        colors: [const Color(0xFFE9A3BC), gradientEndColor],
       ).createShader(rect);
     }
 
@@ -405,5 +421,8 @@ class _DonutPainter extends CustomPainter {
   bool shouldRepaint(covariant _DonutPainter oldDelegate) =>
       oldDelegate.progress != progress ||
       oldDelegate.strokeWidth != strokeWidth ||
-      oldDelegate.overBudget != overBudget;
+      oldDelegate.overBudget != overBudget ||
+      oldDelegate.trackColor != trackColor ||
+      oldDelegate.dangerColor != dangerColor ||
+      oldDelegate.gradientEndColor != gradientEndColor;
 }

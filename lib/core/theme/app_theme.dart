@@ -3,9 +3,12 @@ import 'package:google_fonts/google_fonts.dart';
 
 import 'package:ceyiz_listem/core/theme/app_colors.dart';
 
-/// Uygulamanın Material 3 temasını oluşturan yardımcı sınıf.
+/// Uygulamanın Material 3 temalarını oluşturan yardımcı sınıf.
 ///
-/// Yalnızca [ThemeData] üretiminden sorumludur.
+/// Yalnızca [ThemeData] üretiminden sorumludur. Açık ve karanlık tema,
+/// aynı [_buildTheme] mantığına farklı [AppColors] setleri verilerek
+/// üretilir; ikisi de o rengi widget ağacında [AppColors] uzantısı
+/// olarak taşır (bkz. `context.colors`).
 class AppTheme {
   const AppTheme._();
 
@@ -18,99 +21,110 @@ class AppTheme {
     bottomRight: Radius.circular(4),
   );
 
-  static ThemeData get lightTheme {
+  static ThemeData get lightTheme =>
+      _buildTheme(AppColors.light, Brightness.light);
+
+  static ThemeData get darkTheme =>
+      _buildTheme(AppColors.dark, Brightness.dark);
+
+  static ThemeData _buildTheme(AppColors colors, Brightness brightness) {
     final textTheme = TextTheme(
       headlineLarge: GoogleFonts.fraunces(
         fontSize: 32,
         fontWeight: FontWeight.w500,
-        color: AppColors.ink,
+        color: colors.ink,
       ),
       headlineMedium: GoogleFonts.fraunces(
         fontSize: 24,
         fontWeight: FontWeight.w500,
-        color: AppColors.ink,
+        color: colors.ink,
       ),
       headlineSmall: GoogleFonts.fraunces(
         fontSize: 20,
         fontWeight: FontWeight.w500,
-        color: AppColors.ink,
+        color: colors.ink,
       ),
       titleLarge: GoogleFonts.fraunces(
         fontSize: 18,
         fontWeight: FontWeight.w500,
-        color: AppColors.ink,
+        color: colors.ink,
       ),
       titleMedium: GoogleFonts.fraunces(
         fontSize: 16,
         fontWeight: FontWeight.w500,
-        color: AppColors.ink,
+        color: colors.ink,
       ),
-      bodyLarge: GoogleFonts.inter(
-        fontSize: 15,
-        color: AppColors.inkSoft,
-      ),
-      bodyMedium: GoogleFonts.inter(
-        fontSize: 13,
-        color: AppColors.inkSoft,
-      ),
-      bodySmall: GoogleFonts.inter(
-        fontSize: 12,
-        color: AppColors.label,
-      ),
+      bodyLarge: GoogleFonts.inter(fontSize: 15, color: colors.inkSoft),
+      bodyMedium: GoogleFonts.inter(fontSize: 13, color: colors.inkSoft),
+      bodySmall: GoogleFonts.inter(fontSize: 12, color: colors.label),
       labelLarge: GoogleFonts.inter(
         fontSize: 13,
         fontWeight: FontWeight.w500,
-        color: AppColors.inkSoft,
+        color: colors.inkSoft,
       ),
+      labelSmall: GoogleFonts.inter(fontSize: 11, color: colors.label),
     );
 
-    const colorScheme = ColorScheme.light(
-      primary: AppColors.terracottaDark,
-      onPrimary: Colors.white,
-      secondary: AppColors.terracotta,
-      onSecondary: Colors.white,
-      surface: AppColors.card,
-      onSurface: AppColors.inkSoft,
-      error: AppColors.dangerText,
-      onError: Colors.white,
-      outline: AppColors.border,
-      outlineVariant: AppColors.borderStrong,
-    );
+    final onAccent = brightness == Brightness.dark ? colors.ink : Colors.white;
+
+    final colorScheme = brightness == Brightness.light
+        ? ColorScheme.light(
+            primary: colors.terracottaDark,
+            onPrimary: onAccent,
+            secondary: colors.terracotta,
+            onSecondary: onAccent,
+            surface: colors.card,
+            onSurface: colors.inkSoft,
+            error: colors.dangerText,
+            onError: Colors.white,
+            outline: colors.border,
+            outlineVariant: colors.borderStrong,
+          )
+        : ColorScheme.dark(
+            primary: colors.terracottaDark,
+            onPrimary: onAccent,
+            secondary: colors.terracotta,
+            onSecondary: onAccent,
+            surface: colors.card,
+            onSurface: colors.inkSoft,
+            error: colors.dangerText,
+            onError: Colors.black,
+            outline: colors.border,
+            outlineVariant: colors.borderStrong,
+          );
 
     return ThemeData(
       useMaterial3: true,
+      brightness: brightness,
       colorScheme: colorScheme,
-      scaffoldBackgroundColor: AppColors.cream,
+      scaffoldBackgroundColor: colors.cream,
       textTheme: textTheme,
+      extensions: [colors],
       appBarTheme: AppBarTheme(
-        backgroundColor: AppColors.cream,
-        foregroundColor: AppColors.ink,
+        backgroundColor: colors.cream,
+        foregroundColor: colors.ink,
         elevation: 0,
         titleTextStyle: textTheme.headlineSmall,
       ),
-      cardTheme: const CardThemeData(
-        color: AppColors.card,
+      cardTheme: CardThemeData(
+        color: colors.card,
         elevation: 0,
         shape: RoundedRectangleBorder(
-          side: BorderSide(color: AppColors.border, width: 0.5),
+          side: BorderSide(color: colors.border, width: 0.5),
           borderRadius: signatureRadius,
         ),
       ),
       elevatedButtonTheme: ElevatedButtonThemeData(
         style: ElevatedButton.styleFrom(
-          backgroundColor: AppColors.ink,
-          foregroundColor: AppColors.cream,
-          shape: const RoundedRectangleBorder(
-            borderRadius: signatureRadius,
-          ),
+          backgroundColor: colors.ink,
+          foregroundColor: colors.cream,
+          shape: const RoundedRectangleBorder(borderRadius: signatureRadius),
         ),
       ),
-      floatingActionButtonTheme: const FloatingActionButtonThemeData(
-        backgroundColor: AppColors.ink,
-        foregroundColor: AppColors.cream,
-        shape: RoundedRectangleBorder(
-          borderRadius: signatureRadius,
-        ),
+      floatingActionButtonTheme: FloatingActionButtonThemeData(
+        backgroundColor: colors.ink,
+        foregroundColor: colors.cream,
+        shape: const RoundedRectangleBorder(borderRadius: signatureRadius),
       ),
     );
   }

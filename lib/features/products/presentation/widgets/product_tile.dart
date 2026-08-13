@@ -41,8 +41,8 @@ class ProductTile extends StatelessWidget {
         margin: const EdgeInsets.only(bottom: 8),
         padding: const EdgeInsets.symmetric(horizontal: 13, vertical: 11),
         decoration: BoxDecoration(
-          color: AppColors.card,
-          border: Border.all(color: AppColors.border, width: 0.5),
+          color: context.colors.card,
+          border: Border.all(color: context.colors.border, width: 0.5),
           borderRadius: AppTheme.signatureRadius,
         ),
         child: Row(
@@ -50,9 +50,9 @@ class ProductTile extends StatelessWidget {
             Container(
               width: 38,
               height: 38,
-              decoration: const BoxDecoration(
-                color: AppColors.iconBg,
-                borderRadius: BorderRadius.only(
+              decoration: BoxDecoration(
+                color: context.colors.iconBg,
+                borderRadius: const BorderRadius.only(
                   topLeft: Radius.circular(4),
                   topRight: Radius.circular(12),
                   bottomLeft: Radius.circular(12),
@@ -65,7 +65,7 @@ class ProductTile extends StatelessWidget {
                 // ignore: non_const_argument_for_const_parameter
                 IconData(product.iconCodePoint, fontFamily: 'MaterialIcons'),
                 size: 17,
-                color: AppColors.terracottaDark,
+                color: context.colors.terracottaDark,
               ),
             ),
             const SizedBox(width: 12),
@@ -90,8 +90,8 @@ class ProductTile extends StatelessWidget {
                 padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
                 decoration: BoxDecoration(
                   color: product.isPurchased
-                      ? AppColors.successBg
-                      : AppColors.warnBg,
+                      ? context.colors.successBg
+                      : context.colors.warnBg,
                   borderRadius: BorderRadius.circular(8),
                 ),
                 child: Text(
@@ -99,8 +99,8 @@ class ProductTile extends StatelessWidget {
                   style: TextStyle(
                     fontSize: 11,
                     color: product.isPurchased
-                        ? AppColors.successText
-                        : AppColors.warnText,
+                        ? context.colors.successText
+                        : context.colors.warnText,
                   ),
                 ),
               ),
@@ -110,7 +110,7 @@ class ProductTile extends StatelessWidget {
               IconButton(
                 onPressed: onDelete,
                 icon: const Icon(Icons.delete_outline, size: 18),
-                color: AppColors.dangerText,
+                color: context.colors.dangerText,
                 padding: EdgeInsets.zero,
                 constraints: const BoxConstraints(),
                 splashRadius: 18,
@@ -119,12 +119,12 @@ class ProductTile extends StatelessWidget {
             const SizedBox(width: 4),
             ReorderableDragStartListener(
               index: index,
-              child: const Padding(
-                padding: EdgeInsets.symmetric(horizontal: 4),
+              child: Padding(
+                padding: const EdgeInsets.symmetric(horizontal: 4),
                 child: Icon(
                   Icons.drag_handle,
                   size: 20,
-                  color: AppColors.borderStrong,
+                  color: context.colors.borderStrong,
                 ),
               ),
             ),
