@@ -65,7 +65,7 @@ class BudgetScreen extends ConsumerWidget {
                       const SizedBox(width: 10),
                       Expanded(
                         child: _StatCard(
-                          label: 'GERÇEK',
+                          label: 'HARCANAN',
                           value: _formatTL(summary.totalSpent),
                           background: colors.iconBg,
                         ),
