@@ -32,7 +32,7 @@ class SettingsController {
       CategoryRepository(),
       ProductRepository(),
     );
-    await seedService.seedIfNeeded();
+    await seedService.reseed();
 
     _ref.invalidate(categoryStateNotifierProvider);
     _ref.invalidate(productStateNotifierProvider);

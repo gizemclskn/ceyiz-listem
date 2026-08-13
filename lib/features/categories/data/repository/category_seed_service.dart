@@ -25,6 +25,21 @@ class CategorySeedService {
 
     if (alreadySeeded) return;
 
+    await _seed();
+  }
+
+  /// Flag'e bakmaksızın varsayılan kategori ve ürünleri yeniden ekler.
+  ///
+  /// "Verileri sıfırla" akışında kullanılır: kategoriler ve ürünler
+  /// silindikten sonra bu metot çağrılarak uygulama ilk kurulumdaki
+  /// varsayılan haline döndürülür. [seedIfNeeded]'ın aksine
+  /// [_seededFlagKey] daha önce `true` olsa bile tohumlama yapılır.
+  Future<void> reseed() async {
+    await _seed();
+  }
+
+  Future<void> _seed() async {
+    final settingsBox = Hive.box(HiveBoxConstants.appSettingsBox);
     final now = DateTime.now();
 
     IconData iconFor(String label) {
