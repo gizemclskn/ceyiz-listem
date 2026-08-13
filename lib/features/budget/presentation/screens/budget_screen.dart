@@ -9,14 +9,29 @@ import 'package:ceyiz_listem/core/theme/app_theme.dart';
 import 'package:ceyiz_listem/features/budget/presentation/providers/budget_summary_provider.dart';
 import 'package:ceyiz_listem/features/categories/presentation/providers/category_state_notifier.dart';
 
-final _currencyFormat = NumberFormat.currency(
+final _wholeCurrencyFormat = NumberFormat.currency(
   locale: 'tr_TR',
   symbol: '₺',
   decimalDigits: 0,
 );
 
+final _decimalCurrencyFormat = NumberFormat.currency(
+  locale: 'tr_TR',
+  symbol: '₺',
+  decimalDigits: 2,
+);
+
 /// Kuruş cinsinden bir tutarı "₺12.345" biçiminde formatlar.
-String _formatTL(int kurus) => _currencyFormat.format(kurus / 100);
+///
+/// Küsuratsız tutarlarda ondalık basmaz; küsuratlı tutarlarda
+/// (ör. 32,50 ₺) yuvarlamadan virgüllü gösterir.
+String _formatTL(int kurus) {
+  final value = kurus / 100;
+  final isWhole = value == value.roundToDouble();
+  return (isWhole ? _wholeCurrencyFormat : _decimalCurrencyFormat).format(
+    value,
+  );
+}
 
 class BudgetScreen extends ConsumerWidget {
   const BudgetScreen({super.key});

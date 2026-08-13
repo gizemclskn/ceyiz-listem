@@ -44,9 +44,21 @@ class _AddProductDialogState extends ConsumerState<AddProductDialog> {
     _priceController = TextEditingController(
       text: product == null || product.price == 0
           ? ''
-          : (product.price / 100).toStringAsFixed(0),
+          : _formatPriceForInput(product.price),
     );
     _noteController = TextEditingController(text: product?.note ?? '');
+  }
+
+  /// Kuruş cinsinden fiyatı, düzenleme alanına uygun metne çevirir.
+  ///
+  /// Tam sayı ise ondalık göstermeden, değilse virgüllü olarak
+  /// (yuvarlamadan) döndürür.
+  static String _formatPriceForInput(int priceInKurus) {
+    final value = priceInKurus / 100;
+    if (value == value.roundToDouble()) {
+      return value.toStringAsFixed(0);
+    }
+    return value.toStringAsFixed(2).replaceAll('.', ',');
   }
 
   @override

@@ -33,13 +33,16 @@ class ProductTile extends StatelessWidget {
   /// için) bu durumda `false` geçilmelidir.
   final bool showDragHandle;
 
-  static final _currencyFormat = NumberFormat.currency(
-    locale: 'tr_TR',
-    symbol: '₺',
-    decimalDigits: 0,
-  );
-
-  String get _formattedPrice => _currencyFormat.format(product.price / 100);
+  String get _formattedPrice {
+    final value = product.price / 100;
+    final isWhole = value == value.roundToDouble();
+    final formatter = NumberFormat.currency(
+      locale: 'tr_TR',
+      symbol: '₺',
+      decimalDigits: isWhole ? 0 : 2,
+    );
+    return formatter.format(value);
+  }
 
   @override
   Widget build(BuildContext context) {
