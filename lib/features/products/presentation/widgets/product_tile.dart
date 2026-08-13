@@ -17,6 +17,7 @@ class ProductTile extends StatelessWidget {
     this.onTap,
     this.onToggleStatus,
     this.onDelete,
+    this.showDragHandle = true,
   });
 
   final ProductModel product;
@@ -24,6 +25,13 @@ class ProductTile extends StatelessWidget {
   final VoidCallback? onTap;
   final VoidCallback? onToggleStatus;
   final VoidCallback? onDelete;
+
+  /// Sürükleyerek sıralama kolunun gösterilip gösterilmeyeceği.
+  ///
+  /// Arama/filtre uygulanmışken liste [ReorderableListView] içinde
+  /// olmadığından (sıra index'leri filtrelenmiş listeye göre kaydığı
+  /// için) bu durumda `false` geçilmelidir.
+  final bool showDragHandle;
 
   static final _currencyFormat = NumberFormat.currency(
     locale: 'tr_TR',
@@ -116,18 +124,20 @@ class ProductTile extends StatelessWidget {
                 splashRadius: 18,
               ),
             ],
-            const SizedBox(width: 4),
-            ReorderableDragStartListener(
-              index: index,
-              child: Padding(
-                padding: const EdgeInsets.symmetric(horizontal: 4),
-                child: Icon(
-                  Icons.drag_handle,
-                  size: 20,
-                  color: context.colors.borderStrong,
+            if (showDragHandle) ...[
+              const SizedBox(width: 4),
+              ReorderableDragStartListener(
+                index: index,
+                child: Padding(
+                  padding: const EdgeInsets.symmetric(horizontal: 4),
+                  child: Icon(
+                    Icons.drag_handle,
+                    size: 20,
+                    color: context.colors.borderStrong,
+                  ),
                 ),
               ),
-            ),
+            ],
           ],
         ),
       ),

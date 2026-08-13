@@ -8,12 +8,53 @@ import 'package:ceyiz_listem/features/products/presentation/providers/product_st
 import 'package:ceyiz_listem/features/products/presentation/widgets/add_product_dialog.dart';
 import 'package:ceyiz_listem/features/products/presentation/widgets/product_tile.dart';
 
-class ProductScreen extends ConsumerWidget {
+/// Durum filtresi seçenekleri.
+enum ProductStatusFilter { all, pending, purchased }
+
+extension on ProductStatusFilter {
+  String get label => switch (this) {
+    ProductStatusFilter.all => 'Tümü',
+    ProductStatusFilter.pending => 'Bekliyor',
+    ProductStatusFilter.purchased => 'Alındı',
+  };
+}
+
+class ProductScreen extends ConsumerStatefulWidget {
   const ProductScreen({super.key, required this.categoryId});
 
   final String categoryId;
 
-  void _toggleStatus(WidgetRef ref, ProductModel product) {
+  @override
+  ConsumerState<ProductScreen> createState() => _ProductScreenState();
+}
+
+class _ProductScreenState extends ConsumerState<ProductScreen> {
+  final _searchController = TextEditingController();
+
+  bool _isSearching = false;
+  String _searchQuery = '';
+  ProductStatusFilter _statusFilter = ProductStatusFilter.all;
+
+  bool get _isFiltering =>
+      _searchQuery.isNotEmpty || _statusFilter != ProductStatusFilter.all;
+
+  @override
+  void dispose() {
+    _searchController.dispose();
+    super.dispose();
+  }
+
+  void _toggleSearch() {
+    setState(() {
+      _isSearching = !_isSearching;
+      if (!_isSearching) {
+        _searchController.clear();
+        _searchQuery = '';
+      }
+    });
+  }
+
+  void _toggleStatus(ProductModel product) {
     final updated = ProductModel(
       id: product.id,
       name: product.name,
@@ -28,12 +69,7 @@ class ProductScreen extends ConsumerWidget {
     ref.read(productStateNotifierProvider.notifier).update(updated);
   }
 
-  Future<void> _confirmDelete(
-    BuildContext context,
-    WidgetRef ref,
-    String productId,
-    String productName,
-  ) async {
+  Future<void> _confirmDelete(String productId, String productName) async {
     final confirmed = await showDialog<bool>(
       context: context,
       builder: (dialogContext) {
@@ -62,35 +98,113 @@ class ProductScreen extends ConsumerWidget {
   }
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
+  Widget build(BuildContext context) {
     final categories = ref.watch(categoryStateNotifierProvider);
-    final category = categories.where((c) => c.id == categoryId).firstOrNull;
+    final category = categories
+        .where((c) => c.id == widget.categoryId)
+        .firstOrNull;
     final title = category?.name ?? 'Ürünler';
     final colors = context.colors;
 
     final allProducts = ref.watch(productStateNotifierProvider);
-    final products =
+    final categoryProducts =
         allProducts
-            .where((product) => product.categoryId == categoryId)
+            .where((product) => product.categoryId == widget.categoryId)
             .toList()
           ..sort((a, b) => a.sortOrder.compareTo(b.sortOrder));
 
+    final query = _searchQuery.trim().toLowerCase();
+    final products = categoryProducts.where((product) {
+      final matchesQuery =
+          query.isEmpty || product.name.toLowerCase().contains(query);
+      final matchesStatus = switch (_statusFilter) {
+        ProductStatusFilter.all => true,
+        ProductStatusFilter.pending => !product.isPurchased,
+        ProductStatusFilter.purchased => product.isPurchased,
+      };
+      return matchesQuery && matchesStatus;
+    }).toList();
+
     return Scaffold(
-      appBar: AppBar(title: Text(title)),
+      appBar: AppBar(
+        title: _isSearching
+            ? TextField(
+                controller: _searchController,
+                autofocus: true,
+                decoration: const InputDecoration(
+                  hintText: 'Ürün ara...',
+                  border: InputBorder.none,
+                ),
+                onChanged: (value) => setState(() => _searchQuery = value),
+              )
+            : Text(title),
+        actions: [
+          IconButton(
+            icon: Icon(_isSearching ? Icons.close : Icons.search),
+            onPressed: _toggleSearch,
+          ),
+        ],
+      ),
       body: Padding(
         padding: const EdgeInsets.all(16),
         child: Column(
           children: [
+            Row(
+              children: [
+                for (final filter in ProductStatusFilter.values) ...[
+                  ChoiceChip(
+                    label: Text(filter.label),
+                    selected: _statusFilter == filter,
+                    onSelected: (_) => setState(() => _statusFilter = filter),
+                  ),
+                  const SizedBox(width: 8),
+                ],
+              ],
+            ),
+            const SizedBox(height: 12),
             Expanded(
               child: products.isEmpty
-                  ? const Center(child: Text('Bu koleksiyonda henüz ürün yok.'))
+                  ? Center(
+                      child: Text(
+                        _isFiltering
+                            ? 'Aramanla eşleşen ürün bulunamadı.'
+                            : 'Bu koleksiyonda henüz ürün yok.',
+                      ),
+                    )
+                  : _isFiltering
+                  ? ListView.builder(
+                      itemCount: products.length,
+                      itemBuilder: (context, index) {
+                        final product = products[index];
+                        return ProductTile(
+                          key: ValueKey(product.id),
+                          index: index,
+                          product: product,
+                          showDragHandle: false,
+                          onTap: () {
+                            showModalBottomSheet(
+                              context: context,
+                              isScrollControlled: true,
+                              backgroundColor: Colors.transparent,
+                              builder: (context) => AddProductDialog(
+                                categoryId: widget.categoryId,
+                                product: product,
+                              ),
+                            );
+                          },
+                          onToggleStatus: () => _toggleStatus(product),
+                          onDelete: () =>
+                              _confirmDelete(product.id, product.name),
+                        );
+                      },
+                    )
                   : ReorderableListView.builder(
                       itemCount: products.length,
                       buildDefaultDragHandles: false,
                       onReorderItem: (index, newIndex) {
                         ref
                             .read(productStateNotifierProvider.notifier)
-                            .reorder(categoryId, index, newIndex);
+                            .reorder(widget.categoryId, index, newIndex);
                       },
                       itemBuilder: (context, index) {
                         final product = products[index];
@@ -104,18 +218,14 @@ class ProductScreen extends ConsumerWidget {
                               isScrollControlled: true,
                               backgroundColor: Colors.transparent,
                               builder: (context) => AddProductDialog(
-                                categoryId: categoryId,
+                                categoryId: widget.categoryId,
                                 product: product,
                               ),
                             );
                           },
-                          onToggleStatus: () => _toggleStatus(ref, product),
-                          onDelete: () => _confirmDelete(
-                            context,
-                            ref,
-                            product.id,
-                            product.name,
-                          ),
+                          onToggleStatus: () => _toggleStatus(product),
+                          onDelete: () =>
+                              _confirmDelete(product.id, product.name),
                         );
                       },
                     ),
@@ -132,7 +242,7 @@ class ProductScreen extends ConsumerWidget {
                   isScrollControlled: true,
                   backgroundColor: Colors.transparent,
                   builder: (context) =>
-                      AddProductDialog(categoryId: categoryId),
+                      AddProductDialog(categoryId: widget.categoryId),
                 );
               },
               style: OutlinedButton.styleFrom(
