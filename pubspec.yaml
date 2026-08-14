@@ -28,6 +28,7 @@ dev_dependencies:
   hive_generator: ^2.0.1
 
   flutter_launcher_icons: ^0.14.1
+  flutter_native_splash: ^2.4.4
 
 flutter:
   uses-material-design: true
@@ -42,3 +43,10 @@ flutter_launcher_icons:
   image_path: "assets/icon/icon.png"
   adaptive_icon_background: "#FDE9F0"
   adaptive_icon_foreground: "assets/icon/icon_foreground.png"
+
+flutter_native_splash:
+  color: "#FDE9F0"
+  image: assets/icon/icon_foreground.png
+  android_12:
+    color: "#FDE9F0"
+    image: assets/icon/icon_foreground.png
