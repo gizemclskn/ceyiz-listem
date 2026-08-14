@@ -97,17 +97,21 @@ class BudgetScreen extends ConsumerWidget {
                       ),
                     ),
                     const SizedBox(height: 14),
-                    SingleChildScrollView(
-                      scrollDirection: Axis.horizontal,
-                      child: Row(
-                        children: [
-                          for (final item in summary.breakdown)
-                            Padding(
-                              padding: const EdgeInsets.only(right: 16),
-                              child: _CategoryDonut(item: item),
-                            ),
-                        ],
-                      ),
+                    Wrap(
+                      spacing: 16,
+                      runSpacing: 20,
+                      alignment: WrapAlignment.start,
+                      children: [
+                        for (final item in summary.breakdown)
+                          SizedBox(
+                            width:
+                                (MediaQuery.of(context).size.width -
+                                    16 * 2 -
+                                    16 * 2) /
+                                3,
+                            child: _CategoryDonut(item: item),
+                          ),
+                      ],
                     ),
                   ] else ...[
                     const SizedBox(height: 20),
@@ -317,6 +321,9 @@ class _CategoryDonut extends StatelessWidget {
         const SizedBox(height: 8),
         Text(
           item.categoryName,
+          textAlign: TextAlign.center,
+          maxLines: 1,
+          overflow: TextOverflow.ellipsis,
           style: Theme.of(
             context,
           ).textTheme.bodySmall?.copyWith(color: colors.inkSoft),
@@ -324,6 +331,9 @@ class _CategoryDonut extends StatelessWidget {
         const SizedBox(height: 2),
         Text(
           '${_formatTL(item.spent)}/${_formatTL(item.budgetTarget)}',
+          textAlign: TextAlign.center,
+          maxLines: 1,
+          overflow: TextOverflow.ellipsis,
           style: Theme.of(
             context,
           ).textTheme.bodySmall?.copyWith(color: colors.label, fontSize: 11),
