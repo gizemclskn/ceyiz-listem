@@ -51,23 +51,37 @@ class CategoryStateNotifier extends StateNotifier<List<CategoryModel>> {
     load();
   }
 
-  /// Kategorileri [orderedIds] sırasına göre yeniden sıralar ve her
-  /// birinin [CategoryModel.sortOrder] alanını kalıcı olarak günceller.
+  /// Kategorileri [orderedIds] sırasına göre yeniden sıralar.
   ///
-  /// Yalnızca sırası gerçekten değişen kategoriler için repository'ye
-  /// yazma yapılır; gereksiz Hive işlemlerinden kaçınmak içindir.
-  /// Sürükle-bırak ile yeniden sıralama sonrası BudgetScreen tarafından
-  /// çağrılır (bkz. `_handleCategoryReorder`).
+  /// Ürün sıralamasındaki akışla tutarlı olması için "optimistic": state,
+  /// Hive yazımı beklenmeden anında yeni sırayı yansıtacak şekilde
+  /// güncellenir; böylece sürükle-bırak sırasında listenin "yeniden
+  /// yüklenmiş" gibi görünüp akışı bozması engellenir. Kalıcı kayıt
+  /// (yalnızca sırası gerçekten değişen kategoriler için) arka planda
+  /// devam eder; bu adımın sonunda tekrar [load] çağrılmaz, çünkü state
+  /// zaten doğru sırayı gösteriyordur.
   Future<void> reorder(List<String> orderedIds) async {
     final byId = {for (final category in state) category.id: category};
 
+    final reordered = <CategoryModel>[];
     for (var index = 0; index < orderedIds.length; index++) {
       final category = byId[orderedIds[index]];
-      if (category == null || category.sortOrder == index) continue;
-      await _repository.update(category.copyWith(sortOrder: index));
+      if (category == null) continue;
+      reordered.add(
+        category.sortOrder == index
+            ? category
+            : category.copyWith(sortOrder: index),
+      );
     }
 
-    load();
+    state = reordered;
+
+    for (final category in reordered) {
+      final original = byId[category.id]!;
+      if (original.sortOrder != category.sortOrder) {
+        await _repository.update(category);
+      }
+    }
   }
 
   /// Tüm kategorilerin bütçe hedefleri toplamı, kullanıcının girdiği

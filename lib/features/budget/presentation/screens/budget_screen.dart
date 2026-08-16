@@ -188,29 +188,15 @@ class BudgetScreen extends ConsumerWidget {
                       ),
                     ),
                     const SizedBox(height: 14),
-                    Wrap(
-                      spacing: 16,
-                      runSpacing: 20,
-                      alignment: WrapAlignment.start,
-                      children: [
-                        for (final item in summary.breakdown)
-                          SizedBox(
-                            width:
-                                (MediaQuery.of(context).size.width -
-                                    16 * 2 -
-                                    16 * 2) /
-                                3,
-                            child: _ReorderableCategoryTile(
-                              item: item,
-                              onReorder: (draggedId) => _handleCategoryReorder(
-                                ref,
-                                summary.breakdown,
-                                draggedId,
-                                item.categoryId,
-                              ),
-                            ),
+                    _ReorderableCategoryGrid(
+                      items: summary.breakdown,
+                      onReorder: (draggedId, targetId) =>
+                          _handleCategoryReorder(
+                            ref,
+                            summary.breakdown,
+                            draggedId,
+                            targetId,
                           ),
-                      ],
                     ),
                     if (!summary.breakdown.any(
                       (item) => item.budgetTarget != null,
@@ -647,6 +633,80 @@ class _InfoTipCard extends StatelessWidget {
 /// Basılı tutup sürükleme (uzun basma, yanlışlıkla listeyi kaydırırken
 /// tetiklenmemesi için) başka bir kategorinin üzerine bırakılınca
 /// [onReorder] çağrılır.
+/// Koleksiyon kartlarını, sıralama değiştiğinde her kartın yeni konumuna
+/// yumuşak bir geçişle (kayarak) taşındığı bir ızgarada gösterir.
+///
+/// [Wrap] kullanmak, sıralama değiştiğinde tüm ızgaranın anında "zıplayıp"
+/// yeniden çizilmesine yol açıyordu (bkz. sürükle-bırak sonrası tüm
+/// listenin bir anda güncellenmiş gibi görünmesi). Bunun yerine her kart
+/// [AnimatedPositioned] ile mutlak konumlandırılır; kategori id'sine göre
+/// [ValueKey] taşıdığı için Flutter aynı widget'ı yeni konumuna doğru
+/// animasyonla kaydırır, içerik asla "değişmiş" gibi görünmez.
+class _ReorderableCategoryGrid extends StatelessWidget {
+  const _ReorderableCategoryGrid({
+    required this.items,
+    required this.onReorder,
+  });
+
+  final List<CategoryBudgetBreakdown> items;
+  final void Function(String draggedId, String targetId) onReorder;
+
+  static const int _columns = 3;
+  static const double _spacing = 16;
+  static const double _runSpacing = 20;
+  // _CategoryProgressTile'ın en uzun hali (ilerleme çubuğu dahil) baz
+  // alınarak hesaplanmış sabit hücre yüksekliği.
+  static const double _cellHeight = 128;
+
+  @override
+  Widget build(BuildContext context) {
+    return LayoutBuilder(
+      builder: (context, constraints) {
+        final cellWidth =
+            (constraints.maxWidth - _spacing * (_columns - 1)) / _columns;
+        final rowCount = (items.length / _columns).ceil();
+        final totalHeight = rowCount == 0
+            ? 0.0
+            : rowCount * _cellHeight + (rowCount - 1) * _runSpacing;
+
+        return SizedBox(
+          width: constraints.maxWidth,
+          height: totalHeight,
+          child: Stack(
+            children: [
+              for (var index = 0; index < items.length; index++)
+                _positionedTile(items[index], index, cellWidth),
+            ],
+          ),
+        );
+      },
+    );
+  }
+
+  Widget _positionedTile(
+    CategoryBudgetBreakdown item,
+    int index,
+    double cellWidth,
+  ) {
+    final row = index ~/ _columns;
+    final col = index % _columns;
+
+    return AnimatedPositioned(
+      key: ValueKey(item.categoryId),
+      duration: const Duration(milliseconds: 260),
+      curve: Curves.easeOutCubic,
+      left: col * (cellWidth + _spacing),
+      top: row * (_cellHeight + _runSpacing),
+      width: cellWidth,
+      height: _cellHeight,
+      child: _ReorderableCategoryTile(
+        item: item,
+        onReorder: (draggedId) => onReorder(draggedId, item.categoryId),
+      ),
+    );
+  }
+}
+
 class _ReorderableCategoryTile extends StatelessWidget {
   const _ReorderableCategoryTile({required this.item, required this.onReorder});
 

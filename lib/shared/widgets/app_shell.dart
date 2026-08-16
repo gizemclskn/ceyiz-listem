@@ -15,10 +15,42 @@ class AppShell extends StatelessWidget {
 
   final StatefulNavigationShell navigationShell;
 
+  /// Bir kaydırmanın sekme değiştirmesi için gereken minimum hız
+  /// (mantıksal piksel / saniye). Düşük tutulursa dikey kaydırmalarla
+  /// karışabilir, bu yüzden yalnızca belirgin, hızlı kaydırmalarda tetiklenir.
+  static const double _swipeVelocityThreshold = 200.0;
+
+  void _handleHorizontalDragEnd(DragEndDetails details) {
+    final velocity = details.primaryVelocity ?? 0;
+    if (velocity.abs() < _swipeVelocityThreshold) return;
+
+    final branchCount = navigationShell.route.branches.length;
+    final currentIndex = navigationShell.currentIndex;
+
+    int? targetIndex;
+    if (velocity < 0 && currentIndex < branchCount - 1) {
+      // Sola kaydırma -> bir sonraki sekme
+      targetIndex = currentIndex + 1;
+    } else if (velocity > 0 && currentIndex > 0) {
+      // Sağa kaydırma -> bir önceki sekme
+      targetIndex = currentIndex - 1;
+    }
+
+    if (targetIndex != null) {
+      navigationShell.goBranch(targetIndex);
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      body: navigationShell,
+      body: GestureDetector(
+        // translucent: içerik (liste, kart vb.) kendi jestlerini
+        // (tap, scroll) kaybetmeden bu dinleyici de çalışır.
+        behavior: HitTestBehavior.translucent,
+        onHorizontalDragEnd: _handleHorizontalDragEnd,
+        child: navigationShell,
+      ),
       bottomNavigationBar: AppBottomNav(navigationShell: navigationShell),
     );
   }
