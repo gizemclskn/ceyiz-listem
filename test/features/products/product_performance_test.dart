@@ -44,7 +44,7 @@ void main() {
       await tearDownTestHive();
     });
 
-    ProductModel _product({
+    ProductModel buildProduct({
       required int index,
       String catId = categoryId,
       int sortOrder = 0,
@@ -65,11 +65,11 @@ void main() {
     test('getByCategoryId: 500 karışık üründen 50 tanesini filtreleyip '
         'sıralama hızlı olmalı', () async {
       for (var i = 0; i < 50; i++) {
-        await repository.add(_product(index: i, sortOrder: 49 - i));
+        await repository.add(buildProduct(index: i, sortOrder: 49 - i));
       }
       for (var i = 0; i < 450; i++) {
         await repository.add(
-          _product(index: 1000 + i, catId: 'other-category'),
+          buildProduct(index: 1000 + i, catId: 'other-category'),
         );
       }
 
@@ -100,7 +100,7 @@ void main() {
 
       final stopwatch = Stopwatch()..start();
       for (var i = 0; i < 50; i++) {
-        await notifier.add(_product(index: i, sortOrder: i));
+        await notifier.add(buildProduct(index: i, sortOrder: i));
       }
       stopwatch.stop();
 
@@ -123,7 +123,7 @@ void main() {
     test('deleteByCategoryId: 50 ürünlük bir kategoriyi toplu silme '
         '(sequential await) süresi', () async {
       for (var i = 0; i < 50; i++) {
-        await repository.add(_product(index: i));
+        await repository.add(buildProduct(index: i));
       }
       expect(repository.getByCategoryId(categoryId).length, 50);
 
@@ -149,7 +149,7 @@ void main() {
         '(worst-case: tüm sortOrder değerleri değişir)', () async {
       final notifier = ProductStateNotifier(repository);
       for (var i = 0; i < 50; i++) {
-        await notifier.add(_product(index: i, sortOrder: i));
+        await notifier.add(buildProduct(index: i, sortOrder: i));
       }
       expect(notifier.state.length, 50);
 
