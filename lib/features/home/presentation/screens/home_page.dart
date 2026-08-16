@@ -2,6 +2,7 @@ import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 import 'package:intl/intl.dart';
 
 import 'package:ceyiz_listem/core/theme/app_colors.dart';
@@ -107,8 +108,11 @@ class HomePage extends ConsumerWidget {
                   childAspectRatio: 0.98,
                 ),
                 itemBuilder: (context, index) {
+                  final item = summary.collectionProgress[index];
                   return _CollectionCard(
-                    item: summary.collectionProgress[index],
+                    item: item,
+                    onTap: () =>
+                        context.go('/categories/${item.categoryId}/products'),
                   );
                 },
               ),
@@ -215,66 +219,74 @@ class _StatCard extends StatelessWidget {
 }
 
 class _CollectionCard extends StatelessWidget {
-  const _CollectionCard({required this.item});
+  const _CollectionCard({required this.item, required this.onTap});
 
   final CollectionProgress item;
+  final VoidCallback onTap;
 
   @override
   Widget build(BuildContext context) {
     final colors = context.colors;
     final categoryColor = Color(item.colorValue);
 
-    return Container(
-      padding: const EdgeInsets.symmetric(vertical: 18, horizontal: 10),
-      decoration: BoxDecoration(
-        color: colors.card,
+    return Material(
+      color: colors.card,
+      borderRadius: AppTheme.signatureRadius,
+      child: InkWell(
+        onTap: onTap,
         borderRadius: AppTheme.signatureRadius,
-        border: Border.all(color: colors.border, width: 0.5),
-      ),
-      child: Column(
-        mainAxisAlignment: MainAxisAlignment.center,
-        children: [
-          SizedBox(
-            width: 64,
-            height: 64,
-            child: Stack(
-              alignment: Alignment.center,
-              children: [
-                CustomPaint(
-                  size: const Size(64, 64),
-                  painter: _EmbroideryBadgePainter(
-                    progress: item.progress,
-                    color: categoryColor,
-                    trackColor: colors.border,
-                  ),
+        child: Container(
+          padding: const EdgeInsets.symmetric(vertical: 18, horizontal: 10),
+          decoration: BoxDecoration(
+            borderRadius: AppTheme.signatureRadius,
+            border: Border.all(color: colors.border, width: 0.5),
+          ),
+          child: Column(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              SizedBox(
+                width: 64,
+                height: 64,
+                child: Stack(
+                  alignment: Alignment.center,
+                  children: [
+                    CustomPaint(
+                      size: const Size(64, 64),
+                      painter: _EmbroideryBadgePainter(
+                        progress: item.progress,
+                        color: categoryColor,
+                        trackColor: colors.border,
+                      ),
+                    ),
+                    Icon(
+                      // TODO(Task 24): iconCodePoint yerine isim/key tabanlı
+                      // bir ikon eşlemesine geçilecek.
+                      // ignore: non_const_argument_for_const_parameter
+                      IconData(item.iconCodePoint, fontFamily: 'MaterialIcons'),
+                      size: 20,
+                      color: categoryColor,
+                    ),
+                  ],
                 ),
-                Icon(
-                  // TODO(Task 24): iconCodePoint yerine isim/key tabanlı
-                  // bir ikon eşlemesine geçilecek.
-                  // ignore: non_const_argument_for_const_parameter
-                  IconData(item.iconCodePoint, fontFamily: 'MaterialIcons'),
-                  size: 20,
-                  color: categoryColor,
-                ),
-              ],
-            ),
+              ),
+              const SizedBox(height: 12),
+              Text(
+                item.categoryName,
+                textAlign: TextAlign.center,
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+                style: Theme.of(context).textTheme.bodyMedium,
+              ),
+              const SizedBox(height: 4),
+              Text(
+                '${item.purchasedCount}/${item.totalCount}',
+                style: Theme.of(
+                  context,
+                ).textTheme.bodySmall?.copyWith(color: colors.label),
+              ),
+            ],
           ),
-          const SizedBox(height: 12),
-          Text(
-            item.categoryName,
-            textAlign: TextAlign.center,
-            maxLines: 1,
-            overflow: TextOverflow.ellipsis,
-            style: Theme.of(context).textTheme.bodyMedium,
-          ),
-          const SizedBox(height: 4),
-          Text(
-            '${item.purchasedCount}/${item.totalCount}',
-            style: Theme.of(
-              context,
-            ).textTheme.bodySmall?.copyWith(color: colors.label),
-          ),
-        ],
+        ),
       ),
     );
   }
@@ -321,43 +333,30 @@ class _EmbroideryBadgePainter extends CustomPainter {
   void paint(Canvas canvas, Size size) {
     final rect = (Offset.zero & size).deflate(3);
 
-    // Soluk arka çiçek/nakış çemberi.
     _drawFloralRing(
       canvas: canvas,
       rect: rect,
-      color: trackColor,
-      progress: 1.0,
-      flowerLength: _petalLength,
+      progress: progress.clamp(0.0, 1.0),
     );
-
-    final clampedProgress = progress.clamp(0.0, 1.0);
-
-    // İlerleme kısmı.
-    if (clampedProgress > 0) {
-      _drawFloralRing(
-        canvas: canvas,
-        rect: rect,
-        color: color,
-        progress: clampedProgress,
-        flowerLength: _petalLength + 0.7,
-      );
-    }
   }
 
   /// Çember boyunca küçük yaprak/çiçek motifleri oluşturur.
+  ///
+  /// Her motif TEK SEFER çizilir: ilerlemeye göre önce geçilenler
+  /// [color] ile, kalanlar [trackColor] ile boyanır. Böylece pembe
+  /// (track) ve renkli (progress) yapraklar aynı konuma üst üste
+  /// çizilmez — her açı için tek bir yaprak vardır.
   void _drawFloralRing({
     required Canvas canvas,
     required Rect rect,
-    required Color color,
     required double progress,
-    required double flowerLength,
   }) {
     final center = rect.center;
     final radius = rect.shortestSide / 2;
 
     final circumference = 2 * math.pi * radius;
 
-    final motifSpacing = flowerLength + _petalGap;
+    final motifSpacing = _petalLength + _petalGap;
 
     final motifCount = math.max(12, (circumference / motifSpacing).round());
 
@@ -365,7 +364,7 @@ class _EmbroideryBadgePainter extends CustomPainter {
 
     final visibleMotifs = (motifCount * progress).ceil();
 
-    for (int i = 0; i < visibleMotifs; i++) {
+    for (int i = 0; i < motifCount; i++) {
       final angle = -math.pi / 2 + angleStep * i;
 
       // Çok küçük organik yarıçap değişimi.
@@ -378,12 +377,15 @@ class _EmbroideryBadgePainter extends CustomPainter {
         center.dy + math.sin(angle) * motifRadius,
       );
 
+      final isFilled = i < visibleMotifs;
+
       _drawFloralStroke(
         canvas: canvas,
         center: motifCenter,
         angle: angle,
-        length: flowerLength,
-        color: color,
+        // İlerlenen yapraklar hafifçe daha belirgin (uzun) çizilir.
+        length: isFilled ? _petalLength + 0.7 : _petalLength,
+        color: isFilled ? color : trackColor,
       );
     }
   }
