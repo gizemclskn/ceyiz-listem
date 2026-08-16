@@ -1,5 +1,6 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import 'package:ceyiz_listem/features/budget/presentation/providers/total_budget_provider.dart';
 import 'package:ceyiz_listem/features/categories/data/models/category_model.dart';
 import 'package:ceyiz_listem/features/categories/presentation/providers/category_state_notifier.dart';
 import 'package:ceyiz_listem/features/products/data/models/product_model.dart';
@@ -16,7 +17,6 @@ class CategoryBudgetBreakdown {
     required this.colorValue,
     required this.budgetTarget,
     required this.spent,
-    required this.estimated,
   });
 
   final String categoryId;
@@ -31,9 +31,6 @@ class CategoryBudgetBreakdown {
   /// Kuruş cinsinden, yalnızca alınmış ürünlerin toplamı.
   final int spent;
 
-  /// Kuruş cinsinden, alınmış + alınmamış tüm ürünlerin toplamı.
-  final int estimated;
-
   /// Hedefe göre harcama oranı (0.0 - 1.0+ arası, aşım durumunda 1'i geçebilir).
   double get progress => budgetTarget == 0 ? 0 : spent / budgetTarget;
 
@@ -46,44 +43,49 @@ class BudgetSummary {
   const BudgetSummary({
     required this.totalTarget,
     required this.totalSpent,
-    required this.totalEstimated,
     required this.breakdown,
   });
 
-  /// Kuruş cinsinden, yalnızca hedefi girilmiş kategorilerin toplamı.
-  /// Hiçbir kategoride hedef girilmemişse null.
+  /// Kuruş cinsinden, kullanıcının [totalBudgetProvider] üzerinden elle
+  /// girdiği toplam bütçe. Kullanıcı hiç girmemişse null.
   final int? totalTarget;
 
   /// Kuruş cinsinden, tüm kategorilerdeki alınmış ürünlerin toplamı.
   final int totalSpent;
 
-  /// Kuruş cinsinden, tüm kategorilerdeki alınmış + alınmamış ürünlerin
-  /// toplamı (koleksiyon tamamlanırsa ulaşılacak tahmini toplam).
-  final int totalEstimated;
-
   /// Yalnızca budgetTarget girilmiş kategorilerin kırılımı.
   final List<CategoryBudgetBreakdown> breakdown;
+
+  /// Kuruş cinsinden, toplam bütçeden harcananın düşülmesiyle kalan tutar.
+  /// Negatifse bütçe aşılmış demektir. Toplam bütçe girilmemişse null.
+  int? get remaining => totalTarget == null ? null : totalTarget! - totalSpent;
 
   static const empty = BudgetSummary(
     totalTarget: null,
     totalSpent: 0,
-    totalEstimated: 0,
     breakdown: [],
   );
 }
 
-/// [CategoryModel] ve [ProductModel] state'lerinden türetilen, Hive'a
+/// [CategoryModel], [ProductModel] ve kullanıcının elle girdiği toplam
+/// bütçe state'inden ([totalBudgetProvider]) türetilen, Hive'a
 /// yazılmayan salt hesaplama provider'ı.
 ///
-/// Task 10 kararı: hiçbir kategoride budgetTarget girilmemişse
-/// [BudgetSummary.totalTarget] null döner; breakdown listesine yalnızca
-/// hedefi girilmiş kategoriler girer. totalSpent/totalEstimated ise her
-/// zaman TÜM kategorileri kapsar.
+/// Not: totalTarget artık kategori hedeflerinin toplamından hesaplanmıyor;
+/// doğrudan kullanıcının girdiği toplam bütçeden geliyor. "Tahmini"
+/// (alınmamış ürünler dahil toplam) hesaplaması tamamen kaldırıldı.
 final budgetSummaryProvider = Provider<BudgetSummary>((ref) {
   final categories = ref.watch(categoryStateNotifierProvider);
   final products = ref.watch(productStateNotifierProvider);
+  final totalTarget = ref.watch(totalBudgetProvider);
 
-  if (categories.isEmpty) return BudgetSummary.empty;
+  if (categories.isEmpty) {
+    return BudgetSummary(
+      totalTarget: totalTarget,
+      totalSpent: 0,
+      breakdown: const [],
+    );
+  }
 
   // Ürünleri kategoriId'ye göre gruplayarak O(n) erişim sağlıyoruz;
   // her kategori için ayrı ayrı filtrelemek O(n*m) olurdu.
@@ -93,28 +95,22 @@ final budgetSummaryProvider = Provider<BudgetSummary>((ref) {
   }
 
   int totalSpent = 0;
-  int totalEstimated = 0;
-  int? totalTarget;
   final breakdown = <CategoryBudgetBreakdown>[];
 
   for (final category in categories) {
     final categoryProducts = productsByCategory[category.id] ?? const [];
 
     int categorySpent = 0;
-    int categoryEstimated = 0;
     for (final product in categoryProducts) {
-      categoryEstimated += product.price;
       if (product.isPurchased) {
         categorySpent += product.price;
       }
     }
 
     totalSpent += categorySpent;
-    totalEstimated += categoryEstimated;
 
     final budgetTarget = category.budgetTarget;
     if (budgetTarget != null) {
-      totalTarget = (totalTarget ?? 0) + budgetTarget;
       breakdown.add(
         CategoryBudgetBreakdown(
           categoryId: category.id,
@@ -123,7 +119,6 @@ final budgetSummaryProvider = Provider<BudgetSummary>((ref) {
           colorValue: category.colorValue,
           budgetTarget: budgetTarget,
           spent: categorySpent,
-          estimated: categoryEstimated,
         ),
       );
     }
@@ -132,7 +127,6 @@ final budgetSummaryProvider = Provider<BudgetSummary>((ref) {
   return BudgetSummary(
     totalTarget: totalTarget,
     totalSpent: totalSpent,
-    totalEstimated: totalEstimated,
     breakdown: breakdown,
   );
 });
