@@ -51,6 +51,25 @@ class CategoryStateNotifier extends StateNotifier<List<CategoryModel>> {
     load();
   }
 
+  /// Kategorileri [orderedIds] sırasına göre yeniden sıralar ve her
+  /// birinin [CategoryModel.sortOrder] alanını kalıcı olarak günceller.
+  ///
+  /// Yalnızca sırası gerçekten değişen kategoriler için repository'ye
+  /// yazma yapılır; gereksiz Hive işlemlerinden kaçınmak içindir.
+  /// Sürükle-bırak ile yeniden sıralama sonrası BudgetScreen tarafından
+  /// çağrılır (bkz. `_handleCategoryReorder`).
+  Future<void> reorder(List<String> orderedIds) async {
+    final byId = {for (final category in state) category.id: category};
+
+    for (var index = 0; index < orderedIds.length; index++) {
+      final category = byId[orderedIds[index]];
+      if (category == null || category.sortOrder == index) continue;
+      await _repository.update(category.copyWith(sortOrder: index));
+    }
+
+    load();
+  }
+
   /// Tüm kategorilerin bütçe hedefleri toplamı, kullanıcının girdiği
   /// toplam bütçeyi aşıyorsa toplam bütçeyi bu değere yükseltir ve
   /// UI'ın kullanıcıya bildirim gösterebilmesi için bir olay tetikler.

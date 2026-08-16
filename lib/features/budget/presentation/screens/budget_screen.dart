@@ -44,6 +44,31 @@ void _openTotalBudgetEditSheet(BuildContext context, int? currentValue) {
   );
 }
 
+/// [draggedId]'ye sahip kategoriyi, [targetId]'ye sahip kategorinin
+/// bulunduğu konuma taşır ve yeni sırayı [CategoryStateNotifier.reorder]
+/// ile kalıcı hale getirir.
+///
+/// [breakdown], sürükleme başlamadan önceki güncel sırayı yansıtır; id'ler
+/// bu listeden çıkarılıp yeniden eklenerek yeni sıra hesaplanır.
+void _handleCategoryReorder(
+  WidgetRef ref,
+  List<CategoryBudgetBreakdown> breakdown,
+  String draggedId,
+  String targetId,
+) {
+  if (draggedId == targetId) return;
+
+  final orderedIds = breakdown.map((item) => item.categoryId).toList();
+  final draggedIndex = orderedIds.indexOf(draggedId);
+  final targetIndex = orderedIds.indexOf(targetId);
+  if (draggedIndex == -1 || targetIndex == -1) return;
+
+  orderedIds.removeAt(draggedIndex);
+  orderedIds.insert(targetIndex, draggedId);
+
+  ref.read(categoryStateNotifierProvider.notifier).reorder(orderedIds);
+}
+
 class BudgetScreen extends ConsumerWidget {
   const BudgetScreen({super.key});
 
@@ -175,17 +200,28 @@ class BudgetScreen extends ConsumerWidget {
                                     16 * 2 -
                                     16 * 2) /
                                 3,
-                            child: _CategoryDonut(item: item),
+                            child: _ReorderableCategoryTile(
+                              item: item,
+                              onReorder: (draggedId) => _handleCategoryReorder(
+                                ref,
+                                summary.breakdown,
+                                draggedId,
+                                item.categoryId,
+                              ),
+                            ),
                           ),
                       ],
                     ),
-                  ] else ...[
-                    const SizedBox(height: 14),
-                    const _InfoTipCard(
-                      text:
-                          'Kategori bazında özet için kategorilere bütçe '
-                          'hedefi ekleyebilirsin.',
-                    ),
+                    if (!summary.breakdown.any(
+                      (item) => item.budgetTarget != null,
+                    )) ...[
+                      const SizedBox(height: 14),
+                      const _InfoTipCard(
+                        text:
+                            'Kategori bazında ilerleme çubuğu için '
+                            'kategorilere bütçe hedefi ekleyebilirsin.',
+                      ),
+                    ],
                   ],
                 ],
               ),
@@ -605,8 +641,53 @@ class _InfoTipCard extends StatelessWidget {
   }
 }
 
-class _CategoryDonut extends StatelessWidget {
-  const _CategoryDonut({required this.item});
+/// [_CategoryProgressTile]'ı sürükle-bırak ile yeniden sıralamayı
+/// destekleyecek şekilde sarar.
+///
+/// Basılı tutup sürükleme (uzun basma, yanlışlıkla listeyi kaydırırken
+/// tetiklenmemesi için) başka bir kategorinin üzerine bırakılınca
+/// [onReorder] çağrılır.
+class _ReorderableCategoryTile extends StatelessWidget {
+  const _ReorderableCategoryTile({required this.item, required this.onReorder});
+
+  final CategoryBudgetBreakdown item;
+  final ValueChanged<String> onReorder;
+
+  @override
+  Widget build(BuildContext context) {
+    final tile = _CategoryProgressTile(item: item);
+
+    return DragTarget<String>(
+      onWillAcceptWithDetails: (details) => details.data != item.categoryId,
+      onAcceptWithDetails: (details) => onReorder(details.data),
+      builder: (context, candidateData, rejectedData) {
+        final isDropTarget = candidateData.isNotEmpty;
+
+        return AnimatedScale(
+          scale: isDropTarget ? 1.06 : 1.0,
+          duration: const Duration(milliseconds: 120),
+          curve: Curves.easeOut,
+          child: LongPressDraggable<String>(
+            data: item.categoryId,
+            hapticFeedbackOnStart: true,
+            feedback: Material(
+              color: Colors.transparent,
+              child: SizedBox(
+                width: 96,
+                child: Opacity(opacity: 0.85, child: tile),
+              ),
+            ),
+            childWhenDragging: Opacity(opacity: 0.3, child: tile),
+            child: tile,
+          ),
+        );
+      },
+    );
+  }
+}
+
+class _CategoryProgressTile extends StatelessWidget {
+  const _CategoryProgressTile({required this.item});
 
   final CategoryBudgetBreakdown item;
 
@@ -614,35 +695,27 @@ class _CategoryDonut extends StatelessWidget {
   Widget build(BuildContext context) {
     final colors = context.colors;
     final categoryColor = Color(item.colorValue);
+    final budgetTarget = item.budgetTarget;
+    final progress = item.progress;
+    final progressColor = item.isOverBudget ? colors.dangerText : categoryColor;
 
     return Column(
       children: [
-        _DonutRing(
-          size: 64,
-          strokeWidth: 8,
-          progress: item.progress,
-          overBudget: item.isOverBudget,
-          center: Text(
-            '%${(item.progress * 100).round()}',
-            style: Theme.of(context).textTheme.titleSmall,
+        Container(
+          width: 40,
+          height: 40,
+          decoration: BoxDecoration(
+            shape: BoxShape.circle,
+            color: categoryColor.withValues(alpha: 0.14),
           ),
-          badge: Container(
-            width: 22,
-            height: 22,
-            decoration: BoxDecoration(
-              shape: BoxShape.circle,
-              color: colors.iconBg,
-              border: Border.all(color: colors.cream, width: 2),
-            ),
-            child: Icon(
-              // TODO(Task 24): iconCodePoint yerine isim/key tabanlı bir
-              // ikon eşlemesine geçilecek; dinamik codePoint icon
-              // tree-shaking ile uyumlu değil (bkz. category_tile.dart).
-              // ignore: non_const_argument_for_const_parameter
-              IconData(item.iconCodePoint, fontFamily: 'MaterialIcons'),
-              size: 11,
-              color: categoryColor,
-            ),
+          child: Icon(
+            // TODO(Task 24): iconCodePoint yerine isim/key tabanlı bir
+            // ikon eşlemesine geçilecek; dinamik codePoint icon
+            // tree-shaking ile uyumlu değil (bkz. category_tile.dart).
+            // ignore: non_const_argument_for_const_parameter
+            IconData(item.iconCodePoint, fontFamily: 'MaterialIcons'),
+            size: 18,
+            color: categoryColor,
           ),
         ),
         const SizedBox(height: 8),
@@ -651,13 +724,16 @@ class _CategoryDonut extends StatelessWidget {
           textAlign: TextAlign.center,
           maxLines: 1,
           overflow: TextOverflow.ellipsis,
-          style: Theme.of(
-            context,
-          ).textTheme.bodySmall?.copyWith(color: colors.inkSoft),
+          style: Theme.of(context).textTheme.bodySmall?.copyWith(
+            color: colors.inkSoft,
+            fontWeight: FontWeight.w500,
+          ),
         ),
         const SizedBox(height: 2),
         Text(
-          '${_formatTL(item.spent)}/${_formatTL(item.budgetTarget)}',
+          budgetTarget != null
+              ? '${_formatTL(item.spent)}/${_formatTL(budgetTarget)}'
+              : '${_formatTL(item.spent)} harcandı',
           textAlign: TextAlign.center,
           maxLines: 1,
           overflow: TextOverflow.ellipsis,
@@ -665,13 +741,64 @@ class _CategoryDonut extends StatelessWidget {
             context,
           ).textTheme.bodySmall?.copyWith(color: colors.label, fontSize: 11),
         ),
+        if (progress != null) ...[
+          const SizedBox(height: 6),
+          _DotProgressBar(progress: progress, color: progressColor),
+          const SizedBox(height: 4),
+          Text(
+            '%${(progress * 100).round()}',
+            style: Theme.of(context).textTheme.labelSmall?.copyWith(
+              color: progressColor,
+              fontWeight: FontWeight.w600,
+            ),
+          ),
+        ],
       ],
     );
   }
 }
 
-/// Ortasında ve/veya köşesinde içerik gösterilebilen dairesel ilerleme
-/// halkası. Gradient dolgu için [_DonutPainter] kullanır.
+/// [progress] oranına göre bir kısmı dolu, bir kısmı boş noktalardan
+/// oluşan yatay ilerleme göstergesi. Dairesel grafik yerine kompakt
+/// kategori kartlarında kullanılır.
+class _DotProgressBar extends StatelessWidget {
+  const _DotProgressBar({required this.progress, required this.color});
+
+  final double progress;
+  final Color color;
+
+  static const int _dotCount = 10;
+  static const double _dotSize = 5;
+  static const double _dotSpacing = 3;
+
+  @override
+  Widget build(BuildContext context) {
+    final colors = context.colors;
+    final rawFilled = (progress.clamp(0.0, 1.0) * _dotCount).round();
+    final filledCount = progress > 0 ? math.max(rawFilled, 1) : 0;
+
+    return Row(
+      mainAxisSize: MainAxisSize.min,
+      mainAxisAlignment: MainAxisAlignment.center,
+      children: [
+        for (var i = 0; i < _dotCount; i++) ...[
+          if (i != 0) const SizedBox(width: _dotSpacing),
+          Container(
+            width: _dotSize,
+            height: _dotSize,
+            decoration: BoxDecoration(
+              shape: BoxShape.circle,
+              color: i < filledCount ? color : colors.border,
+            ),
+          ),
+        ],
+      ],
+    );
+  }
+}
+
+/// Ortasında içerik gösterilebilen dairesel ilerleme halkası. Gradient
+/// dolgu için [_DonutPainter] kullanır.
 class _DonutRing extends StatelessWidget {
   const _DonutRing({
     required this.size,
@@ -679,7 +806,6 @@ class _DonutRing extends StatelessWidget {
     required this.progress,
     this.overBudget = false,
     this.center,
-    this.badge,
   });
 
   final double size;
@@ -687,7 +813,6 @@ class _DonutRing extends StatelessWidget {
   final double progress;
   final bool overBudget;
   final Widget? center;
-  final Widget? badge;
 
   @override
   Widget build(BuildContext context) {
@@ -711,7 +836,6 @@ class _DonutRing extends StatelessWidget {
             ),
           ),
           if (center != null) Center(child: center),
-          if (badge != null) Positioned(top: -5, right: -5, child: badge!),
         ],
       ),
     );

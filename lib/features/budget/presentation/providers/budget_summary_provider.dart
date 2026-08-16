@@ -8,7 +8,10 @@ import 'package:ceyiz_listem/features/products/presentation/providers/product_st
 
 /// Tek bir kategorinin bütçe kırılımını temsil eder.
 ///
-/// Yalnızca [budgetTarget] girilmiş kategoriler için üretilir.
+/// Bütçesi olsun olmasın koleksiyondaki tüm kategoriler için üretilir;
+/// [budgetTarget] yalnızca kullanıcı o kategoriye bir hedef girmişse
+/// null değildir (bkz. BudgetScreen'de noktasal ilerleme çubuğu, yalnızca
+/// [budgetTarget] null değilken gösterilir).
 class CategoryBudgetBreakdown {
   const CategoryBudgetBreakdown({
     required this.categoryId,
@@ -24,18 +27,22 @@ class CategoryBudgetBreakdown {
   final int iconCodePoint;
   final int colorValue;
 
-  /// Kuruş cinsinden hedef. Bu listeye giren kategorilerde her zaman
-  /// null-olmayan bir değerdir.
-  final int budgetTarget;
+  /// Kuruş cinsinden hedef. Kullanıcı bu kategoriye bütçe girmemişse null.
+  final int? budgetTarget;
 
   /// Kuruş cinsinden, yalnızca alınmış ürünlerin toplamı.
   final int spent;
 
-  /// Hedefe göre harcama oranı (0.0 - 1.0+ arası, aşım durumunda 1'i geçebilir).
-  double get progress => budgetTarget == 0 ? 0 : spent / budgetTarget;
+  /// Hedefe göre harcama oranı (0.0 - 1.0+ arası, aşım durumunda 1'i
+  /// geçebilir). Hedef girilmemişse null.
+  double? get progress {
+    final target = budgetTarget;
+    if (target == null) return null;
+    return target == 0 ? 0 : spent / target;
+  }
 
-  /// Hedefi aşıp aşmadığı.
-  bool get isOverBudget => spent > budgetTarget;
+  /// Hedefi aşıp aşmadığı. Hedef girilmemişse her zaman false.
+  bool get isOverBudget => budgetTarget != null && spent > budgetTarget!;
 }
 
 /// Tüm koleksiyonun bütçe özeti.
@@ -74,6 +81,9 @@ class BudgetSummary {
 /// Not: totalTarget artık kategori hedeflerinin toplamından hesaplanmıyor;
 /// doğrudan kullanıcının girdiği toplam bütçeden geliyor. "Tahmini"
 /// (alınmamış ürünler dahil toplam) hesaplaması tamamen kaldırıldı.
+/// [BudgetSummary.breakdown] artık bütçesi olsun olmasın tüm kategorileri
+/// içerir; her kategorinin harcaması gösterilir, yalnızca bütçe hedefi
+/// girilmiş olanlarda ayrıca ilerleme oranı hesaplanabilir.
 final budgetSummaryProvider = Provider<BudgetSummary>((ref) {
   final categories = ref.watch(categoryStateNotifierProvider);
   final products = ref.watch(productStateNotifierProvider);
@@ -109,19 +119,16 @@ final budgetSummaryProvider = Provider<BudgetSummary>((ref) {
 
     totalSpent += categorySpent;
 
-    final budgetTarget = category.budgetTarget;
-    if (budgetTarget != null) {
-      breakdown.add(
-        CategoryBudgetBreakdown(
-          categoryId: category.id,
-          categoryName: category.name,
-          iconCodePoint: category.iconCodePoint,
-          colorValue: category.colorValue,
-          budgetTarget: budgetTarget,
-          spent: categorySpent,
-        ),
-      );
-    }
+    breakdown.add(
+      CategoryBudgetBreakdown(
+        categoryId: category.id,
+        categoryName: category.name,
+        iconCodePoint: category.iconCodePoint,
+        colorValue: category.colorValue,
+        budgetTarget: category.budgetTarget,
+        spent: categorySpent,
+      ),
+    );
   }
 
   return BudgetSummary(
