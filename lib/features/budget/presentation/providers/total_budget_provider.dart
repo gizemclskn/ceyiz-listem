@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:hive_flutter/hive_flutter.dart';
 
@@ -10,9 +11,20 @@ import 'package:ceyiz_listem/core/constants/hive_box_constants.dart';
 /// [budgetSummaryProvider] hiçbir hedef göstermez (bkz. BudgetScreen'de
 /// "Toplam bütçe girilmedi" durumu).
 class TotalBudgetNotifier extends StateNotifier<int?> {
-  TotalBudgetNotifier() : super(null) {
+  TotalBudgetNotifier() : _persist = true, super(null) {
     _load();
   }
+
+  /// Yalnızca testler için: Hive'a hiç dokunmadan, doğrudan verilen
+  /// [initialValue] ile bir notifier oluşturur. `setTotalBudget` (ve
+  /// dolayısıyla `syncWithCategoryBudgetSum`) çağrıldığında da state
+  /// değişir ama Hive box'a yazma/silme yapılmaz.
+  @visibleForTesting
+  TotalBudgetNotifier.forTesting(super.initialValue) : _persist = false;
+
+  /// Hive'a kalıcı yazma yapılıp yapılmayacağı. Yalnızca `forTesting`
+  /// ile oluşturulduğunda false olur.
+  final bool _persist;
 
   static const _key = 'totalBudget';
 
@@ -29,6 +41,7 @@ class TotalBudgetNotifier extends StateNotifier<int?> {
   /// boş bırakıp kaydettiğinde).
   Future<void> setTotalBudget(int? value) async {
     state = value;
+    if (!_persist) return;
     if (value == null) {
       await _box.delete(_key);
     } else {

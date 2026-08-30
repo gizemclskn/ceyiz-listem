@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import 'package:ceyiz_listem/core/services/ads/ad_service.dart';
 import 'package:ceyiz_listem/core/theme/app_colors.dart';
 import 'package:ceyiz_listem/core/theme/app_theme.dart';
 import 'package:ceyiz_listem/features/categories/constants/category_color_options.dart';
@@ -27,6 +28,11 @@ class _AddCategoryDialogState extends ConsumerState<AddCategoryDialog> {
   late final TextEditingController _budgetController;
   String? _errorText;
   String? _budgetErrorText;
+
+  /// Yeni kategori oluşturulurken ödüllü reklam gösterilirken true
+  /// olur; formu kilitlemek (çift kayıt/çıkışı engellemek) için
+  /// kullanılır.
+  bool _isProcessing = false;
 
   static const int _maxNameLength = 30;
 
@@ -89,7 +95,7 @@ class _AddCategoryDialogState extends ConsumerState<AddCategoryDialog> {
     return (parsed * 100).round();
   }
 
-  void _handleSave() {
+  Future<void> _handleSave() async {
     final trimmedName = _nameController.text.trim();
 
     if (trimmedName.isEmpty) {
@@ -133,28 +139,37 @@ class _AddCategoryDialogState extends ConsumerState<AddCategoryDialog> {
         clearBudgetTarget: budgetTarget == null,
       );
       notifier.update(updatedCategory);
-    } else {
-      final existingCategories = ref.read(categoryStateNotifierProvider);
-      final nextSortOrder = existingCategories.isEmpty
-          ? 0
-          : existingCategories
-                    .map((category) => category.sortOrder)
-                    .reduce((a, b) => a > b ? a : b) +
-                1;
-
-      final newCategory = CategoryModel(
-        id: DateTime.now().microsecondsSinceEpoch.toString(),
-        name: trimmedName,
-        iconCodePoint: _selectedIcon.icon.codePoint,
-        colorValue: _selectedColor.toARGB32(),
-        sortOrder: nextSortOrder,
-        createdAt: DateTime.now(),
-        budgetTarget: budgetTarget,
-      );
-      notifier.add(newCategory);
+      if (mounted) Navigator.of(context).pop();
+      return;
     }
 
-    Navigator.of(context).pop();
+    // Yeni kategori oluşturuluyor: kaydetmeden önce, eşiksiz olarak
+    // her seferinde ödüllü reklam gösterilir.
+    setState(() => _isProcessing = true);
+    await AdService.showRewardedForCategoryAdd();
+    if (!mounted) return;
+    setState(() => _isProcessing = false);
+
+    final existingCategories = ref.read(categoryStateNotifierProvider);
+    final nextSortOrder = existingCategories.isEmpty
+        ? 0
+        : existingCategories
+                  .map((category) => category.sortOrder)
+                  .reduce((a, b) => a > b ? a : b) +
+              1;
+
+    final newCategory = CategoryModel(
+      id: DateTime.now().microsecondsSinceEpoch.toString(),
+      name: trimmedName,
+      iconCodePoint: _selectedIcon.icon.codePoint,
+      colorValue: _selectedColor.toARGB32(),
+      sortOrder: nextSortOrder,
+      createdAt: DateTime.now(),
+      budgetTarget: budgetTarget,
+    );
+    notifier.add(newCategory);
+
+    if (mounted) Navigator.of(context).pop();
   }
 
   @override
@@ -195,6 +210,7 @@ class _AddCategoryDialogState extends ConsumerState<AddCategoryDialog> {
             const SizedBox(height: 6),
             TextField(
               controller: _nameController,
+              enabled: !_isProcessing,
               decoration: InputDecoration(
                 hintText: 'Örn. Misafir odası',
                 filled: true,
@@ -214,6 +230,7 @@ class _AddCategoryDialogState extends ConsumerState<AddCategoryDialog> {
             const SizedBox(height: 6),
             TextField(
               controller: _budgetController,
+              enabled: !_isProcessing,
               keyboardType: const TextInputType.numberWithOptions(
                 decimal: true,
               ),
@@ -241,11 +258,13 @@ class _AddCategoryDialogState extends ConsumerState<AddCategoryDialog> {
               children: categoryIconOptions.map((option) {
                 final isSelected = option.icon == _selectedIcon.icon;
                 return GestureDetector(
-                  onTap: () {
-                    setState(() {
-                      _selectedIcon = option;
-                    });
-                  },
+                  onTap: _isProcessing
+                      ? null
+                      : () {
+                          setState(() {
+                            _selectedIcon = option;
+                          });
+                        },
                   child: Container(
                     width: 40,
                     height: 40,
@@ -282,11 +301,13 @@ class _AddCategoryDialogState extends ConsumerState<AddCategoryDialog> {
               children: categoryColorOptions.map((color) {
                 final isSelected = color == _selectedColor;
                 return GestureDetector(
-                  onTap: () {
-                    setState(() {
-                      _selectedColor = color;
-                    });
-                  },
+                  onTap: _isProcessing
+                      ? null
+                      : () {
+                          setState(() {
+                            _selectedColor = color;
+                          });
+                        },
                   child: Container(
                     width: 32,
                     height: 32,
@@ -310,15 +331,23 @@ class _AddCategoryDialogState extends ConsumerState<AddCategoryDialog> {
               children: [
                 Expanded(
                   child: OutlinedButton(
-                    onPressed: () => Navigator.of(context).pop(),
+                    onPressed: _isProcessing
+                        ? null
+                        : () => Navigator.of(context).pop(),
                     child: const Text('İptal'),
                   ),
                 ),
                 const SizedBox(width: 12),
                 Expanded(
                   child: ElevatedButton(
-                    onPressed: _handleSave,
-                    child: const Text('Kaydet'),
+                    onPressed: _isProcessing ? null : _handleSave,
+                    child: _isProcessing
+                        ? const SizedBox(
+                            height: 18,
+                            width: 18,
+                            child: CircularProgressIndicator(strokeWidth: 2),
+                          )
+                        : const Text('Kaydet'),
                   ),
                 ),
               ],

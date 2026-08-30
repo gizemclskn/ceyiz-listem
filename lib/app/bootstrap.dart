@@ -2,6 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import 'package:ceyiz_listem/app/app.dart';
+import 'package:ceyiz_listem/core/services/ads/ad_service.dart';
+import 'package:ceyiz_listem/core/services/ads/usage_tracker.dart';
 import 'package:ceyiz_listem/core/storage/hive_initializer.dart';
 import 'package:ceyiz_listem/features/categories/data/repository/category_repository.dart';
 import 'package:ceyiz_listem/features/categories/data/repository/category_seed_service.dart';
@@ -18,6 +20,9 @@ Future<void> bootstrap() async {
   );
 
   await categorySeedService.seedIfNeeded();
+
+  await AdService.initialize();
+  UsageTracker.instance.start();
 
   runApp(const ProviderScope(child: CeyizApp()));
 }

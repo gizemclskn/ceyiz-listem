@@ -5,6 +5,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:intl/intl.dart';
 
+import 'package:ceyiz_listem/core/services/ads/ad_counters.dart';
+import 'package:ceyiz_listem/core/services/ads/ad_service.dart';
 import 'package:ceyiz_listem/core/theme/app_colors.dart';
 import 'package:ceyiz_listem/core/theme/app_theme.dart';
 import 'package:ceyiz_listem/features/home/presentation/providers/home_summary_provider.dart';
@@ -26,6 +28,29 @@ String _greeting() {
   if (hour < 18) return 'İYİ GÜNLER';
 
   return 'İYİ AKŞAMLAR';
+}
+
+/// Ana sayfadaki koleksiyon kartına dokunulduğunda çağrılır.
+///
+/// Sayaç burada, tıklama anında artırılır (ekran oluşturulduğunda
+/// değil) — böylece aynı koleksiyona sekme değişimiyle (Navigator
+/// pop'u olmadan) tekrar tekrar girilse bile her tıklama sayılır.
+/// Eşiğe ulaşılmışsa, koleksiyona girmeden hemen önce interstitial
+/// denenir.
+Future<void> _openCollection(BuildContext context, String categoryId) async {
+  AdCounters.instance.recordCategoryEntry();
+
+  final dueToCategory = AdCounters.instance.hasCategoryPending;
+  final dueToUsage = AdCounters.instance.hasUsagePending;
+  if (dueToCategory || dueToUsage) {
+    await AdService.tryShowInterstitial(
+      dueToCategoryThreshold: dueToCategory,
+      dueToUsageThreshold: dueToUsage,
+    );
+  }
+  if (context.mounted) {
+    context.go('/categories/$categoryId/products');
+  }
 }
 
 class HomePage extends ConsumerWidget {
@@ -111,8 +136,7 @@ class HomePage extends ConsumerWidget {
                   final item = summary.collectionProgress[index];
                   return _CollectionCard(
                     item: item,
-                    onTap: () =>
-                        context.go('/categories/${item.categoryId}/products'),
+                    onTap: () => _openCollection(context, item.categoryId),
                   );
                 },
               ),

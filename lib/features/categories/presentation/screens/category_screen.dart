@@ -2,6 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import 'package:ceyiz_listem/core/services/ads/ad_counters.dart';
+import 'package:ceyiz_listem/core/services/ads/ad_service.dart';
 import 'package:ceyiz_listem/core/theme/app_colors.dart';
 import 'package:ceyiz_listem/features/categories/presentation/providers/category_state_notifier.dart';
 import 'package:ceyiz_listem/features/categories/presentation/widgets/add_category_dialog.dart';
@@ -11,6 +13,29 @@ import 'package:ceyiz_listem/features/products/presentation/providers/product_st
 
 class CategoryScreen extends ConsumerWidget {
   const CategoryScreen({super.key});
+
+  /// Bir koleksiyona giriş anında (tıklama anında) çağrılır.
+  ///
+  /// Sayaç burada, ekran gerçekten oluşturulmadan önce artırılır —
+  /// böylece aynı koleksiyona sekme değişimiyle (Navigator pop'u
+  /// olmadan) tekrar tekrar girilse bile her tıklama sayılır. Eşiğe
+  /// ulaşılmışsa, koleksiyona girmeden hemen önce interstitial denenir.
+  Future<void> _enterCollection(BuildContext context, String categoryId) async {
+    AdCounters.instance.recordCategoryEntry();
+
+    final dueToCategory = AdCounters.instance.hasCategoryPending;
+    final dueToUsage = AdCounters.instance.hasUsagePending;
+    if (dueToCategory || dueToUsage) {
+      await AdService.tryShowInterstitial(
+        dueToCategoryThreshold: dueToCategory,
+        dueToUsageThreshold: dueToUsage,
+      );
+    }
+
+    if (context.mounted) {
+      context.go('/categories/$categoryId/products');
+    }
+  }
 
   Future<void> _confirmDelete(
     BuildContext context,
@@ -86,9 +111,7 @@ class CategoryScreen extends ConsumerWidget {
                         final category = categories[index];
                         return CategoryTile(
                           category: category,
-                          onTap: () {
-                            context.go('/categories/${category.id}/products');
-                          },
+                          onTap: () => _enterCollection(context, category.id),
                           onEdit: () {
                             showModalBottomSheet(
                               context: context,

@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
 import 'package:ceyiz_listem/shared/widgets/app_bottom_nav.dart';
+import 'package:ceyiz_listem/shared/widgets/banner_ad_widget.dart';
 
 /// [StatefulShellRoute.indexedStack] tarafından her branch geçişinde
 /// yeniden kullanılan kök widget.
@@ -44,12 +45,19 @@ class AppShell extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      body: GestureDetector(
-        // translucent: içerik (liste, kart vb.) kendi jestlerini
-        // (tap, scroll) kaybetmeden bu dinleyici de çalışır.
-        behavior: HitTestBehavior.translucent,
-        onHorizontalDragEnd: _handleHorizontalDragEnd,
-        child: navigationShell,
+      body: Column(
+        children: [
+          Expanded(
+            child: GestureDetector(
+              // translucent: içerik (liste, kart vb.) kendi jestlerini
+              // (tap, scroll) kaybetmeden bu dinleyici de çalışır.
+              behavior: HitTestBehavior.translucent,
+              onHorizontalDragEnd: _handleHorizontalDragEnd,
+              child: navigationShell,
+            ),
+          ),
+          const BannerAdWidget(),
+        ],
       ),
       bottomNavigationBar: AppBottomNav(navigationShell: navigationShell),
     );

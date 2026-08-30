@@ -1,75 +1,67 @@
-import 'package:flutter/foundation.dart';
-import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:hive_flutter/hive_flutter.dart';
+import 'package:flutter_test/flutter_test.dart';
 
-import 'package:ceyiz_listem/core/constants/hive_box_constants.dart';
+import 'package:ceyiz_listem/features/budget/presentation/providers/total_budget_provider.dart';
 
-/// Kullanıcının elle girdiği, kuruş cinsinden toplam bütçeyi yönetir.
-///
-/// [HiveBoxConstants.appSettingsBox] içinde kalıcı olarak saklanır.
-/// Kullanıcı hiç toplam bütçe girmemişse state null'dır; bu durumda
-/// [budgetSummaryProvider] hiçbir hedef göstermez (bkz. BudgetScreen'de
-/// "Toplam bütçe girilmedi" durumu).
-class TotalBudgetNotifier extends StateNotifier<int?> {
-  TotalBudgetNotifier() : super(null) {
-    _load();
-  }
+void main() {
+  group('TotalBudgetNotifier', () {
+    test('başlangıç değeri null olabilir', () {
+      final notifier = TotalBudgetNotifier.forTesting(null);
 
-  /// Yalnızca testler için: Hive'a hiç dokunmadan belirli bir başlangıç
-  /// değeriyle oluşturur. Üretim kodunda kullanılmaz.
-  @visibleForTesting
-  TotalBudgetNotifier.forTesting(super.initialValue);
+      expect(notifier.state, isNull);
 
-  static const _key = 'totalBudget';
+      notifier.dispose();
+    });
 
-  Box get _box => Hive.box(HiveBoxConstants.appSettingsBox);
+    test('başlangıç değeri verilen değer olmalıdır', () {
+      final notifier = TotalBudgetNotifier.forTesting(100000);
 
-  void _load() {
-    final stored = _box.get(_key);
-    state = stored is int ? stored : null;
-  }
+      expect(notifier.state, 100000);
 
-  /// Kullanıcının elle girdiği toplam bütçeyi kaydeder.
-  ///
-  /// [value] null verilirse toplam bütçe temizlenir (ör. kullanıcı alanı
-  /// boş bırakıp kaydettiğinde).
-  Future<void> setTotalBudget(int? value) async {
-    state = value;
-    if (value == null) {
-      await _box.delete(_key);
-    } else {
-      await _box.put(_key, value);
-    }
-  }
+      notifier.dispose();
+    });
 
-  /// Koleksiyon bütçeleri toplamı [categoryBudgetSum], mevcut toplam
-  /// bütçeyi aşıyorsa toplam bütçeyi bu değere yükseltir.
-  ///
-  /// Yalnızca kullanıcı zaten bir toplam bütçe girmişse ("aşma" ancak bir
-  /// hedef varsa anlamlıdır) ve koleksiyon toplamı bu hedefi geçiyorsa
-  /// devreye girer. Güncelleme yapıldıysa true döner; çağıran taraf
-  /// (bkz. CategoryStateNotifier) bunu kullanıcıya bildirmek için
-  /// kullanabilir.
-  Future<bool> syncWithCategoryBudgetSum(int categoryBudgetSum) async {
-    final current = state;
-    if (current != null && categoryBudgetSum > current) {
-      await setTotalBudget(categoryBudgetSum);
-      return true;
-    }
-    return false;
-  }
+    test('kategori bütçesi mevcut bütçeyi aşmıyorsa değiştirmez', () async {
+      final notifier = TotalBudgetNotifier.forTesting(100000);
+
+      final adjusted = await notifier.syncWithCategoryBudgetSum(90000);
+
+      expect(adjusted, isFalse);
+      expect(notifier.state, 100000);
+
+      notifier.dispose();
+    });
+
+    test('kategori bütçesi mevcut bütçeyi aşarsa bütçeyi yükseltir', () async {
+      final notifier = TotalBudgetNotifier.forTesting(100000);
+
+      final adjusted = await notifier.syncWithCategoryBudgetSum(150000);
+
+      expect(adjusted, isTrue);
+      expect(notifier.state, 150000);
+
+      notifier.dispose();
+    });
+
+    test('kategori bütçesi mevcut bütçeye eşitse değiştirmez', () async {
+      final notifier = TotalBudgetNotifier.forTesting(100000);
+
+      final adjusted = await notifier.syncWithCategoryBudgetSum(100000);
+
+      expect(adjusted, isFalse);
+      expect(notifier.state, 100000);
+
+      notifier.dispose();
+    });
+
+    test('mevcut toplam bütçe null ise otomatik güncelleme yapmaz', () async {
+      final notifier = TotalBudgetNotifier.forTesting(null);
+
+      final adjusted = await notifier.syncWithCategoryBudgetSum(150000);
+
+      expect(adjusted, isFalse);
+      expect(notifier.state, isNull);
+
+      notifier.dispose();
+    });
+  });
 }
-
-final totalBudgetProvider = StateNotifierProvider<TotalBudgetNotifier, int?>((
-  ref,
-) {
-  return TotalBudgetNotifier();
-});
-
-/// Koleksiyon bütçeleri toplam bütçeyi aştığı için otomatik bir
-/// güncelleme yapıldığında artan bir sayaç.
-///
-/// UI katmanı (bkz. BudgetScreen) bu sayacı `ref.listen` ile dinleyip
-/// değiştiğinde kullanıcıya bir bildirim (SnackBar) gösterir. State'in
-/// kendisi anlamsızdır; yalnızca değişim bir olay tetikler.
-final budgetAutoAdjustedEventProvider = StateProvider<int>((ref) => 0);
