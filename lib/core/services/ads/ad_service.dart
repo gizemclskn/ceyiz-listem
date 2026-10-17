@@ -3,18 +3,15 @@ import 'dart:async';
 import 'package:google_mobile_ads/google_mobile_ads.dart';
 
 import 'package:ceyiz_listem/core/services/ads/ad_counters.dart';
+import 'package:ceyiz_listem/core/services/ads/ad_unit_ids.dart';
 
 /// Uygulamanın reklam işlemlerinin tek merkezden yönetileceği servis.
 class AdService {
   const AdService._();
 
-  // TODO(yayın öncesi): Bunları AdMob panelinden alınan gerçek
-  // (production) ad unit ID'leriyle değiştirin. Şu an Google'ın
-  // resmi test ID'leri kullanılıyor.
-  static const String _rewardedAdUnitId =
-      'ca-app-pub-3940256099942544/5224354917';
-  static const String _interstitialAdUnitId =
-      'ca-app-pub-3940256099942544/1033173712';
+  // Ad unit ID'leri artık tek yerden (AdUnitIds) yönetiliyor.
+  static const String _rewardedAdUnitId = AdUnitIds.rewarded;
+  static const String _interstitialAdUnitId = AdUnitIds.interstitial;
 
   static RewardedAd? _rewardedAd;
   static InterstitialAd? _interstitialAd;
