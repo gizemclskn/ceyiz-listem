@@ -25,17 +25,12 @@ class AdUnitIds {
 
   // ---------------------------------------------------------------------
   // iOS — production (AdMob: iOS uygulaması)
-  //
-  // TODO(yayın öncesi): AdMob'da iOS uygulamasını oluşturup buradaki
-  // değerleri GERÇEK iOS birim ID'leriyle değiştir. Şimdilik Google'ın
-  // test ID'leri durur: iOS'ta çökme/ret olmaz ama gelir de gelmez.
-  // Aynı şekilde ios/Runner/Info.plist içindeki GADApplicationIdentifier
-  // değerini de iOS App ID ile değiştir.
+  // App ID (~ ile): ios/Runner/Info.plist -> GADApplicationIdentifier
   // ---------------------------------------------------------------------
-  static const String _iosBanner = 'ca-app-pub-3940256099942544/2934735716';
-  static const String _iosRewarded = 'ca-app-pub-3940256099942544/1712485313';
+  static const String _iosBanner = 'ca-app-pub-8867314922877228/5877504326';
+  static const String _iosRewarded = 'ca-app-pub-8867314922877228/3342840325';
   static const String _iosInterstitial =
-      'ca-app-pub-3940256099942544/4411468910';
+      'ca-app-pub-8867314922877228/1938259316';
 
   // ---------------------------------------------------------------------
   // Google'ın resmi test reklam birimleri (debug/profile)

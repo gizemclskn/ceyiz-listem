@@ -25,9 +25,7 @@
 		<key>CFBundleVersion</key>
 		<string>$(FLUTTER_BUILD_NUMBER)</string>
 		<key>GADApplicationIdentifier</key>
-		<!-- TODO(yayin oncesi): AdMob iOS uygulamasinin gercek App ID'si ile degistir.
-		     Asagidaki deger Google'in ornek (test) App ID'sidir. -->
-		<string>ca-app-pub-3940256099942544~1458002511</string>
+		<string>ca-app-pub-8867314922877228~2740350882</string>
 		<key>SKAdNetworkItems</key>
 		<array>
 			<dict>
