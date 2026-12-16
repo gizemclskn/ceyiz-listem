@@ -1,9 +1,11 @@
 import 'dart:async';
 
+import 'package:flutter/foundation.dart';
 import 'package:google_mobile_ads/google_mobile_ads.dart';
 
 import 'package:ceyiz_listem/core/services/ads/ad_counters.dart';
 import 'package:ceyiz_listem/core/services/ads/ad_unit_ids.dart';
+import 'package:ceyiz_listem/core/services/ads/consent_service.dart';
 
 /// Uygulamanın reklam işlemlerinin tek merkezden yönetileceği servis.
 class AdService {
@@ -17,10 +19,55 @@ class AdService {
   static RewardedAd? _rewardedAd;
   static InterstitialAd? _interstitialAd;
 
-  /// Reklam servisini başlatır. `bootstrap()` içinde, `runApp`'tan
-  /// önce çağrılır.
+  /// Reklam isteği yapılabilir hale geldi mi? İzin akışı tamamlanıp SDK
+  /// başlatılana kadar `false`'tur; banner ve diğer reklam kodları buna
+  /// bakar. İzin verilmezse `false` kalır ve hiç reklam isteği yapılmaz.
+  static final ValueNotifier<bool> adsReady = ValueNotifier<bool>(false);
+
+  static bool _initializing = false;
+
+  /// İzin akışını çalıştırır, izin varsa reklam SDK'sını başlatır.
+  ///
+  /// `runApp`'tan SONRA (ilk karede) çağrılmalıdır; izin formu ekranda bir
+  /// görünüm hiyerarşisi varken gösterilir. Hata fırlatmaz.
   static Future<void> initialize() async {
+    if (_initializing || adsReady.value) return;
+    _initializing = true;
+    try {
+      await ConsentService.gatherConsent();
+      await _startSdkIfAllowed();
+    } catch (e) {
+      if (kDebugMode) debugPrint('[AdService] başlatılamadı: $e');
+    } finally {
+      _initializing = false;
+    }
+  }
+
+  /// Kullanıcı "Reklam tercihleri" formunu kapattıktan sonra çağrılır;
+  /// izin yeni verildiyse reklamları başlatır.
+  static Future<void> refreshAfterConsentChange() async {
+    try {
+      await _startSdkIfAllowed();
+    } catch (e) {
+      if (kDebugMode) debugPrint('[AdService] yenilenemedi: $e');
+    }
+  }
+
+  static Future<void> _startSdkIfAllowed() async {
+    if (adsReady.value) return;
+    if (!await ConsentService.canRequestAds()) return;
+
+    // Yetişkin kitle: çocuk/genç yaş işlemi uygulanmaz (eski
+    // tagForChildDirectedTreatment ve tagForUnderAgeOfConsent kullanımdan
+    // kalktı), içerik derecesi en fazla PG.
+    await MobileAds.instance.updateRequestConfiguration(
+      RequestConfiguration(
+        ageRestrictedTreatment: AgeRestrictedTreatment.unspecified,
+        maxAdContentRating: MaxAdContentRating.pg,
+      ),
+    );
     await MobileAds.instance.initialize();
+    adsReady.value = true;
     _preloadRewardedAd();
     _preloadInterstitialAd();
   }
@@ -79,6 +126,9 @@ class AdService {
   static Future<void> showRewardedForCategoryAdd() => _showRewardedAd();
 
   static Future<void> _showRewardedAd() async {
+    // İzin yoksa / reklam hazır değilse kullanıcı reklamsız geçirilir.
+    if (!adsReady.value) return;
+
     RewardedAd? ad = _rewardedAd;
     _rewardedAd = null;
 
@@ -138,6 +188,7 @@ class AdService {
     required bool dueToUsageThreshold,
   }) async {
     if (!dueToCategoryThreshold && !dueToUsageThreshold) return false;
+    if (!adsReady.value) return false;
     if (AdCounters.instance.isInterstitialCooldownActive) return false;
 
     final ad = _interstitialAd;

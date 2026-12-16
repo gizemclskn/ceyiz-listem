@@ -229,6 +229,8 @@
 				<string>3qcr597p9d.skadnetwork</string>
 			</dict>
 		</array>
+		<key>NSUserTrackingUsageDescription</key>
+		<string>Bu kimlik, size daha alakalı reklamlar göstermek için kullanılır. İzin vermeseniz de uygulamanın tüm özellikleri çalışır.</string>
 		<key>LSRequiresIPhoneOS</key>
 		<true/>
 		<key>UIApplicationSceneManifest</key>
