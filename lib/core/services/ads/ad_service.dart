@@ -10,8 +10,9 @@ class AdService {
   const AdService._();
 
   // Ad unit ID'leri artık tek yerden (AdUnitIds) yönetiliyor.
-  static const String _rewardedAdUnitId = AdUnitIds.rewarded;
-  static const String _interstitialAdUnitId = AdUnitIds.interstitial;
+  // Platforma ve build moduna göre (debug = test ID) çözülür.
+  static String get _rewardedAdUnitId => AdUnitIds.rewarded;
+  static String get _interstitialAdUnitId => AdUnitIds.interstitial;
 
   static RewardedAd? _rewardedAd;
   static InterstitialAd? _interstitialAd;
