@@ -22,9 +22,32 @@ class AdService {
   /// Reklam isteği yapılabilir hale geldi mi? İzin akışı tamamlanıp SDK
   /// başlatılana kadar `false`'tur; banner ve diğer reklam kodları buna
   /// bakar. İzin verilmezse `false` kalır ve hiç reklam isteği yapılmaz.
+  ///
+  /// Kullanıcı izni sonradan geri çekerse tekrar `false` olur; dinleyenler
+  /// (ör. banner) elindeki reklamı temizlemelidir.
   static final ValueNotifier<bool> adsReady = ValueNotifier<bool>(false);
 
   static bool _initializing = false;
+
+  /// `MobileAds.initialize()` süreç başına yalnızca bir kez çağrılır; izin
+  /// geri çekilip tekrar verilse bile yeniden başlatılmaz.
+  static bool _sdkInitialized = false;
+
+  /// Her "reklamları kapat" işleminde artar. Kapatma anında devam eden
+  /// reklam yüklemeleri, tamamlandıklarında bu sayıyı karşılaştırıp
+  /// eskimişse reklamı atar.
+  static int _epoch = 0;
+
+  /// İzin senkronizasyonlarını sıraya koyar (çakışan çağrıları önler).
+  static Future<void> _syncQueue = Future<void>.value();
+
+  /// Ödüllü reklam yüklemesinin en uzun bekleme süresi. Bağlantı yokken
+  /// ürün/kategori ekleme akışı bu süreden fazla takılmasın diye.
+  static const Duration _rewardedLoadTimeout = Duration(seconds: 8);
+
+  static void _log(String message) {
+    if (kDebugMode) debugPrint('[AdService] $message');
+  }
 
   /// İzin akışını çalıştırır, izin varsa reklam SDK'sını başlatır.
   ///
@@ -35,79 +58,164 @@ class AdService {
     _initializing = true;
     try {
       await ConsentService.gatherConsent();
-      await _startSdkIfAllowed();
+      await _syncWithConsent();
     } catch (e) {
-      if (kDebugMode) debugPrint('[AdService] başlatılamadı: $e');
+      _log('başlatılamadı: $e');
     } finally {
       _initializing = false;
     }
   }
 
-  /// Kullanıcı "Reklam tercihleri" formunu kapattıktan sonra çağrılır;
-  /// izin yeni verildiyse reklamları başlatır.
+  /// Kullanıcı "Reklam tercihleri" formunu kapattıktan sonra çağrılır.
+  ///
+  /// * İzin yeni verildiyse reklam sistemi başlatılır.
+  /// * İzin geri çekildiyse yüklü reklamlar temizlenir ve yeni reklam
+  ///   yüklenmesi engellenir.
   static Future<void> refreshAfterConsentChange() async {
     try {
-      await _startSdkIfAllowed();
+      await _syncWithConsent();
     } catch (e) {
-      if (kDebugMode) debugPrint('[AdService] yenilenemedi: $e');
+      _log('yenilenemedi: $e');
     }
   }
 
-  static Future<void> _startSdkIfAllowed() async {
-    if (adsReady.value) return;
-    if (!await ConsentService.canRequestAds()) return;
-
-    // Yetişkin kitle: çocuk/genç yaş işlemi uygulanmaz (eski
-    // tagForChildDirectedTreatment ve tagForUnderAgeOfConsent kullanımdan
-    // kalktı), içerik derecesi en fazla PG.
-    await MobileAds.instance.updateRequestConfiguration(
-      RequestConfiguration(
-        ageRestrictedTreatment: AgeRestrictedTreatment.unspecified,
-        maxAdContentRating: MaxAdContentRating.pg,
-      ),
-    );
-    await MobileAds.instance.initialize();
-    adsReady.value = true;
-    _preloadRewardedAd();
-    _preloadInterstitialAd();
+  /// Güncel rıza durumunu okuyup reklam sistemini ona göre açar/kapatır.
+  static Future<void> _syncWithConsent() {
+    final next = _syncQueue.then((_) => _syncWithConsentNow());
+    _syncQueue = next.catchError((Object _) {});
+    return next;
   }
 
-  /// Reklam servisiyle ilgili kaynakları serbest bırakır.
-  static Future<void> dispose() async {
+  static Future<void> _syncWithConsentNow() async {
+    if (await ConsentService.canRequestAds()) {
+      await _enableAds();
+    } else {
+      _disableAds();
+    }
+  }
+
+  static Future<void> _enableAds() async {
+    if (adsReady.value) return;
+
+    if (!_sdkInitialized) {
+      // Yetişkin kitle: çocuk/genç yaş işlemi uygulanmaz (eski
+      // tagForChildDirectedTreatment ve tagForUnderAgeOfConsent kullanımdan
+      // kalktı), içerik derecesi en fazla PG.
+      await MobileAds.instance.updateRequestConfiguration(
+        RequestConfiguration(
+          ageRestrictedTreatment: AgeRestrictedTreatment.unspecified,
+          maxAdContentRating: MaxAdContentRating.pg,
+        ),
+      );
+      await MobileAds.instance.initialize();
+      _sdkInitialized = true;
+    }
+
+    adsReady.value = true;
+    unawaited(_preloadRewardedAd());
+    unawaited(_preloadInterstitialAd());
+  }
+
+  /// Reklamları kapatır: yeni yüklemeyi engeller, hazırda bekleyen ödüllü ve
+  /// geçiş reklamlarını atar. Banner, [adsReady] dinleyicisi üzerinden
+  /// kendini temizler.
+  static void _disableAds() {
+    _epoch++;
+    _disposeCachedAds();
+    if (adsReady.value) {
+      adsReady.value = false;
+      _log('rıza yok/geri çekildi: reklamlar kapatıldı.');
+    }
+  }
+
+  static void _disposeCachedAds() {
     _rewardedAd?.dispose();
     _rewardedAd = null;
     _interstitialAd?.dispose();
     _interstitialAd = null;
   }
 
-  // ==================== Ödüllü reklam (ürün ekleme) ====================
-
-  static void _preloadRewardedAd() {
-    RewardedAd.load(
-      adUnitId: _rewardedAdUnitId,
-      request: const AdRequest(),
-      rewardedAdLoadCallback: RewardedAdLoadCallback(
-        onAdLoaded: (ad) => _rewardedAd = ad,
-        onAdFailedToLoad: (error) => _rewardedAd = null,
-      ),
-    );
+  /// Şu an reklam yüklemek güvenli mi?
+  ///
+  /// Hem uygulama içi durum ([adsReady]) hem de UMP'nin güncel
+  /// `canRequestAds()` sonucu true olmalıdır. UMP artık izin vermiyorsa
+  /// (ör. kullanıcı tercihi değiştirdi) reklamlar da hemen kapatılır.
+  /// Banner dahil tüm reklam yükleme noktaları yüklemeden önce bunu çağırır.
+  static Future<bool> canLoadAds() async {
+    if (!adsReady.value) return false;
+    final epoch = _epoch;
+    if (!await ConsentService.canRequestAds()) {
+      _disableAds();
+      return false;
+    }
+    return _isCurrent(epoch);
   }
 
-  static Future<RewardedAd?> _loadRewardedAdOnce() {
-    final completer = Completer<RewardedAd?>();
+  /// [epoch] hâlâ geçerli mi (arada reklamlar kapatılmadı mı)?
+  static bool _isCurrent(int epoch) => adsReady.value && epoch == _epoch;
+
+  /// Reklam servisiyle ilgili kaynakları serbest bırakır.
+  static Future<void> dispose() async {
+    _disposeCachedAds();
+  }
+
+  // ==================== Ödüllü reklam (ürün ekleme) ====================
+
+  static Future<void> _preloadRewardedAd() async {
+    final epoch = _epoch;
+    if (!await canLoadAds() || !_isCurrent(epoch)) return;
+
     RewardedAd.load(
       adUnitId: _rewardedAdUnitId,
       request: const AdRequest(),
       rewardedAdLoadCallback: RewardedAdLoadCallback(
         onAdLoaded: (ad) {
-          if (!completer.isCompleted) completer.complete(ad);
+          if (!_isCurrent(epoch)) {
+            ad.dispose();
+            return;
+          }
+          _rewardedAd?.dispose();
+          _rewardedAd = ad;
+        },
+        onAdFailedToLoad: (error) {
+          _log('ödüllü reklam yüklenemedi: ${error.code} ${error.message}');
+        },
+      ),
+    );
+  }
+
+  static Future<RewardedAd?> _loadRewardedAdOnce() async {
+    final epoch = _epoch;
+    if (!await canLoadAds() || !_isCurrent(epoch)) return null;
+
+    final completer = Completer<RewardedAd?>();
+    // Bağlantı yokken/yanıt gecikirse akış takılmasın: süre dolunca null.
+    final timer = Timer(_rewardedLoadTimeout, () {
+      if (!completer.isCompleted) completer.complete(null);
+    });
+
+    RewardedAd.load(
+      adUnitId: _rewardedAdUnitId,
+      request: const AdRequest(),
+      rewardedAdLoadCallback: RewardedAdLoadCallback(
+        onAdLoaded: (ad) {
+          // Süre dolmuş veya arada reklamlar kapatılmışsa reklam atılır.
+          if (completer.isCompleted || !_isCurrent(epoch)) {
+            ad.dispose();
+            if (!completer.isCompleted) completer.complete(null);
+            return;
+          }
+          completer.complete(ad);
         },
         onAdFailedToLoad: (error) {
           if (!completer.isCompleted) completer.complete(null);
         },
       ),
     );
-    return completer.future;
+
+    final ad = await completer.future;
+    timer.cancel();
+    return ad;
   }
 
   /// Ürün ekleme akışında ödüllü reklamı göstermeyi dener.
@@ -143,16 +251,22 @@ class AdService {
       return;
     }
 
+    // Beklerken izin geri çekildiyse reklam gösterilmez.
+    if (!adsReady.value) {
+      ad.dispose();
+      return;
+    }
+
     final completer = Completer<void>();
     ad.fullScreenContentCallback = FullScreenContentCallback(
       onAdDismissedFullScreenContent: (ad) {
         ad.dispose();
-        _preloadRewardedAd();
+        unawaited(_preloadRewardedAd());
         if (!completer.isCompleted) completer.complete();
       },
       onAdFailedToShowFullScreenContent: (ad, error) {
         ad.dispose();
-        _preloadRewardedAd();
+        unawaited(_preloadRewardedAd());
         if (!completer.isCompleted) completer.complete();
       },
     );
@@ -163,13 +277,25 @@ class AdService {
 
   // ============ Geçiş reklamı (kategori girişi / kullanım süresi) ============
 
-  static void _preloadInterstitialAd() {
+  static Future<void> _preloadInterstitialAd() async {
+    final epoch = _epoch;
+    if (!await canLoadAds() || !_isCurrent(epoch)) return;
+
     InterstitialAd.load(
       adUnitId: _interstitialAdUnitId,
       request: const AdRequest(),
       adLoadCallback: InterstitialAdLoadCallback(
-        onAdLoaded: (ad) => _interstitialAd = ad,
-        onAdFailedToLoad: (error) => _interstitialAd = null,
+        onAdLoaded: (ad) {
+          if (!_isCurrent(epoch)) {
+            ad.dispose();
+            return;
+          }
+          _interstitialAd?.dispose();
+          _interstitialAd = ad;
+        },
+        onAdFailedToLoad: (error) {
+          _log('geçiş reklamı yüklenemedi: ${error.code} ${error.message}');
+        },
       ),
     );
   }
@@ -193,7 +319,7 @@ class AdService {
 
     final ad = _interstitialAd;
     if (ad == null) {
-      _preloadInterstitialAd();
+      unawaited(_preloadInterstitialAd());
       return false;
     }
     _interstitialAd = null;
@@ -211,12 +337,12 @@ class AdService {
       },
       onAdDismissedFullScreenContent: (ad) {
         ad.dispose();
-        _preloadInterstitialAd();
+        unawaited(_preloadInterstitialAd());
         if (!completer.isCompleted) completer.complete(true);
       },
       onAdFailedToShowFullScreenContent: (ad, error) {
         ad.dispose();
-        _preloadInterstitialAd();
+        unawaited(_preloadInterstitialAd());
         if (!completer.isCompleted) completer.complete(false);
       },
     );
