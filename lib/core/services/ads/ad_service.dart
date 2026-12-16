@@ -68,20 +68,26 @@ class AdService {
 
   /// Kullanıcı "Reklam tercihleri" formunu kapattıktan sonra çağrılır.
   ///
-  /// * İzin yeni verildiyse reklam sistemi başlatılır.
-  /// * İzin geri çekildiyse yüklü reklamlar temizlenir ve yeni reklam
-  ///   yüklenmesi engellenir.
+  /// Eldeki banner, geçiş ve ödüllü reklamlar eski tercihlerle yüklenmiş
+  /// olabileceğinden önce hepsi atılır; ardından UMP'ye göre reklam isteği
+  /// yapılabiliyorsa yeniden yüklenir. Kişiselleştirme kararı burada
+  /// verilmez; Google SDK güncel rıza tercihlerini kendisi okur.
   static Future<void> refreshAfterConsentChange() async {
     try {
-      await _syncWithConsent();
+      await _enqueue(() async {
+        _disableAds();
+        await _syncWithConsentNow();
+      });
     } catch (e) {
       _log('yenilenemedi: $e');
     }
   }
 
   /// Güncel rıza durumunu okuyup reklam sistemini ona göre açar/kapatır.
-  static Future<void> _syncWithConsent() {
-    final next = _syncQueue.then((_) => _syncWithConsentNow());
+  static Future<void> _syncWithConsent() => _enqueue(_syncWithConsentNow);
+
+  static Future<void> _enqueue(Future<void> Function() action) {
+    final next = _syncQueue.then((_) => action());
     _syncQueue = next.catchError((Object _) {});
     return next;
   }
@@ -124,7 +130,7 @@ class AdService {
     _disposeCachedAds();
     if (adsReady.value) {
       adsReady.value = false;
-      _log('rıza yok/geri çekildi: reklamlar kapatıldı.');
+      _log('reklamlar kapatıldı.');
     }
   }
 

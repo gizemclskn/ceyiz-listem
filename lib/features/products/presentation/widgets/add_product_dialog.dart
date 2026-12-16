@@ -37,6 +37,10 @@ class _AddProductDialogState extends ConsumerState<AddProductDialog> {
   /// kullanılır.
   bool _isProcessing = false;
 
+  /// Kaydetme başladıktan sonra ikinci bir kaydı engeller. [_isProcessing]
+  /// ekran yeniden çizilene kadar düğmeyi kilitlemediği için ayrıca gerekli.
+  bool _isSaving = false;
+
   static const int _maxNameLength = 50;
 
   bool get _isEditMode => widget.product != null;
@@ -111,7 +115,14 @@ class _AddProductDialogState extends ConsumerState<AddProductDialog> {
       return;
     }
 
-    final notifier = ref.read(productStateNotifierProvider.notifier);
+    if (_isSaving) return;
+    _isSaving = true;
+
+    // Beklemeden önce alınır: pencere kapansa bile bunlar geçerli kalır.
+    final container = ProviderScope.containerOf(context, listen: false);
+    final messenger = ScaffoldMessenger.maybeOf(context);
+    final route = ModalRoute.of(context);
+    final categoryId = widget.categoryId;
 
     if (_isEditMode) {
       final existing = widget.product!;
@@ -126,8 +137,15 @@ class _AddProductDialogState extends ConsumerState<AddProductDialog> {
         sortOrder: existing.sortOrder,
         createdAt: existing.createdAt,
       );
-      await notifier.update(updatedProduct);
-      if (mounted) Navigator.of(context).pop();
+      try {
+        await container
+            .read(productStateNotifierProvider.notifier)
+            .update(updatedProduct);
+      } catch (_) {
+        _isSaving = false;
+        rethrow;
+      }
+      _closeSheet(route);
       return;
     }
 
@@ -138,45 +156,81 @@ class _AddProductDialogState extends ConsumerState<AddProductDialog> {
 
     if (shouldShowRewarded) {
       setState(() => _isProcessing = true);
-      await AdService.showRewardedForProductAdd();
-      if (!mounted) return;
-      setState(() => _isProcessing = false);
+      try {
+        await AdService.showRewardedForProductAdd();
+      } catch (_) {
+        // Reklam hatası kaydı engellemez.
+      }
+      if (mounted) setState(() => _isProcessing = false);
     }
 
-    final categories = ref.read(categoryStateNotifierProvider);
-    final category = categories
-        .where((c) => c.id == widget.categoryId)
+    // Beklerken veriler sıfırlanmış olabilir; güncel durum yeniden okunur.
+    final category = container
+        .read(categoryStateNotifierProvider)
+        .where((c) => c.id == categoryId)
         .firstOrNull;
-    final iconCodePoint =
-        category?.iconCodePoint ?? Icons.category_outlined.codePoint;
+    if (category == null) {
+      messenger?.showSnackBar(
+        const SnackBar(
+          content: Text('Koleksiyon silindiği için ürün eklenmedi.'),
+        ),
+      );
+      _closeSheet(route);
+      return;
+    }
 
-    final existingProducts = notifier.productsForCategory(widget.categoryId);
-    final nextSortOrder = existingProducts.isEmpty
-        ? 0
-        : existingProducts
-                  .map((product) => product.sortOrder)
-                  .reduce((a, b) => a > b ? a : b) +
-              1;
+    try {
+      final notifier = container.read(productStateNotifierProvider.notifier);
+      final existingProducts = notifier.productsForCategory(categoryId);
+      final nextSortOrder = existingProducts.isEmpty
+          ? 0
+          : existingProducts
+                    .map((product) => product.sortOrder)
+                    .reduce((a, b) => a > b ? a : b) +
+                1;
 
-    final newProduct = ProductModel(
-      id: DateTime.now().microsecondsSinceEpoch.toString(),
-      name: trimmedName,
-      categoryId: widget.categoryId,
-      iconCodePoint: iconCodePoint,
-      price: (parsedPrice * 100).round(),
-      note: trimmedNote.isEmpty ? null : trimmedNote,
-      isPurchased: false,
-      sortOrder: nextSortOrder,
-      createdAt: DateTime.now(),
-    );
-    await notifier.add(newProduct);
-    AdCounters.instance.recordProductAdded();
+      final newProduct = ProductModel(
+        id: DateTime.now().microsecondsSinceEpoch.toString(),
+        name: trimmedName,
+        categoryId: categoryId,
+        iconCodePoint: category.iconCodePoint,
+        price: (parsedPrice * 100).round(),
+        note: trimmedNote.isEmpty ? null : trimmedNote,
+        isPurchased: false,
+        sortOrder: nextSortOrder,
+        createdAt: DateTime.now(),
+      );
+      await notifier.add(newProduct);
+      AdCounters.instance.recordProductAdded();
+    } catch (_) {
+      _isSaving = false;
+      rethrow;
+    }
 
-    if (mounted) Navigator.of(context).pop();
+    _closeSheet(route);
   }
 
+  /// Pencereyi yalnızca hâlâ en üstteyse kapatır; kapanmakta olan bir
+  /// pencereden ikinci `pop` alttaki sayfayı kapatırdı.
+  void _closeSheet(ModalRoute<Object?>? route) {
+    if (mounted && (route?.isCurrent ?? false)) Navigator.of(context).pop();
+  }
+
+  /// Ödüllü reklam beklenirken geri tuşu, dışarı dokunma ve aşağı
+  /// kaydırma ile kapatmayı engeller.
   @override
   Widget build(BuildContext context) {
+    return PopScope(
+      canPop: !_isProcessing,
+      child: GestureDetector(
+        behavior: HitTestBehavior.opaque,
+        onVerticalDragStart: _isProcessing ? (_) {} : null,
+        child: _buildSheet(context),
+      ),
+    );
+  }
+
+  Widget _buildSheet(BuildContext context) {
     final colors = context.colors;
 
     return Container(
