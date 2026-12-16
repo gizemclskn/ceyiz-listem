@@ -2,6 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import 'package:ceyiz_listem/core/services/ads/ad_service.dart';
+import 'package:ceyiz_listem/core/services/ads/consent_service.dart';
 import 'package:ceyiz_listem/core/theme/app_colors.dart';
 import 'package:ceyiz_listem/core/theme/app_theme.dart';
 import 'package:ceyiz_listem/features/settings/presentation/providers/settings_controller_provider.dart';
@@ -61,6 +63,31 @@ class SettingsScreen extends ConsumerWidget {
                 trailing: const Icon(Icons.chevron_right),
                 onTap: () => context.push('/settings/privacy'),
               ),
+            ),
+            // AB/İngiltere gibi bölgelerde zorunlu "Reklam tercihleri" girişi.
+            FutureBuilder<bool>(
+              future: ConsentService.isPrivacyOptionsRequired(),
+              builder: (context, snapshot) {
+                if (snapshot.data != true) return const SizedBox.shrink();
+                return Padding(
+                  padding: const EdgeInsets.only(top: 10),
+                  child: _SettingsCard(
+                    child: ListTile(
+                      contentPadding: EdgeInsets.zero,
+                      leading: const Icon(Icons.tune),
+                      title: const Text('Reklam tercihleri'),
+                      subtitle: const Text(
+                        'Reklam gizliliği ve izin ayarlarını yönet.',
+                      ),
+                      trailing: const Icon(Icons.chevron_right),
+                      onTap: () async {
+                        await ConsentService.showPrivacyOptionsForm();
+                        await AdService.refreshAfterConsentChange();
+                      },
+                    ),
+                  ),
+                );
+              },
             ),
           ],
         ),

@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:google_mobile_ads/google_mobile_ads.dart';
 
+import 'package:ceyiz_listem/core/services/ads/ad_service.dart';
 import 'package:ceyiz_listem/core/services/ads/ad_unit_ids.dart';
 
 class BannerAdWidget extends StatefulWidget {
@@ -17,10 +18,17 @@ class _BannerAdWidgetState extends State<BannerAdWidget> {
   @override
   void initState() {
     super.initState();
-    _loadAd();
+    // İzin akışı bitip SDK başlatılana kadar reklam istenmez.
+    AdService.adsReady.addListener(_onAdsReadyChanged);
+    if (AdService.adsReady.value) _loadAd();
+  }
+
+  void _onAdsReadyChanged() {
+    if (AdService.adsReady.value && _bannerAd == null) _loadAd();
   }
 
   void _loadAd() {
+    if (_bannerAd != null) return;
     _bannerAd = BannerAd(
       adUnitId: AdUnitIds.banner,
       size: AdSize.banner,
@@ -32,6 +40,7 @@ class _BannerAdWidgetState extends State<BannerAdWidget> {
         },
         onAdFailedToLoad: (ad, error) {
           ad.dispose();
+          _bannerAd = null;
         },
       ),
     )..load();
@@ -39,6 +48,7 @@ class _BannerAdWidgetState extends State<BannerAdWidget> {
 
   @override
   void dispose() {
+    AdService.adsReady.removeListener(_onAdsReadyChanged);
     _bannerAd?.dispose();
     super.dispose();
   }

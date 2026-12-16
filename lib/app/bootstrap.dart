@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -21,8 +23,13 @@ Future<void> bootstrap() async {
 
   await categorySeedService.seedIfNeeded();
 
-  await AdService.initialize();
   UsageTracker.instance.start();
 
   runApp(const ProviderScope(child: CeyizApp()));
+
+  // İzin formu ve reklam SDK'sı ilk kareden sonra başlar: izin penceresi
+  // ekranda bir görünüm varken gösterilebilir ve açılışı geciktirmez.
+  WidgetsBinding.instance.addPostFrameCallback((_) {
+    unawaited(AdService.initialize());
+  });
 }
