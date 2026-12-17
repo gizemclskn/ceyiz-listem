@@ -39,6 +39,17 @@ class ConsentService {
     if (kDebugMode) debugPrint('[Consent] $message');
   }
 
+  /// "Reklam tercihleri" girişi gerekli mi? Arayüz bunu dinler; değer UMP
+  /// bilgi güncellemesi ve formlar tamamlandıkça yenilenir.
+  static final ValueNotifier<bool> privacyOptionsRequired = ValueNotifier(
+    false,
+  );
+
+  /// [privacyOptionsRequired] değerini UMP'den yeniden okur.
+  static Future<void> refreshPrivacyOptionsRequirement() async {
+    privacyOptionsRequired.value = await isPrivacyOptionsRequired();
+  }
+
   /// İzin bilgisini günceller ve gerekiyorsa izin formunu gösterir.
   ///
   /// Google'ın önerdiği akış:
@@ -71,10 +82,12 @@ class ConsentService {
       ConsentInformation.instance.requestConsentInfoUpdate(
         params,
         () {
+          unawaited(refreshPrivacyOptionsRequirement());
           if (!infoUpdated.isCompleted) infoUpdated.complete(true);
         },
         (FormError error) {
           _log('Bilgi güncellenemedi: ${error.errorCode} ${error.message}');
+          unawaited(refreshPrivacyOptionsRequirement());
           if (!infoUpdated.isCompleted) infoUpdated.complete(false);
         },
       );
@@ -106,6 +119,8 @@ class ConsentService {
     } catch (e) {
       _log('Beklenmeyen hata: $e');
       return false;
+    } finally {
+      await refreshPrivacyOptionsRequirement();
     }
   }
 
@@ -135,18 +150,23 @@ class ConsentService {
   }
 
   /// Kullanıcının izin tercihlerini değiştirebileceği formu açar.
-  static Future<void> showPrivacyOptionsForm() async {
+  ///
+  /// Form açılamazsa veya hata dönerse `false` döner.
+  static Future<bool> showPrivacyOptionsForm() async {
     try {
-      final done = Completer<void>();
+      final done = Completer<bool>();
       await ConsentForm.showPrivacyOptionsForm((FormError? error) {
         if (error != null) {
           _log('Tercih formu hatası: ${error.errorCode} ${error.message}');
         }
-        if (!done.isCompleted) done.complete();
+        if (!done.isCompleted) done.complete(error == null);
       });
-      await done.future;
+      return await done.future;
     } catch (e) {
       _log('Tercih formu açılamadı: $e');
+      return false;
+    } finally {
+      await refreshPrivacyOptionsRequirement();
     }
   }
 }

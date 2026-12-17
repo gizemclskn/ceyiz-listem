@@ -1,84 +1,97 @@
 import 'package:flutter/material.dart';
+import 'package:url_launcher/url_launcher.dart';
 
 import 'package:ceyiz_listem/core/theme/app_colors.dart';
 
-/// Gizlilik politikası metnini gösteren salt-okunur ekran.
-///
-/// İçerik yer tutucudur — nihai hukuki metin onaylanınca [_sections]
-/// listesi güncellenmelidir.
-class PrivacyPolicyScreen extends StatelessWidget {
-  const PrivacyPolicyScreen({super.key});
+const privacyPolicyUrl =
+    'https://gizemcaliskandev.github.io/ceyiz-listem-privacy/';
+const privacyContactEmail = 'gizemcaliskan.dev@gmail.com';
 
-  static const _sections = <_PrivacySection>[
-    _PrivacySection(
-      title: 'Topladığımız Veriler',
-      body:
-          'Çeyiz Listem, girdiğiniz kategori, ürün ve bütçe bilgilerini '
-          'yalnızca cihazınızda yerel olarak saklar. Bu veriler herhangi '
-          'bir sunucuya gönderilmez.',
+Future<bool> _openExternally(Uri url) =>
+    launchUrl(url, mode: LaunchMode.externalApplication);
+
+/// Gizlilik özetini gösterir ve yayındaki politikaya bağlantı verir.
+///
+/// Özet çevrimdışı okunabilir; asıl metin [privacyPolicyUrl] adresindedir.
+class PrivacyPolicyScreen extends StatelessWidget {
+  const PrivacyPolicyScreen({super.key, this.openUrl = _openExternally});
+
+  final Future<bool> Function(Uri url) openUrl;
+
+  static const _sections = <(String, String)>[
+    (
+      'Listeleriniz',
+      'Kategori, ürün ve bütçe bilgileriniz cihazınızda yerel olarak (Hive) '
+          'saklanır; geliştiricinin sunucularına gönderilmez. Ayarlar '
+          'ekranındaki "Verileri sıfırla" seçeneği kategorileri, ürünleri ve '
+          'bütçe hedefini siler.',
     ),
-    _PrivacySection(
-      title: 'Verilerin Kullanımı',
-      body:
-          'Kaydettiğiniz bilgiler yalnızca uygulama içinde ilerleme ve '
-          'bütçe özetlerini hesaplamak için kullanılır.',
-    ),
-    _PrivacySection(
-      title: 'Verilerin Saklanması',
-      body:
-          'Tüm veriler cihazınızdaki yerel depolamada tutulur. Ayarlar '
-          'ekranındaki "Verileri sıfırla" seçeneğiyle bu verileri '
-          'istediğiniz zaman kalıcı olarak silebilirsiniz.',
-    ),
-    _PrivacySection(
-      title: 'İletişim',
-      body:
-          'Gizlilikle ilgili sorularınız için uygulama mağazasındaki '
-          'geliştirici iletişim bilgilerini kullanabilirsiniz.',
+    (
+      'Reklamlar',
+      'Uygulama, üçüncü taraf reklam SDK\'sı olarak Google AdMob kullanır. '
+          'AdMob; reklam veya cihaz kimliği, IP adresi, reklam etkileşimleri '
+          've tanılama bilgileri gibi verileri Google\'ın gizlilik politikası '
+          'kapsamında işleyebilir.',
     ),
   ];
+
+  Future<void> _open(BuildContext context, String section) async {
+    final messenger = ScaffoldMessenger.of(context);
+    var opened = false;
+    try {
+      opened = await openUrl(Uri.parse('$privacyPolicyUrl#$section'));
+    } catch (_) {
+      // Aşağıdaki mesajla bildirilir.
+    }
+    if (!opened) {
+      messenger.showSnackBar(
+        const SnackBar(
+          content: Text('Bağlantı açılamadı. Lütfen daha sonra tekrar deneyin.'),
+        ),
+      );
+    }
+  }
 
   @override
   Widget build(BuildContext context) {
     final colors = context.colors;
+    final textTheme = Theme.of(context).textTheme;
+    final bodyStyle = textTheme.bodyLarge?.copyWith(color: colors.inkSoft);
+
+    Widget heading(String text) => Padding(
+      padding: const EdgeInsets.only(bottom: 6),
+      child: Text(text, style: textTheme.titleMedium),
+    );
 
     return Scaffold(
       backgroundColor: colors.cream,
       appBar: AppBar(title: const Text('Gizlilik Politikası')),
       body: SafeArea(
-        child: ListView.separated(
+        child: ListView(
           padding: const EdgeInsets.fromLTRB(20, 16, 20, 24),
-          itemCount: _sections.length,
-          separatorBuilder: (context, index) => const SizedBox(height: 20),
-          itemBuilder: (context, index) {
-            final section = _sections[index];
-
-            return Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
-                  section.title,
-                  style: Theme.of(context).textTheme.titleMedium,
-                ),
-                const SizedBox(height: 6),
-                Text(
-                  section.body,
-                  style: Theme.of(
-                    context,
-                  ).textTheme.bodyLarge?.copyWith(color: colors.inkSoft),
-                ),
-              ],
-            );
-          },
+          children: [
+            for (final (title, body) in _sections) ...[
+              heading(title),
+              Text(body, style: bodyStyle),
+              const SizedBox(height: 20),
+            ],
+            heading('Politikanın tamamı'),
+            OutlinedButton(
+              onPressed: () => _open(context, 'tr'),
+              child: const Text('Gizlilik Politikası (Türkçe)'),
+            ),
+            OutlinedButton(
+              onPressed: () => _open(context, 'en'),
+              child: const Text('Privacy Policy (English)'),
+            ),
+            const SizedBox(height: 8),
+            SelectableText(privacyPolicyUrl, style: bodyStyle),
+            const SizedBox(height: 20),
+            heading('İletişim'),
+            SelectableText(privacyContactEmail, style: bodyStyle),
+          ],
         ),
       ),
     );
   }
-}
-
-class _PrivacySection {
-  const _PrivacySection({required this.title, required this.body});
-
-  final String title;
-  final String body;
 }
