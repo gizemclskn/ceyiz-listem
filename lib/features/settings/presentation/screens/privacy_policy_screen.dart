@@ -7,14 +7,14 @@ const privacyPolicyUrl =
     'https://gizemcaliskandev.github.io/ceyiz-listem-privacy/';
 const privacyContactEmail = 'gizemcaliskan.dev@gmail.com';
 
-Future<bool> _openExternally(Uri url) =>
-    launchUrl(url, mode: LaunchMode.externalApplication);
+Future<bool> _openInApp(Uri url) =>
+    launchUrl(url, mode: LaunchMode.inAppBrowserView);
 
 /// Gizlilik özetini gösterir ve yayındaki politikaya bağlantı verir.
 ///
 /// Özet çevrimdışı okunabilir; asıl metin [privacyPolicyUrl] adresindedir.
 class PrivacyPolicyScreen extends StatelessWidget {
-  const PrivacyPolicyScreen({super.key, this.openUrl = _openExternally});
+  const PrivacyPolicyScreen({super.key, this.openUrl = _openInApp});
 
   final Future<bool> Function(Uri url) openUrl;
 
