@@ -23,8 +23,9 @@ class PrivacyPolicyScreen extends StatelessWidget {
       'Listeleriniz',
       'Kategori, ürün ve bütçe bilgileriniz cihazınızda yerel olarak (Hive) '
           'saklanır; geliştiricinin sunucularına gönderilmez. Ayarlar '
-          'ekranındaki "Verileri sıfırla" seçeneği kategorileri, ürünleri ve '
-          'bütçe hedefini siler.',
+          'ekranındaki "Verileri sıfırla" seçeneği oluşturduğunuz '
+          'kategorileri, eklediğiniz ürünleri ve bütçe bilgilerinizi '
+          'sıfırlar; varsayılan kategori ve ürünler yeniden oluşturulur.',
     ),
     (
       'Reklamlar',
