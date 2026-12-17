@@ -29,16 +29,42 @@ class ConsentService {
     'CONSENT_TEST_DEVICE',
   );
 
+  /// İzin bilgisi güncellemesi için en uzun bekleme süresi. Bağlantı yoksa
+  /// veya istek yanıtsız kalırsa açılış sonsuza dek asılı kalmasın diye.
+  /// (İzin FORMU için süre sınırı yoktur; kullanıcı formu bitirene kadar
+  /// beklenir.)
+  static const Duration _infoUpdateTimeout = Duration(seconds: 15);
+
   static void _log(String message) {
     if (kDebugMode) debugPrint('[Consent] $message');
   }
 
+  /// "Reklam tercihleri" girişi gerekli mi? Arayüz bunu dinler; değer UMP
+  /// bilgi güncellemesi ve formlar tamamlandıkça yenilenir.
+  static final ValueNotifier<bool> privacyOptionsRequired = ValueNotifier(
+    false,
+  );
+
+  /// [privacyOptionsRequired] değerini UMP'den yeniden okur.
+  static Future<void> refreshPrivacyOptionsRequirement() async {
+    privacyOptionsRequired.value = await isPrivacyOptionsRequired();
+  }
+
   /// İzin bilgisini günceller ve gerekiyorsa izin formunu gösterir.
   ///
-  /// Form kapanana (veya hata olana) kadar bekler. Hata durumunda bile
-  /// exception fırlatmaz; reklam gösterilip gösterilmeyeceğine
-  /// [canRequestAds] karar verir.
-  static Future<void> gatherConsent() async {
+  /// Google'ın önerdiği akış:
+  /// 1. Her açılışta `requestConsentInfoUpdate` çağrılır.
+  /// 2. Güncelleme BAŞARILI olursa `loadAndShowConsentFormIfRequired` ile
+  ///    gerekiyorsa form gösterilir.
+  /// 3. Güncelleme BAŞARISIZ olursa (ör. internet yok) form gösterilmez ve
+  ///    hiçbir izin varsayımı yapılmaz; reklam isteği yapılıp yapılmayacağına
+  ///    yalnızca [canRequestAds] karar verir. UMP, önceki oturumlarda
+  ///    toplanmış rıza durumunu saklar; daha önce rıza alınmışsa (veya hiç
+  ///    rıza gerekmiyorsa) `true`, durum hiç öğrenilememişse `false` döner.
+  ///
+  /// Hiçbir durumda exception fırlatmaz. Dönüş değeri yalnızca bilgilendirme
+  /// amaçlıdır: izin bilgisi bu çağrıda başarıyla güncellendiyse `true`.
+  static Future<bool> gatherConsent() async {
     try {
       final params = ConsentRequestParameters(
         tagForUnderAgeOfConsent: false,
@@ -56,16 +82,30 @@ class ConsentService {
       ConsentInformation.instance.requestConsentInfoUpdate(
         params,
         () {
+          unawaited(refreshPrivacyOptionsRequirement());
           if (!infoUpdated.isCompleted) infoUpdated.complete(true);
         },
         (FormError error) {
           _log('Bilgi güncellenemedi: ${error.errorCode} ${error.message}');
+          unawaited(refreshPrivacyOptionsRequirement());
           if (!infoUpdated.isCompleted) infoUpdated.complete(false);
         },
       );
 
-      final ok = await infoUpdated.future;
-      if (!ok) return;
+      final ok = await infoUpdated.future.timeout(
+        _infoUpdateTimeout,
+        onTimeout: () {
+          _log('Bilgi güncellemesi $_infoUpdateTimeout içinde yanıtlanmadı.');
+          return false;
+        },
+      );
+      if (!ok) {
+        _log(
+          'Form gösterilmedi; önceki oturumdan kalan rıza durumu '
+          '(canRequestAds) kullanılacak, izin varsayılmayacak.',
+        );
+        return false;
+      }
 
       final formDone = Completer<void>();
       await ConsentForm.loadAndShowConsentFormIfRequired((FormError? error) {
@@ -75,12 +115,18 @@ class ConsentService {
         if (!formDone.isCompleted) formDone.complete();
       });
       await formDone.future;
+      return true;
     } catch (e) {
       _log('Beklenmeyen hata: $e');
+      return false;
+    } finally {
+      await refreshPrivacyOptionsRequirement();
     }
   }
 
   /// Reklam isteği yapılabilir mi? (Gerekli izin adımları tamamlandı mı?)
+  ///
+  /// Hata durumunda güvenli tarafta kalır ve `false` döner.
   static Future<bool> canRequestAds() async {
     try {
       return await ConsentInformation.instance.canRequestAds();
@@ -104,18 +150,23 @@ class ConsentService {
   }
 
   /// Kullanıcının izin tercihlerini değiştirebileceği formu açar.
-  static Future<void> showPrivacyOptionsForm() async {
+  ///
+  /// Form açılamazsa veya hata dönerse `false` döner.
+  static Future<bool> showPrivacyOptionsForm() async {
     try {
-      final done = Completer<void>();
+      final done = Completer<bool>();
       await ConsentForm.showPrivacyOptionsForm((FormError? error) {
         if (error != null) {
           _log('Tercih formu hatası: ${error.errorCode} ${error.message}');
         }
-        if (!done.isCompleted) done.complete();
+        if (!done.isCompleted) done.complete(error == null);
       });
-      await done.future;
+      return await done.future;
     } catch (e) {
       _log('Tercih formu açılamadı: $e');
+      return false;
+    } finally {
+      await refreshPrivacyOptionsRequirement();
     }
   }
 }

@@ -34,6 +34,10 @@ class _AddCategoryDialogState extends ConsumerState<AddCategoryDialog> {
   /// kullanılır.
   bool _isProcessing = false;
 
+  /// Kaydetme başladıktan sonra ikinci bir kaydı engeller. [_isProcessing]
+  /// ekran yeniden çizilene kadar düğmeyi kilitlemediği için ayrıca gerekli.
+  bool _isSaving = false;
+
   static const int _maxNameLength = 30;
 
   late CategoryIconOption _selectedIcon;
@@ -128,7 +132,12 @@ class _AddCategoryDialogState extends ConsumerState<AddCategoryDialog> {
       _budgetErrorText = null;
     });
 
-    final notifier = ref.read(categoryStateNotifierProvider.notifier);
+    if (_isSaving) return;
+    _isSaving = true;
+
+    // Beklemeden önce alınır: pencere kapansa bile bunlar geçerli kalır.
+    final container = ProviderScope.containerOf(context, listen: false);
+    final route = ModalRoute.of(context);
 
     if (_isEditMode) {
       final updatedCategory = widget.category!.copyWith(
@@ -138,19 +147,25 @@ class _AddCategoryDialogState extends ConsumerState<AddCategoryDialog> {
         budgetTarget: budgetTarget,
         clearBudgetTarget: budgetTarget == null,
       );
-      notifier.update(updatedCategory);
-      if (mounted) Navigator.of(context).pop();
+      container
+          .read(categoryStateNotifierProvider.notifier)
+          .update(updatedCategory);
+      _closeSheet(route);
       return;
     }
 
     // Yeni kategori oluşturuluyor: kaydetmeden önce, eşiksiz olarak
     // her seferinde ödüllü reklam gösterilir.
     setState(() => _isProcessing = true);
-    await AdService.showRewardedForCategoryAdd();
-    if (!mounted) return;
-    setState(() => _isProcessing = false);
+    try {
+      await AdService.showRewardedForCategoryAdd();
+    } catch (_) {
+      // Reklam hatası kaydı engellemez.
+    }
+    if (mounted) setState(() => _isProcessing = false);
 
-    final existingCategories = ref.read(categoryStateNotifierProvider);
+    // Beklerken veriler sıfırlanmış olabilir; güncel durum yeniden okunur.
+    final existingCategories = container.read(categoryStateNotifierProvider);
     final nextSortOrder = existingCategories.isEmpty
         ? 0
         : existingCategories
@@ -167,13 +182,32 @@ class _AddCategoryDialogState extends ConsumerState<AddCategoryDialog> {
       createdAt: DateTime.now(),
       budgetTarget: budgetTarget,
     );
-    notifier.add(newCategory);
+    container.read(categoryStateNotifierProvider.notifier).add(newCategory);
 
-    if (mounted) Navigator.of(context).pop();
+    _closeSheet(route);
   }
 
+  /// Pencereyi yalnızca hâlâ en üstteyse kapatır; kapanmakta olan bir
+  /// pencereden ikinci `pop` alttaki sayfayı kapatırdı.
+  void _closeSheet(ModalRoute<Object?>? route) {
+    if (mounted && (route?.isCurrent ?? false)) Navigator.of(context).pop();
+  }
+
+  /// Ödüllü reklam beklenirken geri tuşu, dışarı dokunma ve aşağı
+  /// kaydırma ile kapatmayı engeller.
   @override
   Widget build(BuildContext context) {
+    return PopScope(
+      canPop: !_isProcessing,
+      child: GestureDetector(
+        behavior: HitTestBehavior.opaque,
+        onVerticalDragStart: _isProcessing ? (_) {} : null,
+        child: _buildSheet(context),
+      ),
+    );
+  }
+
+  Widget _buildSheet(BuildContext context) {
     final colors = context.colors;
 
     return Container(
