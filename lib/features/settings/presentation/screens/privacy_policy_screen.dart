@@ -30,10 +30,13 @@ class PrivacyPolicyScreen extends StatelessWidget {
     ),
     (
       'Reklamlar',
-      'Uygulama, reklam göstermek için Google AdMob kullanır. '
-          'AdMob; reklam veya cihaz kimliği, IP adresi, reklam etkileşimleri '
-          've tanılama bilgileri gibi verileri Google\'ın gizlilik politikası '
-          'kapsamında işleyebilir.',
+      'Uygulama, reklam göstermek için Google AdMob kullanır. Google; '
+          'IP adresi ve buradan tahmin edilebilen yaklaşık konum, reklam '
+          'veya cihaz kimlikleri, uygulama açılışı, dokunma ve video '
+          'izleme gibi etkileşimler, görülen reklamlar ile tanılama ve '
+          'performans verilerini işleyebilir. Bu veriler reklam sunma ve '
+          'ölçme, analiz, dolandırıcılığı önleme ve izin verilen durumlarda '
+          'reklamları kişiselleştirme için kullanılabilir.',
     ),
   ];
 
