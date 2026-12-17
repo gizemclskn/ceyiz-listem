@@ -233,15 +233,17 @@ class AdService {
   /// de) Future tamamlanmaz.
   static Future<void> showRewardedForProductAdd() => _showRewardedAd();
 
-  /// Yeni koleksiyon (kategori) oluşturma akışında ödüllü reklamı
-  /// göstermeyi dener. Davranış [showRewardedForProductAdd] ile
-  /// aynıdır (2 deneme, başarısızsa ücretsiz geçiş); eşiksiz olarak
-  /// her yeni koleksiyon oluşturmada çağrılmalıdır.
-  static Future<void> showRewardedForCategoryAdd() => _showRewardedAd();
+  /// Yeni koleksiyon (kategori) için, kullanıcı onay verdikten SONRA
+  /// ödüllü reklamı gösterir.
+  ///
+  /// Ödül yeni koleksiyonun oluşturulmasıdır. `false` yalnızca reklam
+  /// gösterildiği halde ödül kazanılmadan kapatıldığında döner. Reklam
+  /// yüklenemez veya gösterilemezse kullanıcı engellenmez (`true`).
+  static Future<bool> showRewardedForCategoryAdd() => _showRewardedAd();
 
-  static Future<void> _showRewardedAd() async {
+  static Future<bool> _showRewardedAd() async {
     // İzin yoksa / reklam hazır değilse kullanıcı reklamsız geçirilir.
-    if (!adsReady.value) return;
+    if (!adsReady.value) return true;
 
     RewardedAd? ad = _rewardedAd;
     _rewardedAd = null;
@@ -254,30 +256,31 @@ class AdService {
 
     if (ad == null) {
       // 2 deneme de başarısız → ücretsiz geçiş.
-      return;
+      return true;
     }
 
     // Beklerken izin geri çekildiyse reklam gösterilmez.
     if (!adsReady.value) {
       ad.dispose();
-      return;
+      return true;
     }
 
-    final completer = Completer<void>();
+    var earnedReward = false;
+    final completer = Completer<bool>();
     ad.fullScreenContentCallback = FullScreenContentCallback(
       onAdDismissedFullScreenContent: (ad) {
         ad.dispose();
         unawaited(_preloadRewardedAd());
-        if (!completer.isCompleted) completer.complete();
+        if (!completer.isCompleted) completer.complete(earnedReward);
       },
       onAdFailedToShowFullScreenContent: (ad, error) {
         ad.dispose();
         unawaited(_preloadRewardedAd());
-        if (!completer.isCompleted) completer.complete();
+        if (!completer.isCompleted) completer.complete(true);
       },
     );
 
-    await ad.show(onUserEarnedReward: (ad, reward) {});
+    await ad.show(onUserEarnedReward: (ad, reward) => earnedReward = true);
     return completer.future;
   }
 

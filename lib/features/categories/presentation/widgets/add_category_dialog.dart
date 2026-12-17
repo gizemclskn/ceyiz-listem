@@ -154,15 +154,30 @@ class _AddCategoryDialogState extends ConsumerState<AddCategoryDialog> {
       return;
     }
 
-    // Yeni kategori oluşturuluyor: kaydetmeden önce, eşiksiz olarak
-    // her seferinde ödüllü reklam gösterilir.
-    setState(() => _isProcessing = true);
-    try {
-      await AdService.showRewardedForCategoryAdd();
-    } catch (_) {
-      // Reklam hatası kaydı engellemez.
+    // Yeni kategori oluşturuluyor: reklam yalnızca kullanıcı onaylarsa
+    // gösterilir. Reklam hazır değilse sorulmadan kaydedilir.
+    if (AdService.adsReady.value) {
+      final accepted = await _confirmRewardedAd();
+      if (!mounted) return;
+      if (!accepted) {
+        // Form açık kalır, girilen bilgiler korunur.
+        _isSaving = false;
+        return;
+      }
+
+      setState(() => _isProcessing = true);
+      var rewarded = true;
+      try {
+        rewarded = await AdService.showRewardedForCategoryAdd();
+      } catch (_) {
+        // Reklam hatası kaydı engellemez.
+      }
+      if (mounted) setState(() => _isProcessing = false);
+      if (!rewarded) {
+        _isSaving = false;
+        return;
+      }
     }
-    if (mounted) setState(() => _isProcessing = false);
 
     // Beklerken veriler sıfırlanmış olabilir; güncel durum yeniden okunur.
     final existingCategories = container.read(categoryStateNotifierProvider);
@@ -185,6 +200,32 @@ class _AddCategoryDialogState extends ConsumerState<AddCategoryDialog> {
     container.read(categoryStateNotifierProvider.notifier).add(newCategory);
 
     _closeSheet(route);
+  }
+
+  /// Ödüllü reklam öncesi açık onay. Pencere başka yolla kapatılırsa
+  /// onay verilmemiş sayılır.
+  Future<bool> _confirmRewardedAd() async {
+    final accepted = await showDialog<bool>(
+      context: context,
+      builder: (dialogContext) => AlertDialog(
+        title: const Text('Yeni kategori oluştur'),
+        content: const Text(
+          'Yeni kategori oluşturmak için ödüllü reklam izleyebilirsiniz. '
+          'Devam etmek istiyor musunuz?',
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.of(dialogContext).pop(false),
+            child: const Text('Şimdi değil'),
+          ),
+          TextButton(
+            onPressed: () => Navigator.of(dialogContext).pop(true),
+            child: const Text('Reklamı izle ve devam et'),
+          ),
+        ],
+      ),
+    );
+    return accepted ?? false;
   }
 
   /// Pencereyi yalnızca hâlâ en üstteyse kapatır; kapanmakta olan bir
