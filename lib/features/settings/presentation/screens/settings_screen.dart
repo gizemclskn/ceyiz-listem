@@ -6,6 +6,7 @@ import 'package:ceyiz_listem/core/theme/app_colors.dart';
 import 'package:ceyiz_listem/core/theme/app_theme.dart';
 import 'package:ceyiz_listem/features/settings/presentation/providers/settings_controller_provider.dart';
 import 'package:ceyiz_listem/features/settings/presentation/providers/theme_mode_provider.dart';
+import 'package:ceyiz_listem/features/settings/presentation/screens/licenses_screen.dart';
 import 'package:ceyiz_listem/features/settings/presentation/widgets/privacy_options_tile.dart';
 
 class SettingsScreen extends ConsumerWidget {
@@ -62,6 +63,20 @@ class SettingsScreen extends ConsumerWidget {
                 title: const Text('Gizlilik Politikası'),
                 trailing: const Icon(Icons.chevron_right),
                 onTap: () => context.push('/settings/privacy'),
+              ),
+            ),
+            const SizedBox(height: 10),
+            _SettingsCard(
+              child: ListTile(
+                contentPadding: EdgeInsets.zero,
+                leading: const Icon(Icons.description_outlined),
+                title: const Text('Açık kaynak lisansları'),
+                trailing: const Icon(Icons.chevron_right),
+                onTap: () => Navigator.of(context).push(
+                  MaterialPageRoute<void>(
+                    builder: (_) => const LicensesScreen(),
+                  ),
+                ),
               ),
             ),
             // AB/İngiltere gibi bölgelerde zorunlu "Reklam tercihleri" girişi.
