@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 import 'package:ceyiz_listem/core/theme/app_colors.dart';
+import 'package:ceyiz_listem/core/theme/app_theme.dart';
 
 const privacyPolicyUrl =
     'https://gizemcaliskandev.github.io/ceyiz-listem-privacy/';
@@ -21,7 +22,7 @@ class PrivacyPolicyScreen extends StatelessWidget {
   static const _sections = <(String, String)>[
     (
       'Listeleriniz',
-      'Kategori, ürün ve bütçe bilgileriniz cihazınızda yerel olarak (Hive) '
+      'Kategori, ürün ve bütçe bilgileriniz cihazınızda yerel olarak '
           'saklanır; geliştiricinin sunucularına gönderilmez. Ayarlar '
           'ekranındaki "Verileri sıfırla" seçeneği oluşturduğunuz '
           'kategorileri, eklediğiniz ürünleri ve bütçe bilgilerinizi '
@@ -29,7 +30,7 @@ class PrivacyPolicyScreen extends StatelessWidget {
     ),
     (
       'Reklamlar',
-      'Uygulama, üçüncü taraf reklam SDK\'sı olarak Google AdMob kullanır. '
+      'Uygulama, reklam göstermek için Google AdMob kullanır. '
           'AdMob; reklam veya cihaz kimliği, IP adresi, reklam etkileşimleri '
           've tanılama bilgileri gibi verileri Google\'ın gizlilik politikası '
           'kapsamında işleyebilir.',
@@ -53,6 +54,26 @@ class PrivacyPolicyScreen extends StatelessWidget {
     }
   }
 
+  Future<void> _sendEmail(BuildContext context) async {
+    final messenger = ScaffoldMessenger.of(context);
+    var opened = false;
+    try {
+      opened = await launchUrl(Uri(scheme: 'mailto', path: privacyContactEmail));
+    } catch (_) {
+      // Aşağıdaki mesajla bildirilir.
+    }
+    if (!opened) {
+      messenger.showSnackBar(
+        const SnackBar(
+          content: Text(
+            'E-posta uygulaması açılamadı. Bize $privacyContactEmail '
+            'adresinden ulaşabilirsiniz.',
+          ),
+        ),
+      );
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
     final colors = context.colors;
@@ -60,37 +81,75 @@ class PrivacyPolicyScreen extends StatelessWidget {
     final bodyStyle = textTheme.bodyLarge?.copyWith(color: colors.inkSoft);
 
     Widget heading(String text) => Padding(
-      padding: const EdgeInsets.only(bottom: 6),
+      padding: const EdgeInsets.only(bottom: 8),
       child: Text(text, style: textTheme.titleMedium),
+    );
+
+    Widget card(List<Widget> children) => Material(
+      color: colors.card,
+      clipBehavior: Clip.antiAlias,
+      shape: RoundedRectangleBorder(
+        side: BorderSide(color: colors.border, width: 0.5),
+        borderRadius: AppTheme.signatureRadius,
+      ),
+      child: Column(children: children),
+    );
+
+    Widget link({
+      required IconData icon,
+      required String title,
+      required VoidCallback onTap,
+      String? subtitle,
+    }) => ListTile(
+      leading: Icon(icon, color: colors.terracottaDark),
+      title: Text(title),
+      subtitle: subtitle == null ? null : Text(subtitle),
+      trailing: const Icon(Icons.chevron_right),
+      onTap: onTap,
     );
 
     return Scaffold(
       backgroundColor: colors.cream,
       appBar: AppBar(title: const Text('Gizlilik Politikası')),
       body: SafeArea(
-        child: ListView(
-          padding: const EdgeInsets.fromLTRB(20, 16, 20, 24),
-          children: [
-            for (final (title, body) in _sections) ...[
-              heading(title),
-              Text(body, style: bodyStyle),
-              const SizedBox(height: 20),
-            ],
-            heading('Politikanın tamamı'),
-            OutlinedButton(
-              onPressed: () => _open(context, 'tr'),
-              child: const Text('Gizlilik Politikası (Türkçe)'),
+        child: Center(
+          child: ConstrainedBox(
+            constraints: const BoxConstraints(maxWidth: 640),
+            child: ListView(
+              padding: const EdgeInsets.fromLTRB(20, 16, 20, 24),
+              children: [
+                for (final (title, body) in _sections) ...[
+                  heading(title),
+                  Text(body, style: bodyStyle),
+                  const SizedBox(height: 24),
+                ],
+                heading('Politikanın tamamı'),
+                card([
+                  link(
+                    icon: Icons.description_outlined,
+                    title: 'Gizlilik Politikası (Türkçe)',
+                    onTap: () => _open(context, 'tr'),
+                  ),
+                  Divider(height: 1, color: colors.border),
+                  link(
+                    icon: Icons.language,
+                    title: 'Privacy Policy (English)',
+                    onTap: () => _open(context, 'en'),
+                  ),
+                ]),
+                const SizedBox(height: 24),
+                heading('İletişim'),
+                card([
+                  link(
+                    icon: Icons.mail_outline,
+                    title: 'E-posta gönder',
+                    subtitle: privacyContactEmail,
+                    onTap: () => _sendEmail(context),
+                  ),
+                ]),
+              ],
             ),
-            OutlinedButton(
-              onPressed: () => _open(context, 'en'),
-              child: const Text('Privacy Policy (English)'),
-            ),
-            const SizedBox(height: 8),
-            SelectableText(privacyPolicyUrl, style: bodyStyle),
-            const SizedBox(height: 20),
-            heading('İletişim'),
-            SelectableText(privacyContactEmail, style: bodyStyle),
-          ],
+          ),
         ),
       ),
     );

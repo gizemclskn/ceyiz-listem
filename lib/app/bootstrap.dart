@@ -1,7 +1,11 @@
 import 'dart:async';
 
+import 'package:flutter/foundation.dart'
+    show LicenseEntryWithLineBreaks, LicenseRegistry;
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart' show rootBundle;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:google_fonts/google_fonts.dart';
 
 import 'package:ceyiz_listem/app/app.dart';
 import 'package:ceyiz_listem/core/services/ads/ad_service.dart';
@@ -13,6 +17,18 @@ import 'package:ceyiz_listem/features/products/data/repository/product_repositor
 
 Future<void> bootstrap() async {
   WidgetsFlutterBinding.ensureInitialized();
+
+  // Fontlar assets/google_fonts/ içinden yüklenir; internetten indirilmez.
+  GoogleFonts.config.allowRuntimeFetching = false;
+
+  LicenseRegistry.addLicense(() async* {
+    for (final font in const ['Inter', 'Fraunces']) {
+      final text = await rootBundle.loadString(
+        'assets/google_fonts/OFL-$font.txt',
+      );
+      yield LicenseEntryWithLineBreaks([font], text);
+    }
+  });
 
   await HiveInitializer.init();
 
