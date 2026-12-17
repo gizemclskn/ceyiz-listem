@@ -46,7 +46,8 @@ class SettingsScreen extends ConsumerWidget {
                 leading: Icon(Icons.delete_outline, color: colors.dangerText),
                 title: const Text('Verileri sıfırla'),
                 subtitle: const Text(
-                  'Tüm kategoriler, ürünler ve bütçe hedefleri silinir.',
+                  'Listeleriniz ve bütçeniz sıfırlanır; varsayılan kategori '
+                  've ürünler geri yüklenir.',
                 ),
                 onTap: () => _confirmReset(context, ref),
               ),
@@ -81,8 +82,9 @@ class SettingsScreen extends ConsumerWidget {
       builder: (dialogContext) => AlertDialog(
         title: const Text('Verileri sıfırla'),
         content: const Text(
-          'Tüm kategoriler, ürünler ve bütçe hedefleri kalıcı olarak '
-          'silinecek. Bu işlem geri alınamaz.',
+          'Oluşturduğunuz kategoriler, eklediğiniz ürünler ve bütçe '
+          'bilgileriniz sıfırlanır. Uygulama varsayılan kategoriler ve '
+          'ürünlerle yeniden başlatılır. Bu işlem geri alınamaz.',
         ),
         actions: [
           TextButton(
