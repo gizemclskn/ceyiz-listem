@@ -231,7 +231,7 @@ class AdService {
   /// tamamlanır (kullanıcı reklam izlemeden geçirilir — ücretsiz geçiş).
   /// Reklam gösterilebilirse, kapatılana kadar (izlense de izlenmese
   /// de) Future tamamlanmaz.
-  static Future<void> showRewardedForProductAdd() => _showRewardedAd();
+  static Future<bool> showRewardedForProductAdd() => _showRewardedAd();
 
   /// Yeni koleksiyon (kategori) için, kullanıcı onay verdikten SONRA
   /// ödüllü reklamı gösterir.

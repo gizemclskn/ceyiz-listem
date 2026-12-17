@@ -149,19 +149,33 @@ class _AddProductDialogState extends ConsumerState<AddProductDialog> {
       return;
     }
 
-    // Yeni ürün ekleniyor: bu ekleme eşik tutuyorsa (6, 14, 22, ...)
-    // önce ödüllü reklamı göster, sonra kaydet.
+    // Yeni ürün ekleniyor: bu ekleme eşik tutuyorsa (6, 12, 18, ...)
+    // kullanıcı onaylarsa ödüllü reklamı göster, sonra kaydet. Reklam
+    // hazır değilse sorulmadan kaydedilir.
     final shouldShowRewarded = AdCounters.instance
         .shouldShowRewardedForNextProduct();
 
-    if (shouldShowRewarded) {
+    if (shouldShowRewarded && AdService.adsReady.value) {
+      final accepted = await _confirmRewardedAd();
+      if (!mounted) return;
+      if (!accepted) {
+        // Form açık kalır, girilen bilgiler korunur.
+        _isSaving = false;
+        return;
+      }
+
       setState(() => _isProcessing = true);
+      var rewarded = true;
       try {
-        await AdService.showRewardedForProductAdd();
+        rewarded = await AdService.showRewardedForProductAdd();
       } catch (_) {
         // Reklam hatası kaydı engellemez.
       }
       if (mounted) setState(() => _isProcessing = false);
+      if (!rewarded) {
+        _isSaving = false;
+        return;
+      }
     }
 
     // Beklerken veriler sıfırlanmış olabilir; güncel durum yeniden okunur.
@@ -208,6 +222,32 @@ class _AddProductDialogState extends ConsumerState<AddProductDialog> {
     }
 
     _closeSheet(route);
+  }
+
+  /// Ödüllü reklam öncesi açık onay. Pencere başka yolla kapatılırsa
+  /// onay verilmemiş sayılır.
+  Future<bool> _confirmRewardedAd() async {
+    final accepted = await showDialog<bool>(
+      context: context,
+      builder: (dialogContext) => AlertDialog(
+        title: const Text('Yeni ürün ekle'),
+        content: const Text(
+          'Bu ürünü eklemek için ödüllü reklam izleyebilirsiniz. '
+          'Devam etmek istiyor musunuz?',
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.of(dialogContext).pop(false),
+            child: const Text('Şimdi değil'),
+          ),
+          TextButton(
+            onPressed: () => Navigator.of(dialogContext).pop(true),
+            child: const Text('Reklamı izle ve devam et'),
+          ),
+        ],
+      ),
+    );
+    return accepted ?? false;
   }
 
   /// Pencereyi yalnızca hâlâ en üstteyse kapatır; kapanmakta olan bir
